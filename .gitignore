@@ -1,0 +1,73 @@
+# =============================================================================
+# RSS Intelligence Platform - .gitignore
+# =============================================================================
+
+# ── Secrets & Environment ────────────────────────────────────────────────────
+.env
+*.env.local
+*.env.*.local
+
+# ── Large Data & Local Scratchpads ───────────────────────────────────────────
+backup.sql
+*.sql.gz
+*.dump
+*.npz
+data/
+data/archive/
+data/models/
+scratch/
+scratch.py
+
+# Excel data files (may contain sensitive feed URLs or business data)
+# Comment out the line below if you WANT to track these
+data/*.xlsx
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+.installed.cfg
+*.egg-info
+.eggs/
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# ── Airflow ───────────────────────────────────────────────────────────────────
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+# (Keep docker-compose.yml - it now uses env vars)
+
+# ── IDE & OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/

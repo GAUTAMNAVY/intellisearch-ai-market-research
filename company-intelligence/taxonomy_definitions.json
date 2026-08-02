@@ -1,0 +1,502 @@
+[
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Custom software development services",
+    "description": "Companies that design, develop, and deliver bespoke software applications for enterprise and SME clients. They work across web, mobile, and desktop platforms using technologies such as Java, Python, Node.js, React, and .NET. Their clients include banks, hospitals, logistics firms, and retail companies seeking specialised digital solutions. Services often include requirement analysis, system architecture, agile development, testing, and post-deployment maintenance. Revenue is typically project-based or retainer-driven with long-term client relationships."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "IT staffing and workforce solutions",
+    "description": "Firms that specialise in sourcing, screening, and deploying skilled technology professionals to corporate clients on contract, temporary, or permanent basis. They maintain large talent pools of software engineers, data scientists, DevOps engineers, and QA professionals. Clients include IT service companies, banks, insurance firms, and manufacturing corporations running digital transformation programmes. Services include bench staffing, offshore talent deployment, and managed service teams. These companies earn revenue through placement fees and monthly billing on deployed headcount."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Cloud infrastructure and DevOps consulting",
+    "description": "Companies specialising in migrating enterprise workloads to cloud platforms such as AWS, Microsoft Azure, and Google Cloud Platform. They design multi-cloud and hybrid cloud architectures, implement CI/CD pipelines, container orchestration via Kubernetes, and infrastructure-as-code using Terraform. Their customers are mid-to-large enterprises seeking cost optimisation, scalability, and operational reliability. Additional services include cloud cost management, 24x7 managed operations, and security compliance. These firms are typically AWS Advanced Partners or Microsoft Gold Partners."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Enterprise ERP implementation services",
+    "description": "Companies that implement, customise, and support enterprise resource planning systems such as SAP, Oracle EBS, Microsoft Dynamics 365, and Infor. They work with manufacturing, retail, and logistics companies to streamline financials, procurement, supply chain, and HR functions. Projects range from greenfield implementations to complex legacy migrations and post-go-live support. These firms employ certified functional and technical consultants and typically earn revenue through implementation projects and annual AMC contracts. Their typical engagement spans 12 to 36 months."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Mobile application development studio",
+    "description": "Studios that build native iOS and Android applications as well as cross-platform mobile apps using Flutter and React Native for consumer and enterprise use cases. Their portfolio includes e-commerce apps, banking and fintech apps, healthcare patient portals, on-demand delivery apps, and field workforce management tools. Clients range from funded startups to large enterprises undergoing digital transformation. Monetisation is through project fees, equity-for-service models, and app maintenance retainers. Many also provide UI/UX design, prototyping, and app store optimisation."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Cybersecurity managed security services",
+    "description": "Companies that protect enterprise systems, networks, and data from cyber threats through managed detection and response, vulnerability assessment, penetration testing, and security operations centre services. They serve banks, healthcare institutions, government agencies, and large corporates with sensitive data obligations. Services include firewall management, SIEM deployment, endpoint protection, and compliance advisory for ISO 27001, SOC 2, and RBI cybersecurity frameworks. Revenue comes from monthly retainers, annual security audits, and incident response engagements. These firms often hold certifications from global security bodies."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Data analytics and business intelligence",
+    "description": "Companies that help organisations derive actionable insights from large datasets using tools such as Tableau, Power BI, Apache Spark, and Python-based data science frameworks. They build enterprise data warehouses, data lakes, and real-time analytics dashboards for industries including retail, healthcare, finance, and telecommunications. Services include data strategy consulting, ETL pipeline development, machine learning model deployment, and self-service BI enablement. Clients seek to improve operational efficiency, customer segmentation, and revenue forecasting. Many firms also offer predictive analytics and AI-driven recommendation engines."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Artificial intelligence and ML solutions",
+    "description": "Companies building and deploying artificial intelligence and machine learning models to solve industry-specific problems such as demand forecasting, document processing, fraud detection, churn prediction, and image recognition. They serve sectors including banking, insurance, retail, manufacturing, and healthcare. Products range from pre-built AI APIs to fully customised ML pipelines integrated into client workflows. Talent includes data scientists, ML engineers, and domain experts. These firms typically deliver through a consulting-led POC followed by enterprise SaaS or professional services revenue."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Digital marketing and performance marketing",
+    "description": "Agencies and technology companies that drive customer acquisition and brand growth for businesses through search engine optimisation, paid media campaigns on Google and Meta, email marketing, marketing automation, and influencer marketing. They serve e-commerce brands, D2C companies, real estate developers, ed-tech platforms, and hospitals. Services include campaign strategy, creative production, analytics reporting, and conversion rate optimisation. Revenue models include monthly retainers, performance-based commissions, and project fees. Many also offer proprietary martech platforms and attribution tools."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "E-commerce technology platform provider",
+    "description": "Companies that provide the software infrastructure enabling online retail, including storefront builders, order management systems, payment integration, warehouse management, and logistics orchestration. They serve brands ranging from D2C startups to large offline retailers expanding online. Platforms compete with Shopify, Magento, and WooCommerce by providing localised features such as COD management, regional language support, and GST invoicing. Revenue is through SaaS subscriptions, transaction fees, and implementation services. These companies often also provide analytics dashboards and customer loyalty modules."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "EdTech online learning platform",
+    "description": "Companies that deliver educational content and skills training through digital platforms using video lectures, live classes, assessments, and AI-powered personalised learning. They target school students, college students, working professionals, and corporate learners across subjects ranging from K-12 academics to coding bootcamps and MBA preparation. Business models include B2C subscriptions, B2B enterprise licences, and government contracts for skilling programmes. Many use adaptive learning algorithms to customise course pathways. Revenue growth is driven by content depth, instructor quality, and learner outcome data."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "SaaS HR management software",
+    "description": "Companies that build cloud-based human resources management systems covering recruitment, onboarding, payroll, leave management, performance appraisal, and employee engagement for small, medium, and large enterprises. Their platforms often integrate with accounting software, attendance biometrics, and banking systems for salary disbursement. Customers include manufacturing plants, IT companies, hospitals, and retail chains managing large workforces. Revenue is subscription-based with pricing tiers by headcount. Key differentiators include mobile-first interfaces, statutory compliance automation, and multi-location support for pan-India operations."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "IoT solutions for industrial manufacturing",
+    "description": "Companies that deploy Internet of Things sensors, gateways, and cloud platforms to enable condition monitoring, predictive maintenance, energy management, and production efficiency tracking in factories. They serve automotive, steel, textile, pharmaceutical, and food processing manufacturers. Hardware includes vibration sensors, temperature monitors, power meters, and SCADA integration modules. Software provides real-time dashboards, anomaly detection, and OEE reporting. Revenue combines hardware sale, installation, and recurring SaaS licensing. These firms often partner with industrial automation companies for integrated solutions."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Telecommunications network services",
+    "description": "Companies providing enterprise network connectivity, managed WAN services, MPLS circuits, SD-WAN, and last-mile broadband for corporate customers with multi-location or pan-India presence. They also offer VoIP telephony, video conferencing infrastructure, and network security overlays. Customers include banks with branch networks, hospital chains, retail stores, and manufacturing plants requiring reliable, low-latency connectivity. Revenue is from monthly recurring charges on bandwidth and managed services contracts. Larger firms also provide public Wi-Fi infrastructure and smart city network deployments."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Business process outsourcing BPO services",
+    "description": "Companies that manage non-core business functions for global and domestic clients including customer support call centres, back-office data processing, finance and accounting outsourcing, insurance claims processing, and healthcare revenue cycle management. They employ large workforces operating in shifts to meet 24x7 service level agreements. Clients include US and UK banks, insurance companies, e-commerce companies, and healthcare providers. Revenue is based on per-seat, per-transaction, or output-based pricing. Quality assurance, attrition management, and technology adoption are key competitive factors."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Geographic information and mapping services",
+    "description": "Companies that provide spatial data, satellite imagery analysis, GIS mapping services, and location intelligence platforms for government agencies, infrastructure companies, real estate developers, and logistics providers. Services include land survey digitisation, property mapping, urban planning datasets, and route optimisation tools. Technology stacks include ArcGIS, QGIS, and custom geospatial APIs. Revenue comes from government contracts, enterprise subscriptions, and custom project fees. The sector is growing with smart city initiatives, digital property records, and drone-based surveying adoption."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Robotic process automation consulting",
+    "description": "Companies implementing robotic process automation tools such as UiPath, Automation Anywhere, and Blue Prism to automate repetitive back-office tasks in banking, insurance, healthcare, and logistics. Common automations include invoice processing, account reconciliation, customer onboarding, and compliance reporting. Revenue combines licencing resale, implementation services, and managed automation operations. These firms help organisations reduce manual effort, cut error rates, and accelerate throughput without replacing core systems. Most engagements begin with an automation opportunity assessment and ROI workshop."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Drone technology and UAV services",
+    "description": "Companies designing, manufacturing, or operating unmanned aerial vehicles for applications including agricultural crop monitoring, infrastructure inspection, surveying and mapping, defence, and logistics delivery. Indian drone companies serve agriculture ministries, power utilities, construction firms, and defence organisations. Services range from drone-as-a-service operations to hardware manufacturing and software analytics platforms processing aerial imagery. Revenue is project-based for surveys, SaaS for analytics platforms, and hardware sales for OEM customers. Regulatory approvals from DGCA are a key business prerequisite."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Test automation and quality assurance services",
+    "description": "Companies specialising in software quality assurance through automated testing frameworks such as Selenium, Appium, Playwright, Cypress, and JMeter. They serve software product companies, banks, and e-commerce platforms that need continuous regression testing, performance testing, and security testing integrated into CI/CD pipelines. Services include test strategy consulting, automation framework development, and managed QA services. Revenue comes from time-and-material projects and dedicated QA team outstaffing. Many firms also offer AI-powered test generation and visual regression testing tools."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Semiconductor and chip design services",
+    "description": "Companies providing VLSI design, physical design, verification, and embedded firmware development services to global semiconductor companies fabless design houses and system-on-chip product teams. India is a major offshore design centre for US, European, and Taiwanese chipmakers. Services span RTL design, analog mixed-signal design, DFT, timing closure, and post-silicon validation. Clients include tier-1 semiconductor firms, automotive chip makers, and IoT SoC companies. Revenue is primarily through engineering services contracts with offshore delivery models. These firms require deep domain expertise in hardware description languages and EDA tools."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Non-banking financial company lending",
+    "description": "Non-banking financial companies that provide credit products including personal loans, vehicle loans, housing finance, gold loans, and business loans to retail and MSME customers underserved by traditional banks. They operate through branch networks, digital platforms, and business correspondent models across semi-urban and rural markets. Risk management relies on alternative credit scoring using mobile data, GST records, and bank statement analysis. Revenue is interest income from the loan book with profitability determined by net interest margins and asset quality. RBI regulations govern capital adequacy, NPA recognition, and deposit acceptance policies."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Microfinance and rural lending services",
+    "description": "Microfinance institutions and small finance banks providing joint liability group loans, individual microenterprise loans, and savings products to low-income women and rural households excluded from formal banking. They operate through a field officer model with weekly collections and strong social collateral mechanisms. Loan sizes range from INR 10,000 to INR 2 lakhs with tenors of 12 to 24 months. Revenue is interest income with yields typically between 18-24% reflecting the high operational cost of last-mile delivery. NABARD refinancing and priority sector lending requirements drive institutional funding. These firms are central to India's financial inclusion agenda."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Stock broking and online trading platform",
+    "description": "Companies providing equity, derivatives, currency, and commodity trading services to retail and institutional investors through online platforms, mobile apps, and physical branches. Discount brokers compete on zero brokerage models while full-service brokers offer research, advisory, and wealth management alongside trading. Revenue comes from brokerage commissions, annual maintenance charges, interest on margin funding, and distribution of financial products. Technology investments in order management systems, real-time data feeds, and algo-trading APIs differentiate competitive positions. SEBI and NSE/BSE regulatory compliance is non-negotiable."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Insurance broking and distribution",
+    "description": "Companies acting as intermediaries between insurance buyers and insurers, distributing life, health, motor, property, marine, and liability insurance products to retail customers and corporate clients. Corporate insurance brokers serve large companies managing complex risk portfolios spanning D&O, cyber, trade credit, and group health. Revenue is commission-based on premiums placed with insurers. Added-value services include risk assessment, claim assistance, and benefits management. IRDAI licensing governs market entry. Technology adoption through digital aggregators, API-driven policy issuance, and instant claims tracking is reshaping the sector."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Payment gateway and fintech services",
+    "description": "Companies providing digital payment infrastructure including payment gateways, UPI-enabled payment solutions, POS terminal networks, corporate payment APIs, and prepaid wallet platforms. They serve e-commerce merchants, hospitals, schools, government agencies, and offline retailers seeking seamless digital payment acceptance. Revenue comes from merchant discount rates, transaction fees, and value-added services like payment analytics, recurring billing, and EMI integration. RBI and NPCI regulatory frameworks govern operations. The sector is highly competitive with companies differentiating on settlement speed, uptime reliability, fraud detection, and merchant support quality."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Accounting audit and tax advisory firm",
+    "description": "Chartered accountancy firms and financial advisory companies providing statutory audit, internal audit, GST compliance, income tax advisory, transfer pricing, and management accounting services to corporates, MSMEs, and high-net-worth individuals. Mid-size firms often serve as outsourced CFO providers to startups and SMEs. Revenue is fee-based on service engagements with recurring annual audit retainers forming a stable revenue base. Regulatory changes such as GST, IND-AS adoption, and CARO requirements continuously create advisory demand. Many firms have expanded to include forensic accounting, business valuation, and transaction advisory services."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Venture capital and private equity firm",
+    "description": "Investment firms deploying capital into early-stage startups, growth-stage companies, and buyout opportunities across sectors including technology, healthcare, financial services, and consumer brands. They raise funds from domestic and international limited partners including family offices, sovereign wealth funds, and pension funds. Value creation involves active portfolio company support in strategy, hiring, and subsequent fundraising. Revenue is derived from management fees on assets under management and carried interest on investment returns. SEBI registration as Category I or II Alternative Investment Funds governs operations in India. Deal origination and founder relationships are core competitive differentiators."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "MSME and supply chain finance solutions",
+    "description": "Fintech companies and NBFCs providing working capital finance to small and medium enterprises through invoice discounting, invoice factoring, purchase order financing, channel finance, and bill discounting. They connect anchor corporates, their vendor ecosystems, and capital providers through technology platforms that enable early payment against receivables. Revenue is the discount charged on invoices. Alternative data including GST invoices, bank statements, and ERP system data enables fast credit decisioning without traditional collateral. TReDS platforms regulated by RBI provide a formal market for MSME invoice discounting with bank and NBFC participation."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Wealth management and advisory services",
+    "description": "Companies providing comprehensive financial planning, investment advisory, portfolio management, and estate planning services to high-net-worth individuals and family offices. Product shelf includes mutual funds, PMS portfolios, AIF investments, structured products, real estate investments, and international wealth solutions. Revenue comes from advisory fees, trail commissions on AUM, and transaction fees. Registered Investment Advisers certified by SEBI provide fee-only fiduciary advice while distributors earn commissions. Technology platforms including robo-advisory tools, portfolio tracking apps, and consolidated reporting are becoming standard client offerings in the digital wealth management space."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Pharmaceutical drug manufacturing",
+    "description": "Companies manufacturing active pharmaceutical ingredients, generic drug formulations, biologic medicines, and nutraceuticals for domestic sale and international export. India is a global leader in generic drug exports supplying regulated markets in the US, Europe, and Africa. Operations require WHO-GMP and US FDA facility approvals for export markets. Business models include own-label generics, contract manufacturing for innovator companies, and API synthesis. Revenue depends on product mix, regulatory approvals, and pricing in export markets. R&D investment in biosimilars, complex generics, and novel drug delivery systems drives differentiated growth."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Textile and garment manufacturing",
+    "description": "Companies spinning yarn, weaving fabric, processing and dyeing textiles, and manufacturing ready-made garments including knit and woven apparel for domestic retail and international export to brands in Europe, the US, and the Middle East. India is a major supplier of cotton textiles, technical textiles, and home furnishings. Manufacturing clusters exist in Tiruppur, Surat, Ludhiana, and Bengaluru. Revenue depends on raw material cotton prices, currency movements, and capacity utilisation. Value-added categories including performance fabrics, sustainable textiles, and private label manufacturing command premium margins."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Auto components and parts manufacturing",
+    "description": "Companies producing components, assemblies, and systems for passenger vehicles, commercial vehicles, tractors, and two-wheelers supplied to OEM manufacturers and the replacement aftermarket. Products range from engine parts, braking systems, and suspension components to interior trim, electrical wiring harnesses, and ADAS sensors. The sector is evolving rapidly with electric vehicle components including battery packs, motors, power electronics, and EV drivetrains becoming new growth areas. Revenue is tied to automotive production volumes in India and global exports. Quality certifications including IATF 16949 are mandatory for OEM supply chain entry."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Steel and metal fabrication services",
+    "description": "Companies manufacturing steel products including hot-rolled coils, cold-rolled sheets, galvanised steel, structural sections, pipes and tubes, and forged components for construction, automotive, engineering, and infrastructure applications. Downstream fabricators convert steel into precision-cut, formed, and welded assemblies for industrial customers. India is both a large producer and consumer of steel with major production clusters in Odisha, Jharkhand, and Chhattisgarh. Revenue scales with infrastructure investment cycles and automotive production. Companies are investing in electric arc furnaces and scrap-based steelmaking to reduce carbon footprint."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Specialty chemical manufacturing",
+    "description": "Companies producing specialty chemicals including agrochemicals, dyes and pigments, flavours and fragrances, adhesives, coatings, surfactants, and electronic chemicals for industries including agriculture, textiles, pharmaceuticals, and electronics. India is a rapidly growing specialty chemical producer with a significant share of global dye and agrochemical exports. Production clusters are concentrated in Gujarat and Maharashtra. Revenue depends on product innovation, regulatory approvals, and customer stickiness in technical applications. China-plus-one supply chain diversification trends are accelerating demand for Indian specialty chemical manufacturers among global buyers."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Food processing and packaging industry",
+    "description": "Companies processing raw agricultural produce into packaged food products including flour and cereals, edible oils, dairy products, beverages, snack foods, spices, and ready-to-eat meals for domestic consumption and export. Modern food processing requires cold chain infrastructure, food safety certifications including FSSAI and HACCP, and efficient last-mile distribution. Revenue scales with branded consumer demand and the growth of organised retail and quick-commerce channels. Private label manufacturing for large retailers is an emerging revenue stream. Companies investing in co-retort processing, aseptic packaging, and functional food formulations are capturing premium market segments."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Medical device and diagnostic equipment",
+    "description": "Companies designing, manufacturing, and distributing medical devices, surgical instruments, in-vitro diagnostic equipment, imaging systems, and consumables for hospitals, clinics, and diagnostic laboratories. The Indian medical device sector includes both low-cost domestic manufacturers and multinational subsidiaries. Products range from syringes and wound care consumables to ventilators, infusion pumps, and AI-powered imaging systems. Revenue depends on hospital capital expenditure cycles, government health procurement programmes, and export to developing markets. CDSCO regulatory approval and quality management systems certification are mandatory for market access."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Plastic and polymer product manufacturing",
+    "description": "Companies manufacturing plastic components, packaging materials, films, pipes, containers, and engineered polymer parts through injection moulding, blow moulding, extrusion, and thermoforming processes. They serve automotive, FMCG, agriculture, construction, and healthcare industries. Raw material feedstocks include PET, HDPE, PP, PVC, and engineering polymers sourced from petrochemical companies. Revenue depends on raw material price cycles, customer diversification, and value-added precision moulding capabilities. The sector is facing sustainability-driven transformation with growing demand for recycled content, bioplastics, and lightweighting solutions."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Solar panel and photovoltaic manufacturing",
+    "description": "Companies manufacturing solar photovoltaic cells, modules, mounting structures, inverters, and balance-of-system components for utility-scale solar farms, commercial rooftop installations, and off-grid energy applications. India is expanding domestic solar manufacturing capacity under PLI schemes to reduce dependence on Chinese imports. Revenue scales with government renewable energy targets and solar project execution volumes. Key competitive factors are wafer efficiency, module power ratings, degradation rates, and BIS certification compliance. The supply chain includes silicon wafer processing, cell fabrication, and module lamination with significant capital intensity."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Defence and aerospace component manufacturing",
+    "description": "Companies manufacturing precision components, structures, systems, and assemblies for defence platforms including aircraft, warships, submarines, armoured vehicles, missiles, and satellite systems under Make in India defence indigenisation programmes. Customers include DRDO, HAL, BEL, and private defence OEMs. Production requires AS9100 quality management, ITAR compliance, and Ministry of Defence industrial licencing. Revenue is long-cycle with multi-year supply contracts providing revenue visibility. Many tier-2 and tier-3 suppliers are SMEs building precision machining, sheet metal fabrication, and composites capabilities to qualify for prime contractor supply chains."
+  },
+  {
+    "macro_industry": "Construction",
+    "sub_industry": "Residential real estate development",
+    "description": "Companies that acquire land, obtain regulatory approvals, and develop residential housing projects ranging from affordable apartments and plotted townships to premium gated communities and luxury high-rise towers. They market directly to homebuyers and institutional buyers through brokers, digital channels, and experience centres. Revenue is recognised on completion or percentage-of-completion method under RERA. Key success factors include land bank quality, design differentiation, construction quality, brand reputation, and project delivery track record. Post-RERA regulatory environment has increased transparency and shifted competitive advantage toward financially disciplined and execution-focused developers."
+  },
+  {
+    "macro_industry": "Construction",
+    "sub_industry": "Infrastructure EPC and civil construction",
+    "description": "Engineering, procurement, and construction companies executing large-scale infrastructure projects including roads, highways, bridges, metro rail, airports, ports, water supply systems, and power transmission networks for government and private clients. Revenue is project-based with thin margins requiring high asset utilisation, skilled project management, and disciplined working capital management. EPC contracts include design responsibility alongside procurement and construction. HAM and BOT models add annuity or toll revenue dimensions. Clients include NHAI, state highway authorities, urban development authorities, and private infrastructure developers. Bonding capacity, equipment fleet, and skilled workforce are critical competitive resources."
+  },
+  {
+    "macro_industry": "Construction",
+    "sub_industry": "Commercial real estate and office development",
+    "description": "Companies developing Grade-A office parks, business districts, IT and tech parks, logistics warehousing and industrial parks, retail malls, and hospitality properties for institutional and corporate tenants. Revenue comes from lease rentals, fit-out contributions, and facility management charges. REITs have provided exit mechanisms and liquidity for such assets. Demand is driven by multinational corporate expansion, domestic IT and business services companies scaling, and industrial and e-commerce warehousing growth. Key competitive factors include location, building specifications, sustainability credentials like LEED and IGBC ratings, and tenant relationship management."
+  },
+  {
+    "macro_industry": "Construction",
+    "sub_industry": "Interior design and turnkey fit-out services",
+    "description": "Companies providing commercial interior design, space planning, and turnkey fit-out execution for corporate offices, retail stores, hospitality properties, healthcare facilities, and residential projects. Services span concept design, 3D visualisation, material procurement, civil and MEP works, furniture supply, and project management. Revenue is project-based with a typical combination of design fees and construction execution margins. Clients include multinational companies setting up India offices, retail brands expanding store networks, and hotel chains running renovation programmes. Success depends on design talent, execution speed, vendor management capabilities, and project portfolio of reference accounts."
+  },
+  {
+    "macro_industry": "Construction",
+    "sub_industry": "Architecture and urban planning consultancy",
+    "description": "Architectural and planning firms providing design services for residential complexes, commercial buildings, institutional campuses, urban master plans, smart city designs, and public infrastructure. They work with real estate developers, government agencies, industrial clients, and private institutions. Services include concept design, detailed drawings, building permit documentation, construction supervision, and post-occupancy evaluation. Revenue is fee-based on a percentage of construction cost or lump-sum design fees. Leading firms compete on design innovation, sustainable architecture expertise, and BIM-integrated delivery capabilities. Many have international practice experience or global partnerships."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Multi-specialty hospital chain services",
+    "description": "Companies operating networks of multi-specialty tertiary care hospitals or single large hospitals offering clinical services across oncology, cardiology, neurology, orthopaedics, organ transplantation, and maternity care. Revenue comes from inpatient and outpatient charges, diagnostics, pharmacy sales, and medical tourism packages. NABH accreditation and JCI certification are quality benchmarks driving insurance empanelment and patient trust. Capital-intensive growth requires land, bed capacity, and specialist doctor networks. Health insurance penetration and government Ayushman Bharat scheme reimbursements drive volume. Corporate hospitals increasingly invest in digital health technologies, robotic surgery, and international patient services."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Diagnostic pathology laboratory services",
+    "description": "Companies operating pathology laboratories, radiology centres, and diagnostic imaging networks providing blood tests, culture reports, histopathology, MRI, CT scans, and PET scans to patients and hospitals. Business models range from hub-and-spoke collection centre networks to hospital-embedded laboratories and home sample collection services. Revenue depends on test volume, average realisation per test, and geographic expansion. NABL accreditation and AERB approvals for radiology are quality prerequisites. Technology investments in digital pathology, AI-assisted radiology interpretation, and lab information systems are creating competitive differentiation in an increasingly organised sector."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Pharmaceutical retail and distribution chain",
+    "description": "Companies operating pharmacy retail chains, hospital pharmacies, and wholesale medicine distribution networks supplying branded and generic drugs, OTC products, vitamins, and surgical consumables to individual patients and healthcare institutions. Revenue is margin-based on procurement and selling prices with competition from generic substitution and online pharmacy platforms intensifying. Supply chain relationships with pharmaceutical manufacturers, stockists, and FMCG health product companies are key assets. Omnichannel strategies combining physical stores with home delivery apps are expanding addressable markets. Regulatory compliance for drug storage, temperature control, and prescription dispensing is mandatory."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Telemedicine and digital health platform",
+    "description": "Companies providing online doctor consultation, remote patient monitoring, chronic disease management, mental health counselling, and prescription delivery services through mobile applications and web platforms. They connect patients with qualified physicians, specialists, and allied health professionals for audio, video, and chat consultations. Revenue comes from consultation fees, subscription models for chronic patients, and B2B enterprise health packages sold to corporations and insurers. COVID-19 massively accelerated adoption and regulatory reforms enabling telemedicine. Clinical decision support tools, EMR integration, and ABHA health ID interoperability are technology priorities."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Clinical research and contract research organisation",
+    "description": "Companies providing clinical trial management, regulatory affairs, data management, biostatistics, medical writing, and pharmacovigilance services to pharmaceutical companies and biotech firms developing new drugs and medical devices. India is a major CRO hub due to large patient populations, disease diversity, and qualified medical investigators. Services range from Phase I-IV clinical trials and bioequivalence studies to real-world evidence generation. Revenue is project-based with long engagement cycles. US FDA and EMA audit readiness and ICH-GCP compliance are non-negotiable quality standards. Many CROs also specialise in AYUSH, Ayurveda clinical trials, and regulatory submissions."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Fertility treatment and IVF clinic chain",
+    "description": "Companies operating fertility clinics and assisted reproductive technology centres offering IVF, IUI, egg freezing, surrogacy coordination, and related hormonal treatments to couples experiencing infertility. Rising infertility awareness, delayed marriages, and increasing healthcare affordability are driving demand. Revenue is per-cycle treatment fee with success-based pricing models emerging. Embryology laboratory capabilities, qualified reproductive medicine specialists, and counselling support are competitive differentiators. Centre networks spanning metro and tier-2 cities capture a broader patient catchment. Technology investments in time-lapse embryo monitoring, genetic testing of embryos, and digital patient journey platforms are improving outcomes."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "Third-party logistics warehousing and fulfilment",
+    "description": "Companies operating warehouses, distribution centres, and fulfilment hubs providing storage, pick-and-pack, inventory management, returns processing, and value-added logistics services to e-commerce companies, FMCG brands, pharmaceutical distributors, and retail chains. Revenue is storage-based and transaction-based with contracts typically running 2-3 years. Modern 3PL facilities invest in warehouse management systems, conveyor automation, robotics, and temperature-controlled storage. Strategic warehouse locations near major consumption markets and manufacturing clusters drive capacity utilisation. Multi-client warehousing models enable smaller brands to access premium logistics infrastructure without large fixed commitments."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "International freight forwarding and customs",
+    "description": "Companies arranging international freight movement by sea, air, and multimodal for importers and exporters. Services include freight booking, documentation preparation, customs clearance, cargo insurance, port handling, and inland transportation to delivery addresses. IATA accreditation for air freight and FIATA membership are standard credentials. Revenue is primarily from freight charges and added-value logistics services. Clients include exporters of textiles, pharmaceuticals, engineering goods, and agricultural commodities as well as importers of machinery, electronics, and chemicals. Digital freight forwarding platforms are disrupting traditional brokers by offering instant quotes, real-time tracking, and document automation."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "Last-mile delivery and courier services",
+    "description": "Companies providing express courier deliveries, same-day and next-day parcel delivery, hyperlocal on-demand delivery, and returns management for e-commerce companies, restaurants, grocery platforms, and pharmaceutical brands. Revenue is per-shipment or per-kilometre based. The sector is technology-intensive with investments in route optimisation algorithms, delivery partner apps, real-time tracking, and predictive logistics. Urban density, inter-city network strength, and attempted delivery success rates determine competitive performance. Gig-economy delivery partner models dominate but direct employment models are emerging for premium service commitments. EV fleet transition is reducing per-delivery fuel costs."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "Cold chain and refrigerated logistics",
+    "description": "Companies operating temperature-controlled logistics infrastructure including refrigerated warehouses, cold storage facilities, reefer trucks, and pharmaceutical cold chain distribution networks for perishable food, dairy, vegetables, fruits, pharmaceuticals, and vaccines. Revenue is storage-based and transportation-based with premium pricing for maintained chain-of-custody temperature assurance. Food safety regulations and drug regulatory requirements mandate temperature monitoring and documentation throughout the cold chain. Technology includes IoT temperature sensors, GPS tracking, and cold chain visibility platforms. Demand is growing with organised retail, QSR expansion, pharmaceutical distribution, and government immunisation programmes requiring compliant cold logistics."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "E-commerce order fulfilment technology",
+    "description": "Companies providing software platforms and operational services that handle the end-to-end fulfilment journey for online retailers including order management, inventory allocation, warehouse execution, multi-carrier shipping label generation, delivery tracking, and return processing. They integrate with e-commerce storefronts, marketplaces, and ERP systems to provide a unified commerce layer. Revenue is SaaS subscription plus transaction-based. Key differentiators include carrier network breadth, delivery speed SLAs, return experience management, and cost-per-shipment optimisation. The sector is evolving with predictive inventory positioning, regional fulfilment networks, and same-day delivery infrastructure."
+  },
+  {
+    "macro_industry": "Energy",
+    "sub_industry": "Solar energy EPC installation services",
+    "description": "Companies providing engineering, procurement, and construction services for utility-scale solar parks, commercial and industrial rooftop solar systems, and off-grid solar installations for telecom towers, rural electrification, and pumping applications. Revenue is project-based from turnkey EPC contracts. Rooftop solar companies also offer CAPEX and OPEX models where consumers pay for electricity generated rather than buying the system. Key competencies include solar resource assessment, system design, government approval liaison, grid connectivity, and O&M services post-commissioning. MNRE scheme participation, net metering expertise, and renewable energy certificate advisory are added-value offerings."
+  },
+  {
+    "macro_industry": "Energy",
+    "sub_industry": "Wind energy project development services",
+    "description": "Companies developing, constructing, and operating wind power projects including onshore wind farms and emerging offshore wind installations. Services include wind resource assessment, land acquisition, turbine procurement, civil and electrical balance-of-plant construction, and long-term operations and maintenance. Revenue for IPPs comes from power purchase agreements with discoms and open access buyers. Service companies earn from EPC contracts, O&M contracts, and wind energy consulting. India's wind resource is concentrated in coastal states including Tamil Nadu, Gujarat, Maharashtra, and Rajasthan. Hybrid wind-solar projects are growing due to complementary generation profiles improving plant load factors."
+  },
+  {
+    "macro_industry": "Energy",
+    "sub_industry": "EV charging infrastructure network",
+    "description": "Companies deploying public and private electric vehicle charging networks including AC slow chargers, DC fast chargers, and battery-swapping stations for two-wheelers, three-wheelers, passenger vehicles, electric buses, and commercial fleets. Revenue comes from per-unit electricity pricing, subscription plans, SLA-based fleet charging contracts, and real estate partnership revenue sharing. Growth is closely linked to EV adoption rates, government incentives like FAME-II and state EV policies, and charging anxiety reduction through network density. Software platforms include charge point management systems, EV roaming APIs, dynamic pricing tools, and fleet analytics dashboards."
+  },
+  {
+    "macro_industry": "Agriculture",
+    "sub_industry": "AgriTech precision farming solutions",
+    "description": "Technology companies providing precision agriculture tools including satellite and drone-based crop health monitoring, soil testing platforms, AI-powered crop advisory apps, weather analytics, and farm management software to farmers, agribusinesses, and government bodies. Revenue comes from data subscriptions, per-acre advisory fees, and B2B enterprise contracts with agrichemical companies, lending institutions, and commodity exchanges needing farm-level data. Adoption is growing through digital input retailer networks, cooperative linkages, and subsidised government programmes. Multilingual interfaces and low-bandwidth offline functionality are critical for rural adoption. The addressable market spans India's 150 million farm holdings."
+  },
+  {
+    "macro_industry": "Agriculture",
+    "sub_industry": "Agricultural produce export and trading",
+    "description": "Companies sourcing, aggregating, processing, and exporting agricultural commodities including rice, wheat, spices, fruits and vegetables, pulses, oilseeds, cashews, and seafood to international markets in Southeast Asia, the Middle East, Europe, and North America. They manage supply chain quality through procurement centres, grading facilities, cold storage, and export documentation. Revenue depends on commodity price cycles, exchange rate movements, and import regulations in destination markets. APEDA registration and phytosanitary compliance are mandatory. Value-added processing such as spice grinding, rice milling, and IQF vegetable processing improves margins over raw commodity trading."
+  },
+  {
+    "macro_industry": "Agriculture",
+    "sub_industry": "Dairy and animal husbandry cooperative",
+    "description": "Cooperatives and private companies engaged in milk procurement from farmers, dairy processing into packaged milk, curd, butter, ghee, cheese, paneer, UHT milk, and dairy-based beverages, and distribution to institutional and retail consumers. The cooperative model pioneered by Amul has been replicated across states with state dairy federations. Private dairy companies compete on value-added premium product portfolios. Revenue is from branded dairy product sales with profitability dependence on procurement price, processing efficiency, and brand premium in packaged categories. Export of dairy products to the Middle East and Southeast Asia is a growing revenue dimension."
+  },
+  {
+    "macro_industry": "Media",
+    "sub_industry": "Digital media and online news publishing",
+    "description": "Companies publishing news content, opinion, and long-form journalism through websites, apps, and social media platforms targeted at national, regional, and category-specific audiences. Business models include digital advertising, sponsored content, branded journalism, event ticketing, and premium subscription paywalls. Revenue growth depends on content quality, audience engagement metrics, SEO traffic, and social distribution. Video journalism, podcasts, and newsletter monetisation are emerging revenue channels alongside traditional display advertising. Press Council of India compliances, journalist safety policies, and editorial independence standards define operational credibility."
+  },
+  {
+    "macro_industry": "Media",
+    "sub_industry": "Event management and experiential marketing",
+    "description": "Companies designing and executing corporate events, brand launches, trade shows, exhibitions, music festivals, sports tournaments, award ceremonies, and large-scale conferences for corporate clients, government bodies, and entertainment brands. Full-service event companies handle venue management, AV production, stage design, branding, hospitality logistics, and digital streaming. Revenue is project-based with contracted service fees and vendor margins. Clients include FMCG brands running activation campaigns, technology companies hosting conferences, government ministries organising showcase events, and cultural institutions managing festivals. Virtual and hybrid formats have become permanent offerings post-pandemic alongside in-person events."
+  },
+  {
+    "macro_industry": "Professional Services",
+    "sub_industry": "Management consulting and strategy advisory",
+    "description": "Companies providing strategic, operational, and transformation consulting services to large corporations, government ministries, and public sector enterprises. Engagements cover market entry strategy, organisational restructuring, digital transformation roadmaps, public policy design, and post-merger integration. Senior consultants with domain expertise, industry frameworks, and analytical rigour are the core asset. Revenue is time-based consulting fees charged at daily or project rates. Tier-1 global firms compete with mid-size boutiques specialising in specific industries or functional domains. Emerging service lines include ESG strategy, AI adoption roadmaps, and India-market entry advisory for multinational companies."
+  },
+  {
+    "macro_industry": "Professional Services",
+    "sub_industry": "Legal services and corporate law firm",
+    "description": "Law firms providing corporate transactional, regulatory, litigation, arbitration, and intellectual property legal services to domestic and multinational corporations, private equity funds, banks, and government bodies. Practice areas include M&A and joint ventures, capital markets, banking and finance, competition law, employment law, real estate, and dispute resolution. Revenue is time-based billing and fixed-fee arrangements for transactional mandates. Large full-service firms compete on practice breadth and partner relationships while boutique firms differentiate on sector depth. Foreign law firm entry restrictions have shaped a market where top Indian firms handle most complex cross-border corporate work."
+  },
+  {
+    "macro_industry": "Professional Services",
+    "sub_industry": "Market research and consumer insights",
+    "description": "Companies providing quantitative and qualitative market research, brand tracking, consumer segmentation, shopper insights, retail audit, and digital analytics advisory to FMCG companies, retail brands, media companies, and financial services firms. Methods include surveys, focus groups, in-depth interviews, ethnographic studies, and social listening analysis. Revenue is project-based and retainer-based. Nielsen, Kantar, and IMRB are dominant but mid-size regional firms and tech-driven survey platforms are growing. Primary industry use cases include new product development validation, advertising effectiveness testing, brand health monitoring, and category demand forecasting."
+  },
+  {
+    "macro_industry": "Professional Services",
+    "sub_industry": "Human resources and recruitment services",
+    "description": "Companies providing permanent placement, contract staffing, payroll management, background verification, skill assessment, and HR process outsourcing services to corporate clients across industries. Executive search boutiques focus on C-suite and senior leadership hiring while volume staffing firms manage large blue and grey-collar workforce deployment for manufacturing, retail, logistics, and construction. Revenue is placement fees for permanent hiring and markup on deployed headcount for contract staffing. Technology investments in AI-powered candidate matching, candidate assessment platforms, and digital onboarding tools are reshaping service delivery. Compliance with PF, ESI, and labour code regulations is fundamental to operations."
+  },
+  {
+    "macro_industry": "Professional Services",
+    "sub_industry": "Environmental consultancy and sustainability advisory",
+    "description": "Companies providing environmental impact assessment, environmental management planning, pollution control system design, sustainability reporting, ESG disclosure support, carbon accounting, and green building certification consultancy to industrial projects, real estate developers, and listed companies. Revenue is project-based for regulatory submissions and advisory retainers for ongoing sustainability programmes. MOEF environmental clearance processes, CPCB pollution standards, and SEBI BRSR reporting requirements generate consistent demand. The sector is growing rapidly as ESG investor scrutiny, BRSR mandatory reporting, and net-zero corporate commitments accelerate sustainability investment across Indian industry."
+  },
+  {
+    "macro_industry": "Real Estate",
+    "sub_industry": "Property management and facility services",
+    "description": "Companies providing integrated facility management services to commercial buildings, residential complexes, industrial plants, hospitals, and retail malls including housekeeping, security, technical MEP maintenance, landscaping, waste management, and energy management. Revenue is recurring monthly contracts with large clients signing multi-year facility management agreements. The sector is consolidating with large IFM companies acquiring specialised service providers. Technology platforms enabling preventive maintenance scheduling, IoT-based building management, and manpower attendance tracking are differentiating leading players. Compliance with labour laws governing large contract workforces is a significant operational challenge in the Indian context."
+  },
+  {
+    "macro_industry": "Real Estate",
+    "sub_industry": "Real estate investment trust and fund management",
+    "description": "Companies managing REITs, InvITs, and real estate private equity funds investing in income-producing commercial office properties, retail malls, warehousing parks, road infrastructure, and renewable energy assets. SEBI-regulated REIT vehicles provide institutional and retail investors access to real estate returns through listed units. Fund management revenue is from management fees on AUM and performance fees on returns. Value creation involves acquiring stabilised income assets, improving occupancy and rental escalations, and portfolio recycling. REIT distribution mandates of 90% of net distributable cash flow make them attractive for yield-seeking investors in a low-interest rate environment."
+  },
+  {
+    "macro_industry": "Education",
+    "sub_industry": "Vocational skills and technical training",
+    "description": "Companies delivering government-recognised vocational training programmes under NSDC, sector skill councils, and state skill development missions for youth seeking employment in sectors including manufacturing, construction, automotive, IT, healthcare, retail, and hospitality. Courses range from short-duration skill certification programmes to diploma-level vocational qualifications. Revenue comes from government skilling scheme payments and private beneficiary fees. Placement facilitation and industry partnership are key outcome metrics. Training infrastructure includes training centres, lab equipment, and learning management systems. The sector is critical to India's demographic dividend realisation and manufacturing workforce preparation goals."
+  },
+  {
+    "macro_industry": "Education",
+    "sub_industry": "Test preparation and competitive coaching",
+    "description": "Companies providing coaching for competitive entrance examinations including JEE, NEET, UPSC, GATE, CAT, bank PO, and state public service commission exams through classroom centres, online live classes, recorded video courses, and printed study materials. Revenue is course fee-based with batch models enabling fixed overhead coverage across large student volumes. Brand trust built on result track record and faculty expertise drives enrolment decisions. Technology adoption includes AI-powered diagnostic tests, performance analytics dashboards, and doubt-resolution chatbots. Hybrid learning models combining physical classroom and online supplement have become standard post-pandemic."
+  },
+  {
+    "macro_industry": "Education",
+    "sub_industry": "Higher education engineering and technical college",
+    "description": "Private engineering colleges and deemed universities offering undergraduate and postgraduate programmes in computer science, electronics, mechanical, civil, and emerging technology disciplines like data science and AI. Revenue is from tuition fees regulated by state fee committees for most institutions. Competitive differentiation is through NAAC accreditation, placement track records, research output, industry partnerships, and NBA programme accreditation. Many institutions are transitioning to autonomous status to gain curriculum flexibility. Corporate-sponsored labs, industry-mentored capstone projects, and international university tie-ups for joint degrees are differentiating strategies for premium technical institutions."
+  },
+  {
+    "macro_industry": "Retail",
+    "sub_industry": "Consumer electronics retail and distribution",
+    "description": "Companies operating retail chains, distributorships, and franchised service centres for smartphones, laptops, televisions, home appliances, audio equipment, and consumer technology accessories. Revenue comes from product margins, warranty plans, extended service contracts, and device financing EMI commissions. Large chains negotiate volume buying advantages and exclusive brand partnerships. E-commerce competition has forced physical retailers to invest in experiential stores, knowledgeable staff, and value-added services like trade-in, on-site demo, and same-day delivery. The B2B segment serves corporate procurement of laptops, phones, and AV equipment for enterprise customers."
+  },
+  {
+    "macro_industry": "Retail",
+    "sub_industry": "FMCG distribution and wholesale trade",
+    "description": "Companies operating as super-stockists, distributors, and wholesalers supplying fast-moving consumer goods including packaged food, beverages, personal care products, and household cleaners to retail stores, kirana outlets, and institutional buyers across geographic territories. Revenue is turnover-based with thin margins requiring high volume and working capital efficiency. Technology adoption through distributor management systems, van sales automation, and demand sensing tools is improving distribution productivity. The emergence of modern trade formats, e-commerce quick-commerce channels, and direct-to-retailer digital ordering platforms is reshaping the traditional distribution landscape significantly."
+  },
+  {
+    "macro_industry": "Retail",
+    "sub_industry": "Franchise food and beverage chain",
+    "description": "Companies operating franchise restaurant chains, quick service restaurant formats, cloud kitchen networks, café chains, and food court concession businesses in the food and beverage sector. Business models include company-owned restaurant operations and franchise licensing where licensees pay upfront fees and ongoing royalties. Revenue depends on average check value, covers served per day, and restaurant network scale. Food cost, labour cost, and rental determine outlet-level profitability. Menu innovation, consistent food quality assurance, supply chain management, and digital ordering with aggregator platform partnerships are operational priorities. QSR and casual dining growth is driven by urbanisation and rising eating-out frequency."
+  },
+  {
+    "macro_industry": "Other",
+    "sub_industry": "Tourism hospitality and travel management",
+    "description": "Companies operating hotels, resorts, heritage properties, and service apartments as well as travel agencies, destination management companies, MICE event organisers, and online travel booking platforms serving leisure, business, and group travellers. Revenue is occupancy-driven for hospitality and commission and service fee-based for travel agencies. India's inbound and domestic tourism is driven by pilgrimage tourism, wildlife safaris, beach destinations, mountain experiences, and cultural tourism circuits. Corporate travel management companies negotiate contracts with airlines and hotels on behalf of large corporate clients managing travel policy and expense compliance. Sustainability certifications and responsible tourism practices are growing differentiators."
+  },
+  {
+    "macro_industry": "Other",
+    "sub_industry": "Security and facilities management services",
+    "description": "Companies providing manned security guarding, electronic surveillance, cash logistics, and integrated facility management to corporate campuses, residential apartments, banks, retail chains, government facilities, and industrial sites. Revenue is manpower-cost plus margin based for guarding services and maintenance-cost plus management fee for facilities contracts. The sector employs very large workforce at ground level with thin operating margins making labour law compliance, attrition management, and supervisory quality critical operational challenges. Technology integration including AI-based video analytics, access control systems, and patrol management apps is improving service quality and client stickiness."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Blockchain and distributed ledger solutions",
+    "description": "Companies building enterprise blockchain applications, private blockchain networks, tokenisation platforms, smart contract development services, and Web3 infrastructure for applications in trade finance, supply chain traceability, land registry, healthcare records, and digital identity verification. Clients include banks exploring trade finance blockchain consortia, FMCG companies tracking product provenance, and government departments exploring land record digitisation. Revenue is project-based with emerging SaaS models for blockchain-as-a-service platforms. Technical expertise in Hyperledger Fabric, Ethereum, Polygon, and Cosmos ecosystems defines competitive differentiation alongside regulatory advisory capabilities."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Ayurveda and traditional medicine company",
+    "description": "Companies manufacturing, marketing, and distributing Ayurvedic medicines, herbal formulations, nutraceuticals, cosmetics, and wellness products based on traditional Indian medicine systems. Product portfolios span proprietary Ayurvedic formulations, classical medicines, health supplements, hair and skin care products, and functional foods marketed through pharmacy chains, online channels, and Ayurveda clinics. Revenue depends on brand investment, product efficacy evidence, and distribution reach. Post-COVID wellness trends significantly boosted demand for immunity boosters and herbal products. AYUSH ministry regulations and GMP certification govern manufacturing quality standards. Export to South Asian, Middle Eastern, and Western markets is a growing revenue dimension."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Embedded systems and firmware development",
+    "description": "Companies providing embedded software design, hardware-software co-design, RTOS integration, firmware development, and device driver coding services for consumer electronics, automotive electronics, industrial control systems, medical devices, and IoT edge devices. Clients include global OEMs outsourcing embedded engineering to India for cost and talent advantages. Technical domains include microcontroller programming, FPGA design, real-time operating systems, communication protocol implementation, and bootloader development. These companies require deep hardware architecture knowledge combined with C, C++, and assembly language expertise. Many are also expanding into functional safety certifications for automotive and medical applications."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Credit rating and financial risk advisory",
+    "description": "Companies providing credit ratings, credit assessment reports, risk analytics, and structured finance advisory for debt instruments, bank loans, real estate transactions, supply chain finance, and SME lending. SEBI-registered credit rating agencies such as CRISIL, ICRA, CARE, and India Ratings dominate the formal ratings market while smaller boutique firms provide alternative credit assessment for niche segments like fintech lending and MSME credit. Revenue is fee-based on ratings assigned and surveillance. Analytics services provide sector research and portfolio risk tools to institutional investors, banks, and corporate treasuries seeking data-driven credit intelligence."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Cable and industrial wire manufacturing",
+    "description": "Companies manufacturing power cables, control cables, optical fibre cables, instrumentation cables, and bare conductors for power transmission and distribution, building wiring, telecommunication networks, and industrial applications. Customers include power utilities, infrastructure EPC companies, real estate developers, railway networks, and industrial plants. Raw materials steel, copper, aluminium, PVC, and XLPE determine input cost sensitivity. Revenue depends on infrastructure investment cycles and commodity price movements. Bureau of Indian Standards certification is mandatory for most cable product categories. Leading companies invest in specialty cable categories including fire-resistant, halogen-free, and submarine cables for premium market positioning."
+  },
+  {
+    "macro_industry": "Agriculture",
+    "sub_industry": "Agricultural equipment and machinery manufacturing",
+    "description": "Companies manufacturing tractors, power tillers, combine harvesters, seed drills, irrigation pumps, rice transplanters, and post-harvest processing machinery for Indian and export markets. The domestic tractor market is one of the world's largest driven by crop mechanisation and rural prosperity. Revenue is seasonal aligned with agricultural cycles and government subsidy disbursements. Financing partnerships with banks and NBFCs enable farm equipment purchases on EMI. Electrification of farm equipment and precision agriculture-integrated smart machinery are long-term product development trends. Aftermarket spare parts and service network quality are key loyalty drivers after initial equipment purchase."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Home healthcare nursing and elder care",
+    "description": "Companies providing trained nurses, physiotherapists, attendants, and caregivers to patients requiring post-surgical recovery care, chronic disease management, palliative care, and elderly support at their homes. Services also include medical equipment rental, home diagnostics, wound care, and IV infusion management. Revenue is daily or monthly service fee-based. Demand is growing with an ageing population, rising preference for home-based care after hospital discharge, and insurance coverage expanding to include home care services. Technology platforms including caregiver management apps, teleconsultation with overseeing physicians, and remote vital monitoring tools are standardising care quality across geographies."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "Air cargo and aviation logistics services",
+    "description": "Companies providing air freight forwarding, charter cargo services, ground handling, cargo terminal management, perishable cargo logistics, and express airfreight services for time-critical shipments including pharmaceuticals, electronics, automotive parts, highvalue goods, and fresh produce. Revenue is freight rate-based with margins from value-added services like dangerous goods handling, temperature-controlled shipments, and customs clearance. IATA CASS agent certification and DG handling approval are operational prerequisites. The sector is closely linked to aircraft belly cargo capacity on commercial flights and dedicated all-cargo aircraft availability. India's growing pharma export sector drives significant pharmaceutical airfreight demand."
+  },
+  {
+    "macro_industry": "Media",
+    "sub_industry": "Film and content production services",
+    "description": "Companies producing feature films, web series, documentaries, corporate video content, and advertising films for theatrical release, OTT platforms, and brand campaigns. Revenue comes from theatrical ticket collection, OTT streaming rights licensing, satellite television rights, and overseas theatrical distribution. Production companies also earn from brand integrations, sequel rights, and character merchandise. The rise of OTT platforms has created direct commissioning relationships bypassing traditional theatrical release. Co-production arrangements with international studios and foreign location shooting services for international productions are additional revenue opportunities. Visual effects and post-production services are emerging as specialised service exports."
+  },
+  {
+    "macro_industry": "Energy",
+    "sub_industry": "Biomass and waste-to-energy solutions",
+    "description": "Companies developing biomass power plants, biogas plants, municipal solid waste-to-energy projects, and compressed biogas facilities converting agricultural residue, food waste, and municipal solid waste into electricity, heat, or clean cooking fuel. Revenue comes from power purchase agreements with discoms, carbon credit trading, and compressed biogas sales as vehicle fuel or piped gas. MNRE renewable energy certificates and RPO compliance requirements create offtake security. Agricultural states like Punjab, Haryana, and Uttar Pradesh offer significant biomass feedstock availability. Engineering challenges include feedstock supply chain security, boiler efficiency, and emission compliance for sustainable project operations."
+  },
+  {
+    "macro_industry": "Professional Services",
+    "sub_industry": "Intellectual property and patent services",
+    "description": "Law firms and consultancies providing patent filing and prosecution, trademark registration, copyright protection, trade secret advisory, IP portfolio management, IP valuation, and licensing negotiation services to technology companies, pharmaceutical firms, research institutions, and individual inventors. India is a significant market for patent filing in pharmaceutical, software, and telecommunications domains. Revenue is service fee-based with ongoing portfolio management retainers. The Patent Office backlog reduction and Design and Trade Mark registry modernisation are improving IP registration timelines. International filing through PCT mechanism and IP due diligence for mergers and acquisitions are specialist high-value services."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Geospatial satellite remote sensing services",
+    "description": "Companies providing satellite imagery acquisition, remote sensing data analysis, change detection monitoring, flood and disaster risk mapping, precision agriculture advisory from satellite data, and custom geospatial analytics for government agencies, defence organisations, insurance companies, and infrastructure developers. Services use optical and SAR satellite imagery from both Indian government satellites and commercial international satellites. Revenue comes from government contracts, long-term data subscriptions, and custom project work. ISRO's commercial arm and new space private satellite operators are expanding data availability at reducing costs, enabling new commercial applications in urban planning, environmental monitoring, and crop insurance verification."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Paint coating and surface finishing products",
+    "description": "Companies manufacturing decorative paints, industrial coatings, marine coatings, automotive refinishes, powder coatings, and wood finishes for residential construction, infrastructure, automotive, and general industrial applications. Revenue is volume-based with premium branding enabling higher realisations in decorative segments. The sector is dominated by Asian Paints and Berger Paints but mid-size manufacturers compete in regional markets and industrial coating niches. Raw material inputs include titanium dioxide, resins, solvents, and pigments with petrochemical price movements significantly impacting margins. Distribution network depth and painter loyalty programmes are critical competitive factors in the architectural paint segment."
+  },
+  {
+    "macro_industry": "Construction",
+    "sub_industry": "Water treatment and industrial plant construction",
+    "description": "Companies designing, supplying, and commissioning water treatment plants, effluent treatment plants, sewage treatment plants, reverse osmosis systems, zero liquid discharge installations, and air pollution control systems for industrial plants, municipalities, and real estate projects. Revenue is project-based from turnkey plant delivery with operations and maintenance contracts providing recurring post-commissioning revenue. Environmental regulatory requirements under CPCB and state pollution control boards drive mandatory investment in effluent and emission treatment infrastructure. Companies with both engineering design and operational capabilities can offer total lifecycle solutions to clients from project commissioning through long-term plant management."
+  },
+  {
+    "macro_industry": "Finance",
+    "sub_industry": "Mutual fund and investment distribution services",
+    "description": "AMFI-registered mutual fund distributors and investment platforms providing financial advisory and investment distribution services to retail investors, HNIs, and corporates for wealth creation through equity funds, debt funds, hybrid funds, index funds, and ETFs. Revenue comes from upfront commissions and trail commissions on assets under management. RIA-registered advisors provide fee-only advice without commission conflicts. Digital wealth platforms have democratised mutual fund investment through paperless KYC, SIP automation, and goal-based investment planning. Corporate treasury management, direct plan distribution, and NRI investment advisory are specialised revenue streams within the broader investment distribution business."
+  },
+  {
+    "macro_industry": "Education",
+    "sub_industry": "Corporate training and learning development",
+    "description": "Companies providing learning and development solutions to corporate clients including leadership development programmes, functional skills training, soft skills workshops, compliance training, sales force effectiveness programmes, and digital skills upskilling. Delivery formats span residential residential workshops, virtual instructor-led training, e-learning modules, and blended learning journeys. Revenue is project and retainer-based with large corporations outsourcing entire L&D function management. Content development services for custom e-learning modules, gamified simulations, and video-based microlearning are adjacent revenue streams. Measurement of training effectiveness and skill development ROI through assessments and performance tracking are key differentiators."
+  },
+  {
+    "macro_industry": "Technology",
+    "sub_industry": "Game development and interactive software studio",
+    "description": "Companies developing video games, mobile games, casual and hyper-casual games, and interactive simulations for global and Indian audiences. They also provide game development outsourcing services to international game publishers for art production, level design, and quality assurance. Revenue from original games comes from in-app purchases, advertising, and game licensing while work-for-hire services generate project-based revenue. Unity and Unreal Engine expertise, UI/UX design quality, and retention-driven game economy design define competitive positioning. The Indian gaming market is growing rapidly driven by mobile gaming penetration and esports ecosystem development."
+  },
+  {
+    "macro_industry": "Healthcare",
+    "sub_industry": "Mental health counseling and psychiatry services",
+    "description": "Companies providing outpatient mental health services including individual therapy, group counseling, psychiatry consultation, neuropsychological assessment, addiction treatment, and corporate employee assistance programmes. Technology platforms enable teletherapy and app-based mental health support. Growing awareness, destigmatisation, and corporate EAP mandates are expanding addressable markets beyond traditional in-clinic care. Revenue is per-session consultation fees, subscription mental wellness plans, and enterprise EAP contracts with corporates, insurance companies, and government health schemes. Qualified clinical psychologists, licensed counsellors, and psychiatrists are the core workforce with therapist credentialing and supervision critical to clinical quality assurance."
+  },
+  {
+    "macro_industry": "Agriculture",
+    "sub_industry": "Aquaculture and fisheries processing",
+    "description": "Companies engaged in shrimp farming, fish aquaculture, seafood processing, and export of frozen seafood including shrimp, fish fillets, cephalopods, and processed seafood products to the United States, European Union, Japan, and Southeast Asia. India is one of the world's largest seafood exporters with Andhra Pradesh and Gujarat being major shrimp production states. Revenue depends on export realisations, commodity price cycles, and compliance with importing country food safety standards including US FDA import alerts and EU export approvals. Value-added processing including ready-to-cook and ready-to-eat formats commands premium margins over commodity frozen seafood exports."
+  },
+  {
+    "macro_industry": "Logistics",
+    "sub_industry": "Port and shipping logistics services",
+    "description": "Companies operating port terminals, container freight stations, inland container depots, ship agencies, stevedoring services, and port-related value-added services for containerised and bulk cargo handling at Indian ports including JNPT, Mundra, Chennai, and Visakhapatnam. Revenue comes from container handling charges, storage, reefer plug charges, and agency commissions. Privatisation of port terminals under PPP frameworks has attracted corporate investment into port infrastructure. Connectivity to rail and road inland transport networks determines port competitiveness. Policy support under Sagarmala programme is expanding coastal shipping, port modernisation, and maritime cluster development across India's coastline."
+  },
+  {
+    "macro_industry": "Manufacturing",
+    "sub_industry": "Ceramic tile and building material manufacturing",
+    "description": "Companies manufacturing ceramic tiles, vitrified tiles, sanitaryware, stone products, and other construction building materials for residential and commercial construction applications. Morbi in Gujarat is the world's largest ceramic tile production cluster with hundreds of manufacturers supplying domestic and export markets. Revenue depends on construction sector activity, real estate demand, and raw material clay and energy costs. Value segments include designer tiles, large-format vitrified tiles, bathroom accessories matching sets, and branded premium ranges. Export to the Middle East, Africa, and Southeast Asia is a significant market dimension alongside robust domestic demand from India's growing construction market."
+  },
+  {
+    "macro_industry": "Other",
+    "sub_industry": "Non-profit NGO and social enterprise development",
+    "description": "Non-governmental organisations, Section 8 companies, and hybrid social enterprises working on livelihood development, education access, healthcare for underserved communities, women empowerment, environmental conservation, and disaster response. Revenue comes from institutional grants from government agencies, bilateral donors, corporate CSR funds, and public fundraising. Programme delivery spans direct implementation, fellowship models, and capacity building for grassroots organisations. Impact measurement frameworks including theory of change, SROI, and SDG alignment are becoming standard for attracting institutional funding. Many social enterprises generate partial earned revenue through social product sales, skill training programme fees, and social franchise models while maintaining mission alignment."
+  }
+]

@@ -1,0 +1,3046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSS Reader — IntelliScope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       RESET & TOKENS
+    ═══════════════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased
+    }
+
+    :root {
+      /* Brand */
+      --accent: #0ea5e9;
+      --accent-dk: #0284c7;
+      --accent-lt: #e0f2fe;
+      --accent-mid: #bae6fd;
+
+      /* Sidebar (dark) */
+      --sb-bg: #0f172a;
+      --sb-surface: #1e293b;
+      --sb-hover: #1e293b;
+      --sb-active-bg: rgba(14, 165, 233, .13);
+      --sb-border: rgba(255, 255, 255, .07);
+      --sb-text: #94a3b8;
+      --sb-text-active: #f1f5f9;
+      --sb-text-muted: #475569;
+
+      /* Content */
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --surface3: #f1f5f9;
+      --border: #e2e8f0;
+      --border2: #bae6fd;
+
+      /* Text */
+      --text: #0f172a;
+      --text2: #334155;
+      --text3: #64748b;
+      --text4: #94a3b8;
+
+      /* Status */
+      --green: #22c55e;
+      --green-lt: #dcfce7;
+      --amber: #f59e0b;
+      --amber-lt: #fef3c7;
+      --red: #ef4444;
+      --red-lt: #fee2e2;
+      --purple: #8b5cf6;
+      --purple-lt: #ede9fe;
+
+      /* Geometry */
+      --r: 8px;
+      --r-sm: 5px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+
+      /* Shadows */
+      --sh-sm: 0 1px 3px rgba(15, 23, 42, .07), 0 1px 2px rgba(15, 23, 42, .05);
+      --sh: 0 4px 6px rgba(15, 23, 42, .06), 0 2px 4px rgba(15, 23, 42, .05);
+      --sh-lg: 0 10px 25px rgba(15, 23, 42, .1), 0 4px 10px rgba(15, 23, 42, .07);
+      --sh-xl: 0 20px 40px rgba(15, 23, 42, .14);
+
+      /* Font */
+      --ff: 'Inter', system-ui, sans-serif;
+      --ff-serif: 'Lora', Georgia, serif;
+    }
+
+    /* Dark mode */
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface2: #162032;
+      --surface3: #243248;
+      --border: #2d3f57;
+      --border2: #1d4ed8;
+      --text: #f1f5f9;
+      --text2: #cbd5e1;
+      --text3: #94a3b8;
+      --text4: #475569;
+      --sb-bg: #080f1c;
+      --sb-surface: #0f172a;
+      --sh-sm: 0 1px 3px rgba(0, 0, 0, .25);
+      --sh: 0 4px 6px rgba(0, 0, 0, .3);
+    }
+
+    body {
+      font-family: var(--ff);
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      transition: background .2s, color .2s
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       APP SHELL — 3-column grid
+    ═══════════════════════════════════════════════════════ */
+    .app {
+      display: grid;
+      grid-template-columns: 240px 360px 1fr;
+      height: 100vh;
+      overflow: hidden
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SIDEBAR
+    ═══════════════════════════════════════════════════════ */
+    .sidebar {
+      background: var(--sb-bg);
+      border-right: 1px solid var(--sb-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: width .22s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 56px
+    }
+
+    /* Logo */
+    .sb-logo {
+      padding: 16px 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--sb-border);
+      flex-shrink: 0;
+    }
+
+    .sb-logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, .35);
+    }
+
+    .sb-logo-mark i {
+      color: #fff;
+      font-size: 16px
+    }
+
+    .sb-logo-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sb-text-active);
+      letter-spacing: -.3px;
+      white-space: nowrap
+    }
+
+    .sb-logo-text span {
+      color: var(--accent)
+    }
+
+    .sb-collapse-btn {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: none;
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      flex-shrink: 0
+    }
+
+    .sb-collapse-btn:hover {
+      color: var(--sb-text-active);
+      background: var(--sb-hover)
+    }
+
+    .sidebar.collapsed .sb-logo-text,
+    .sidebar.collapsed .sb-logo-mark~.sb-logo-text {
+      display: none
+    }
+
+    .sidebar.collapsed .sb-collapse-btn {
+      margin-left: 0
+    }
+
+    /* Back link */
+    .sb-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      margin: 8px 8px 0;
+      border-radius: var(--r-sm);
+      font-size: 11.5px;
+      color: var(--sb-text);
+      text-decoration: none;
+      transition: all .15s;
+      border: 1px solid var(--sb-border);
+    }
+
+    .sb-back:hover {
+      color: var(--sb-text-active);
+      background: var(--sb-hover);
+      border-color: rgba(255, 255, 255, .1)
+    }
+
+    .sb-back i {
+      font-size: 14px
+    }
+
+    .sidebar.collapsed .sb-back span {
+      display: none
+    }
+
+    /* Nav sections */
+    .sb-section {
+      padding: 16px 8px 4px;
+      flex-shrink: 0
+    }
+
+    .sb-section-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--sb-text-muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      padding: 0 8px;
+      margin-bottom: 3px
+    }
+
+    .sidebar.collapsed .sb-section-lbl {
+      display: none
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--sb-text);
+      transition: all .15s;
+      font-size: 13px;
+      position: relative;
+      user-select: none;
+      width: 100%;
+    }
+
+    .sb-item:hover {
+      background: var(--sb-hover);
+      color: var(--sb-text-active)
+    }
+
+    .sb-item.active {
+      background: var(--sb-active-bg);
+      color: var(--accent)
+    }
+
+    .sb-item.active i {
+      color: var(--accent)
+    }
+
+    .sb-item i {
+      font-size: 16px;
+      flex-shrink: 0;
+      color: var(--sb-text);
+      transition: color .15s
+    }
+
+    .sb-item:hover i {
+      color: var(--sb-text-active)
+    }
+
+    .sb-item .sb-item-label {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .sidebar.collapsed .sb-item .sb-item-label {
+      display: none
+    }
+
+    .sb-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      min-width: 18px;
+      text-align: center;
+      line-height: 16px;
+      height: 16px
+    }
+
+    .sb-badge.muted {
+      background: var(--sb-surface);
+      color: var(--sb-text)
+    }
+
+    .sidebar.collapsed .sb-badge {
+      display: none
+    }
+
+    /* Feeds list in sidebar */
+    .sb-feeds-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 8px
+    }
+
+    .sb-feeds-scroll::-webkit-scrollbar {
+      width: 3px
+    }
+
+    .sb-feeds-scroll::-webkit-scrollbar-thumb {
+      background: var(--sb-border);
+      border-radius: 2px
+    }
+
+    .sb-feed-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--sb-text);
+      transition: all .15s;
+      font-size: 12.5px;
+      position: relative;
+      margin: 0 8px;
+    }
+
+    .sb-feed-item:hover {
+      background: var(--sb-hover);
+      color: var(--sb-text-active)
+    }
+
+    .sb-feed-item.active {
+      background: var(--sb-active-bg);
+      color: var(--accent)
+    }
+
+    .sb-feed-item .feed-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .sb-feed-item .feed-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .sb-feed-item .feed-count {
+      font-size: 10px;
+      color: var(--sb-text-muted);
+      flex-shrink: 0
+    }
+
+    .sb-feed-item.active .feed-count {
+      color: var(--accent);
+      opacity: .7
+    }
+
+    .sidebar.collapsed .sb-feed-item .feed-name,
+    .sidebar.collapsed .sb-feed-item .feed-count {
+      display: none
+    }
+
+    .sb-add-btn {
+      margin: 6px 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      color: var(--accent);
+      border: 1px dashed rgba(14, 165, 233, .3);
+      cursor: pointer;
+      background: none;
+      width: calc(100% - 16px);
+      transition: all .15s;
+    }
+
+    .sb-add-btn:hover {
+      background: var(--sb-active-bg);
+      border-color: var(--accent)
+    }
+
+    .sidebar.collapsed .sb-add-btn span {
+      display: none
+    }
+
+    /* Sidebar footer */
+    .sb-footer {
+      border-top: 1px solid var(--sb-border);
+      padding: 10px 8px;
+      flex-shrink: 0;
+      display: flex;
+      gap: 4px;
+    }
+
+    .sb-footer-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: var(--r-sm);
+      font-size: 11.5px;
+      color: var(--sb-text);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .sb-footer-btn:hover {
+      background: var(--sb-hover);
+      color: var(--sb-text-active)
+    }
+
+    .sb-footer-btn i {
+      font-size: 15px
+    }
+
+    .sb-footer-btn.active {
+      color: var(--accent)
+    }
+
+    .sidebar.collapsed .sb-footer-btn span {
+      display: none
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       ARTICLE LIST PANEL
+    ═══════════════════════════════════════════════════════ */
+    .list-panel {
+      background: var(--surface2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Panel header */
+    .list-header {
+      padding: 14px 16px 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .list-header-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    .list-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .list-count {
+      font-size: 11px;
+      color: var(--text4);
+      font-weight: 500;
+      background: var(--surface3);
+      padding: 2px 8px;
+      border-radius: 10px;
+      flex-shrink: 0
+    }
+
+    /* Filter tabs */
+    .list-tabs {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      margin: 0 -16px
+    }
+
+    .list-tab {
+      flex: 1;
+      padding: 8px 4px;
+      border: none;
+      background: none;
+      font-size: 12px;
+      font-family: var(--ff);
+      color: var(--text3);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px
+    }
+
+    .list-tab:hover {
+      color: var(--text2)
+    }
+
+    .list-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600
+    }
+
+    .list-tab .tab-count {
+      font-size: 10px;
+      background: var(--surface3);
+      padding: 1px 5px;
+      border-radius: 8px;
+      color: var(--text4)
+    }
+
+    .list-tab.active .tab-count {
+      background: var(--accent-lt);
+      color: var(--accent)
+    }
+
+    /* Toolbar */
+    .list-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .search-wrap {
+      flex: 1;
+      position: relative
+    }
+
+    .search-wrap i {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text4);
+      font-size: 14px;
+      pointer-events: none
+    }
+
+    .list-search {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 6px 9px 6px 30px;
+      font-size: 12.5px;
+      font-family: var(--ff);
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border .15s
+    }
+
+    .list-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-lt)
+    }
+
+    .tool-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--text3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      padding: 0;
+      transition: all .15s;
+      flex-shrink: 0
+    }
+
+    .tool-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent-mid);
+      background: var(--accent-lt)
+    }
+
+    .tool-btn.active {
+      color: var(--accent);
+      border-color: var(--accent-mid);
+      background: var(--accent-lt)
+    }
+
+    .sort-select {
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-family: var(--ff);
+      color: var(--text3);
+      background: var(--surface);
+      outline: none;
+      cursor: pointer;
+      transition: border .15s
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent)
+    }
+
+    /* Articles list */
+    .articles-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .articles-scroll::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .articles-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px
+    }
+
+    /* Article card */
+    .a-card {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: background .12s;
+      position: relative;
+      border-left: 3px solid transparent;
+    }
+
+    .a-card:hover {
+      background: var(--surface3)
+    }
+
+    .a-card.unread {
+      border-left-color: var(--accent)
+    }
+
+    .a-card.selected {
+      background: var(--accent-lt);
+      border-left-color: var(--accent)
+    }
+
+    .a-card.selected:hover {
+      background: var(--accent-lt)
+    }
+
+    [data-theme="dark"] .a-card.selected {
+      background: rgba(14, 165, 233, .12)
+    }
+
+    .a-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px
+    }
+
+    .a-favicon {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      object-fit: cover;
+      flex-shrink: 0
+    }
+
+    .a-source {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px
+    }
+
+    .a-card.unread .a-source {
+      color: var(--accent)
+    }
+
+    .a-time {
+      font-size: 10.5px;
+      color: var(--text4);
+      margin-left: auto;
+      white-space: nowrap;
+      flex-shrink: 0
+    }
+
+    .a-ai-badge {
+      background: var(--purple-lt);
+      color: var(--purple);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: .04em;
+      flex-shrink: 0
+    }
+
+    .a-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .a-card.unread .a-title {
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .a-card.read .a-title {
+      color: var(--text3);
+      font-weight: 400
+    }
+
+    .a-excerpt {
+      font-size: 12px;
+      color: var(--text3);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 7px
+    }
+
+    .a-footer {
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .a-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text4);
+      font-weight: 500
+    }
+
+    .a-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 2px
+    }
+
+    .a-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text4);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      padding: 0;
+      transition: all .15s
+    }
+
+    .a-btn:hover {
+      color: var(--accent);
+      background: var(--accent-lt)
+    }
+
+    .a-btn.saved {
+      color: var(--accent)
+    }
+
+    /* Compact view */
+    .articles-scroll.compact .a-excerpt {
+      display: none
+    }
+
+    .articles-scroll.compact .a-footer {
+      display: none
+    }
+
+    .articles-scroll.compact .a-card {
+      padding: 9px 16px
+    }
+
+    /* Empty & error states */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      gap: 10px;
+      text-align: center;
+      color: var(--text4)
+    }
+
+    .empty-state i {
+      font-size: 42px;
+      opacity: .6
+    }
+
+    .empty-state h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text3);
+      margin: 0
+    }
+
+    .empty-state p {
+      font-size: 12.5px;
+      color: var(--text4);
+      margin: 0;
+      line-height: 1.6
+    }
+
+    .empty-cta {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--r);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: var(--ff);
+      transition: opacity .15s
+    }
+
+    .empty-cta:hover {
+      opacity: .88
+    }
+
+    /* Loading progress bar */
+    .list-progress {
+      height: 2px;
+      background: var(--border);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden
+    }
+
+    .list-progress-bar {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: prog-sweep 1.3s ease-in-out infinite;
+      display: none
+    }
+
+    .list-progress.active .list-progress-bar {
+      display: block
+    }
+
+    @keyframes prog-sweep {
+      0% {
+        left: -60%
+      }
+
+      100% {
+        left: 160%
+      }
+    }
+
+    /* Skeletons */
+    .skel {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px
+    }
+
+    .skel-line {
+      height: 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--surface3) 25%, var(--surface2) 50%, var(--surface3) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite
+    }
+
+    [data-theme="dark"] .skel-line {
+      background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
+      background-size: 200% 100%;
+    }
+
+    .skel-line.w20 {
+      width: 20%
+    }
+
+    .skel-line.w35 {
+      width: 35%
+    }
+
+    .skel-line.w55 {
+      width: 55%
+    }
+
+    .skel-line.w75 {
+      width: 75%
+    }
+
+    .skel-line.w90 {
+      width: 90%
+    }
+
+    .skel-line.h5 {
+      height: 5px
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0
+      }
+
+      100% {
+        background-position: -200% 0
+      }
+    }
+
+    .scroll-sentinel {
+      height: 1px;
+      flex-shrink: 0
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       READER PANEL
+    ═══════════════════════════════════════════════════════ */
+    .reader-panel {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Empty state */
+    .reader-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 40px;
+      color: var(--text4)
+    }
+
+    .reader-empty-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px
+    }
+
+    .reader-empty h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text3)
+    }
+
+    .reader-empty p {
+      font-size: 12.5px;
+      color: var(--text4);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 240px
+    }
+
+    .reader-shortcuts {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .kbd-hint {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text4)
+    }
+
+    .kbd {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: monospace;
+      font-size: 10.5px;
+      color: var(--text3)
+    }
+
+    /* Reader content */
+    .reader-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    /* Reading progress bar */
+    .reading-progress-bar {
+      height: 3px;
+      background: var(--border);
+      flex-shrink: 0;
+      position: relative
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width .1s linear;
+      border-radius: 0 2px 2px 0
+    }
+
+    /* Reader toolbar */
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .reader-source-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text3);
+      margin-right: 4px
+    }
+
+    .reader-source-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%
+    }
+
+    .reader-date {
+      font-size: 11.5px;
+      color: var(--text4)
+    }
+
+    .reader-time-to-read {
+      font-size: 11px;
+      color: var(--text4);
+      padding: 3px 8px;
+      background: var(--surface3);
+      border-radius: 10px;
+      border: 1px solid var(--border)
+    }
+
+    .reader-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 5px
+    }
+
+    .reader-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--text3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all .15s;
+      padding: 0
+    }
+
+    .reader-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent-mid);
+      background: var(--accent-lt)
+    }
+
+    .reader-btn.saved {
+      color: var(--accent);
+      border-color: var(--accent-mid);
+      background: var(--accent-lt)
+    }
+
+    .font-size-wrap {
+      display: flex;
+      gap: 2px
+    }
+
+    /* Reader body */
+    .reader-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 44px 60px;
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .reader-body::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .reader-body::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px
+    }
+
+    .reader-title {
+      font-family: var(--ff-serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 20px;
+      letter-spacing: -.2px
+    }
+
+    /* AI Summary card */
+    .ai-summary-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, .06) 0%, rgba(124, 58, 237, .06) 100%);
+      border: 1px solid rgba(14, 165, 233, .2);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      margin-bottom: 24px
+    }
+
+    .ai-summary-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px
+    }
+
+    .ai-icon-wrap {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .ai-icon-wrap i {
+      color: #fff;
+      font-size: 12px
+    }
+
+    .ai-summary-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .ai-summary-text {
+      font-size: 13.5px;
+      color: var(--text2);
+      line-height: 1.7
+    }
+
+    /* Article body text */
+    .article-body {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 24px
+    }
+
+    .article-body p {
+      margin: 0 0 14px
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0
+    }
+
+    .article-body.size-sm {
+      font-size: 13.5px
+    }
+
+    .article-body.size-lg {
+      font-size: 16.5px
+    }
+
+    /* Tags & Entities */
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text4);
+      margin: 22px 0 8px
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all .15s;
+      font-weight: 500
+    }
+
+    .chip.org {
+      background: var(--accent-lt);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid)
+    }
+
+    .chip.org:hover {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .chip.person {
+      background: var(--green-lt);
+      color: #16a34a;
+      border: 1px solid #bbf7d0
+    }
+
+    .chip.gpe {
+      background: var(--amber-lt);
+      color: #b45309;
+      border: 1px solid #fde68a
+    }
+
+    .chip.tech {
+      background: var(--surface3);
+      color: var(--text3);
+      border: 1px solid var(--border)
+    }
+
+    .chip.tech:hover {
+      background: var(--accent-lt);
+      color: var(--accent);
+      border-color: var(--accent-mid)
+    }
+
+    /* Related articles */
+    .related-section {
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      padding-top: 20px
+    }
+
+    .related-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .related-card {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: background .12s;
+      align-items: flex-start;
+      border: 1px solid transparent
+    }
+
+    .related-card:hover {
+      background: var(--surface3);
+      border-color: var(--border)
+    }
+
+    .related-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text4);
+      width: 18px;
+      flex-shrink: 0;
+      margin-top: 2px
+    }
+
+    .related-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .related-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .related-card:hover .related-title {
+      color: var(--accent)
+    }
+
+    .related-meta {
+      font-size: 11px;
+      color: var(--text4)
+    }
+
+    /* Read full link */
+    .read-full-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 11px 22px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--r);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .15s;
+      font-family: var(--ff)
+    }
+
+    .read-full-btn:hover {
+      background: var(--accent-dk);
+      transform: translateY(-1px);
+      box-shadow: var(--sh)
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       ADD FEED MODAL
+    ═══════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px)
+    }
+
+    .modal-overlay.open {
+      display: flex
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      padding: 28px;
+      width: 500px;
+      max-width: 95vw;
+      box-shadow: var(--sh-xl);
+      border: 1px solid var(--border);
+      animation: modal-in .18s ease
+    }
+
+    @keyframes modal-in {
+      from {
+        opacity: 0;
+        transform: scale(.97) translateY(-8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-lt);
+      border: 1px solid var(--accent-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .modal-icon i {
+      color: var(--accent);
+      font-size: 20px
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px
+    }
+
+    .modal-subtitle {
+      font-size: 12.5px;
+      color: var(--text4);
+      line-height: 1.5
+    }
+
+    .modal-close {
+      margin-left: auto;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text4);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s
+    }
+
+    .modal-close:hover {
+      background: var(--surface3);
+      color: var(--text2)
+    }
+
+    .form-field {
+      margin-bottom: 14px
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text3);
+      margin-bottom: 5px;
+      letter-spacing: .02em
+    }
+
+    .form-hint {
+      font-size: 11px;
+      color: var(--text4);
+      margin-left: 4px;
+      font-weight: 400
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-family: var(--ff);
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border .15s, box-shadow .15s;
+      box-sizing: border-box
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-lt)
+    }
+
+    .form-select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: var(--ff);
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      cursor: pointer;
+      transition: border .15s
+    }
+
+    .form-select:focus {
+      border-color: var(--accent)
+    }
+
+    .detect-result {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      display: none;
+      line-height: 1.5
+    }
+
+    .detect-result.visible {
+      display: block
+    }
+
+    .detect-result.success {
+      background: var(--green-lt);
+      color: #15803d;
+      border: 1px solid #bbf7d0
+    }
+
+    .detect-result.error {
+      background: var(--red-lt);
+      color: #b91c1c;
+      border: 1px solid #fecaca
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border)
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--ff);
+      cursor: pointer;
+      border: none;
+      transition: all .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dk)
+    }
+
+    .btn-primary:disabled {
+      opacity: .55;
+      cursor: not-allowed
+    }
+
+    .btn-ghost {
+      background: none;
+      color: var(--text3);
+      border: 1px solid var(--border)
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface3);
+      color: var(--text2)
+    }
+
+    .detect-btn {
+      padding: 9px 14px;
+      white-space: nowrap;
+      flex-shrink: 0
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════════════════════ */
+    #toast-root {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none
+    }
+
+    .toast {
+      background: var(--text);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-family: var(--ff);
+      font-weight: 500;
+      box-shadow: var(--sh-lg);
+      opacity: 0;
+      transform: translateY(8px) scale(.97);
+      transition: all .22s cubic-bezier(.34, 1.56, .64, 1);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 320px;
+      min-width: 200px
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .toast.success {
+      background: #15803d
+    }
+
+    .toast.error {
+      background: #b91c1c
+    }
+
+    .toast.info {
+      background: var(--accent)
+    }
+
+    .toast i {
+      font-size: 16px;
+      flex-shrink: 0
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SHORTCUTS OVERLAY
+    ═══════════════════════════════════════════════════════ */
+    .shortcuts-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px)
+    }
+
+    .shortcuts-overlay.open {
+      display: flex
+    }
+
+    .shortcuts-card {
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      padding: 28px;
+      width: 480px;
+      max-width: 95vw;
+      box-shadow: var(--sh-xl);
+      border: 1px solid var(--border)
+    }
+
+    .shortcuts-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px
+    }
+
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0
+    }
+
+    .shortcut-key {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--text3);
+      min-width: 32px;
+      text-align: center;
+      flex-shrink: 0
+    }
+
+    .shortcut-desc {
+      font-size: 12.5px;
+      color: var(--text3)
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SCROLLBARS
+    ═══════════════════════════════════════════════════════ */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       TRANSITIONS
+    ═══════════════════════════════════════════════════════ */
+    .fade-in {
+      animation: fade-in .2s ease
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app" id="app">
+
+    <!-- ════════════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Logo -->
+      <div class="sb-logo">
+        <img src="/assets/researchwire_logo.png" alt="Researchwire" style="height: 22px; filter: brightness(0) invert(1); margin-left: 4px;">
+        <button class="sb-collapse-btn" id="sb-collapse-btn" title="Collapse sidebar" style="margin-left: auto;">
+          <i class="ti ti-layout-sidebar-left-collapse"></i>
+        </button>
+      </div>
+
+      <!-- Back to intelligence -->
+      <a class="sb-back" href="/" title="Back to Intelligence Platform">
+        <i class="ti ti-arrow-left"></i>
+        <span>Intelligence</span>
+      </a>
+
+      <!-- Main nav -->
+      <div class="sb-section">
+        <div class="sb-section-lbl">Discover</div>
+        <div class="sb-item active" data-nav="all" id="nav-all">
+          <i class="ti ti-layout-grid"></i>
+          <span class="sb-item-label">All Articles</span>
+          <span class="sb-badge muted" id="badge-all">0</span>
+        </div>
+        <div class="sb-item" data-nav="unread" id="nav-unread">
+          <i class="ti ti-circle-dot"></i>
+          <span class="sb-item-label">Unread</span>
+          <span class="sb-badge" id="badge-unread" style="display:none"></span>
+        </div>
+        <div class="sb-item" data-nav="bookmarked" id="nav-bookmarked">
+          <i class="ti ti-bookmark"></i>
+          <span class="sb-item-label">Saved</span>
+        </div>
+        <div class="sb-item" data-nav="today" id="nav-today">
+          <i class="ti ti-calendar-today"></i>
+          <span class="sb-item-label">Today</span>
+        </div>
+      </div>
+
+      <!-- Feeds -->
+      <div class="sb-section">
+        <div class="sb-section-lbl">My Feeds</div>
+      </div>
+      <div class="sb-feeds-scroll" id="sb-feeds-scroll">
+        <!-- feeds rendered by JS -->
+        <div class="sb-item" style="opacity:.4;pointer-events:none;justify-content:center">
+          <i class="ti ti-loader-2" style="animation:spin 1s linear infinite;font-size:16px"></i>
+        </div>
+      </div>
+
+      <!-- Add feed button -->
+      <button class="sb-add-btn" id="sb-add-btn">
+        <i class="ti ti-plus" style="font-size:15px;flex-shrink:0"></i>
+        <span>Add Feed</span>
+      </button>
+
+      <!-- Footer -->
+      <div class="sb-footer">
+        <button class="sb-footer-btn" id="sb-refresh-btn" title="Refresh feeds">
+          <i class="ti ti-refresh" id="sb-refresh-icon"></i>
+          <span>Refresh</span>
+        </button>
+        <button class="sb-footer-btn" id="sb-theme-btn" title="Toggle dark mode">
+          <i class="ti ti-moon" id="sb-theme-icon"></i>
+          <span>Theme</span>
+        </button>
+        <button class="sb-footer-btn" id="sb-shortcuts-btn" title="Keyboard shortcuts (?)">
+          <i class="ti ti-keyboard"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ════════════════════════════════════════════
+       ARTICLE LIST PANEL
+  ════════════════════════════════════════════ -->
+    <section class="list-panel" id="list-panel">
+      <div class="list-header">
+        <div class="list-header-top">
+          <span class="list-title" id="list-title">All Articles</span>
+          <span class="list-count" id="list-count"></span>
+        </div>
+        <div class="list-tabs">
+          <button class="list-tab active" data-tab="all">
+            <i class="ti ti-layout-list"></i> All
+          </button>
+          <button class="list-tab" data-tab="unread">
+            <i class="ti ti-circle-dot"></i> Unread
+            <span class="tab-count" id="tab-unread-count"></span>
+          </button>
+          <button class="list-tab" data-tab="bookmarked">
+            <i class="ti ti-bookmark"></i> Saved
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading progress bar -->
+      <div class="list-progress" id="list-progress">
+        <div class="list-progress-bar"></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="list-toolbar">
+        <div class="search-wrap">
+          <i class="ti ti-search"></i>
+          <input type="text" class="list-search" id="list-search" placeholder="Search articles…" autocomplete="off">
+        </div>
+        <select class="sort-select" id="sort-select" title="Sort order">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
+        <button class="tool-btn active" id="view-comfortable" title="Comfortable view">
+          <i class="ti ti-layout-cards"></i>
+        </button>
+        <button class="tool-btn" id="view-compact" title="Compact view">
+          <i class="ti ti-list"></i>
+        </button>
+        <button class="tool-btn" id="mark-all-read-btn" title="Mark all as read">
+          <i class="ti ti-checks"></i>
+        </button>
+      </div>
+
+      <!-- Articles -->
+      <div class="articles-scroll" id="articles-scroll">
+        <!-- cards rendered by JS -->
+      </div>
+      <div class="scroll-sentinel" id="scroll-sentinel"></div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+       READER PANEL
+  ════════════════════════════════════════════ -->
+    <main class="reader-panel" id="reader-panel">
+      <!-- Empty state -->
+      <div class="reader-empty" id="reader-empty">
+        <div class="reader-empty-icon"><i class="ti ti-book-2"></i></div>
+        <h2>Select an article</h2>
+        <p>Click any article in the list to start reading. Your progress is saved automatically.</p>
+        <div class="reader-shortcuts">
+          <div class="kbd-hint"><span class="kbd">J</span> / <span class="kbd">K</span> <span>Navigate</span></div>
+          <div class="kbd-hint"><span class="kbd">B</span> <span>Bookmark</span></div>
+          <div class="kbd-hint"><span class="kbd">O</span> <span>Open original</span></div>
+          <div class="kbd-hint"><span class="kbd">?</span> <span>All shortcuts</span></div>
+        </div>
+      </div>
+
+      <!-- Loaded content -->
+      <div class="reader-content" id="reader-content" style="display:none">
+        <div class="reading-progress-bar">
+          <div class="reading-progress-fill" id="reading-progress-fill"></div>
+        </div>
+        <div class="reader-toolbar" id="reader-toolbar"></div>
+        <div class="reader-body" id="reader-body"></div>
+      </div>
+    </main>
+
+  </div><!-- /app -->
+
+  <!-- ════════════════════════════════════════════
+     ADD FEED MODAL
+════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="add-feed-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-icon"><i class="ti ti-rss"></i></div>
+        <div>
+          <div class="modal-title">Add RSS / Atom Feed</div>
+          <div class="modal-subtitle">Subscribe to a blog, news site, or podcast</div>
+        </div>
+        <button class="modal-close" id="modal-close-btn"><i class="ti ti-x"></i></button>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Feed URL <span class="form-hint">— paste any URL, we'll find the feed</span></label>
+        <div class="form-row">
+          <input type="url" class="form-input" id="modal-url" placeholder="https://techcrunch.com" autocomplete="off">
+          <button class="btn btn-ghost detect-btn" id="modal-detect-btn">
+            <i class="ti ti-radar"></i> Detect
+          </button>
+        </div>
+        <div class="detect-result" id="modal-detect-result"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field" style="flex:1">
+          <label class="form-label">Display Name <span class="form-hint">(optional)</span></label>
+          <input type="text" class="form-input" id="modal-name" placeholder="e.g. TechCrunch">
+        </div>
+        <div class="form-field" style="flex:1">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="modal-category">
+            <option value="">Uncategorized</option>
+            <option value="Tech">Tech</option>
+            <option value="AI">AI / ML</option>
+            <option value="Security">Security</option>
+            <option value="Business">Business</option>
+            <option value="Science">Science</option>
+            <option value="Finance">Finance</option>
+            <option value="Design">Design</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="modal-save-btn">
+          <i class="ti ti-plus"></i> Add Feed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     KEYBOARD SHORTCUTS OVERLAY
+════════════════════════════════════════════ -->
+  <div class="shortcuts-overlay" id="shortcuts-overlay">
+    <div class="shortcuts-card">
+      <div class="shortcuts-title">⌨️ Keyboard Shortcuts</div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><span class="shortcut-key">J</span><span class="shortcut-desc">Next article</span>
+        </div>
+        <div class="shortcut-item"><span class="shortcut-key">K</span><span class="shortcut-desc">Previous
+            article</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">↑↓</span><span class="shortcut-desc">Navigate list</span>
+        </div>
+        <div class="shortcut-item"><span class="shortcut-key">Enter</span><span class="shortcut-desc">Open
+            selected</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">B</span><span class="shortcut-desc">Bookmark / Save</span>
+        </div>
+        <div class="shortcut-item"><span class="shortcut-key">O</span><span class="shortcut-desc">Open original
+            URL</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">R</span><span class="shortcut-desc">Refresh list</span>
+        </div>
+        <div class="shortcut-item"><span class="shortcut-key">A</span><span class="shortcut-desc">Add feed</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">+/-</span><span class="shortcut-desc">Font size</span>
+        </div>
+        <div class="shortcut-item"><span class="shortcut-key">D</span><span class="shortcut-desc">Toggle dark
+            mode</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">/</span><span class="shortcut-desc">Focus search</span>
+        </div>
+        <div class="shortcut-item"><span class="shortcut-key">Esc</span><span class="shortcut-desc">Close /
+            deselect</span></div>
+      </div>
+      <div style="margin-top:18px;text-align:center">
+        <button class="btn btn-ghost" id="shortcuts-close-btn" style="font-size:12px">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast root -->
+  <div id="toast-root"></div>
+
+  <!-- CSS spin animation (for refresh) -->
+  <style>
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg)
+      }
+    }
+
+    .spinning {
+      animation: spin .8s linear infinite
+    }
+  </style>
+
+  <!-- ════════════════════════════════════════════
+     APPLICATION SCRIPT
+════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ──────────────────────────────────────────────────────────
+       CONFIG
+    ────────────────────────────────────────────────────────── */
+    const API = 'http://localhost:8000';
+
+    /* ──────────────────────────────────────────────────────────
+       UTILITIES
+    ────────────────────────────────────────────────────────── */
+    async function api(path, opts) {
+      opts = opts || {};
+      const res = await fetch(API + path, opts);
+      if (!res.ok) {
+        const body = await res.json().catch(function () { return {}; });
+        throw new Error(body.detail || (res.status + ' ' + res.statusText));
+      }
+      return res.json();
+    }
+
+    function esc(s) {
+      if (!s) return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function relTime(ts) {
+      if (!ts) return '';
+      const d = (Date.now() - new Date(ts).getTime()) / 1000;
+      if (d < 60) return 'just now';
+      if (d < 3600) return Math.floor(d / 60) + 'm ago';
+      if (d < 86400) return Math.floor(d / 3600) + 'h ago';
+      if (d < 604800) return Math.floor(d / 86400) + 'd ago';
+      return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return '';
+      try {
+        return new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      } catch (e) { return String(ts).slice(0, 10); }
+    }
+
+    function readingTime(text) {
+      if (!text) return null;
+      const words = text.trim().split(/\s+/).length;
+      const mins = Math.max(1, Math.round(words / 200));
+      return mins + ' min read';
+    }
+
+    function hue(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = ((h * 31) + str.charCodeAt(i)) & 0xffffff;
+      return h % 360;
+    }
+
+    function textToHtml(text) {
+      if (!text) return '';
+      return text.split(/\n\n+/).map(function (p) {
+        return '<p>' + esc(p.trim()) + '</p>';
+      }).join('');
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       TOAST
+    ────────────────────────────────────────────────────────── */
+    function toast(msg, type, ms) {
+      type = type || 'info';
+      ms = ms || 3000;
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      const icons = { success: 'circle-check', error: 'circle-x', info: 'info-circle' };
+      el.innerHTML = '<i class="ti ti-' + (icons[type] || 'info-circle') + '"></i><span>' + esc(msg) + '</span>';
+      root.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('show'); });
+      setTimeout(function () {
+        el.classList.remove('show');
+        setTimeout(function () { el.remove(); }, 280);
+      }, ms);
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       STATE
+    ────────────────────────────────────────────────────────── */
+    const State = {
+      nav: 'all',           // 'all' | 'unread' | 'bookmarked' | 'today' | feed_url
+      tab: 'all',           // 'all' | 'unread' | 'bookmarked'
+      sort: 'newest',
+      search: '',
+      compact: false,
+      page: 1,
+      perPage: 30,
+      total: 0,
+      loading: false,
+      allLoaded: false,
+      activeId: null,
+      bookmarks: new Set(),
+      readSet: new Set(),
+      sources: [],
+      articles: [],
+      fontSize: 'md',       // 'sm' | 'md' | 'lg'
+      dark: false,
+      searchTimer: null,
+      scrollObserver: null,
+      readingProgressHandler: null,
+    };
+
+    /* ──────────────────────────────────────────────────────────
+       SOURCES (SIDEBAR)
+    ────────────────────────────────────────────────────────── */
+    async function loadSources() {
+      try {
+        const data = await api('/api/feeds/sources');
+        State.sources = data.sources || [];
+        renderSources(State.sources);
+        const unread = data.unread_count || 0;
+        const badge = document.getElementById('badge-unread');
+        if (unread > 0) {
+          badge.textContent = unread > 99 ? '99+' : unread;
+          badge.style.display = '';
+        } else {
+          badge.style.display = 'none';
+        }
+        document.getElementById('badge-all').textContent = State.sources.reduce(function (s, x) { return s + (x.article_count || 0); }, 0);
+      } catch (e) {
+        console.warn('loadSources:', e);
+      }
+    }
+
+    function renderSources(sources) {
+      const el = document.getElementById('sb-feeds-scroll');
+      if (!sources.length) {
+        el.innerHTML = '<div style="padding:12px 18px;font-size:12px;color:var(--sb-text);line-height:1.6">No feeds yet.<br>Click <strong style="color:var(--accent)">+ Add Feed</strong> to subscribe.</div>';
+        return;
+      }
+      el.innerHTML = sources.map(function (s) {
+        const h = hue(s.feed_url || s.name || '');
+        const active = State.nav === s.feed_url;
+        const unread = s.unread_count || 0;
+        return '<div class="sb-feed-item' + (active ? ' active' : '') + '" data-feed="' + esc(s.feed_url) + '">' +
+          '<span class="feed-dot" style="background:hsl(' + h + ',65%,55%)"></span>' +
+          '<span class="feed-name">' + esc(s.name || s.feed_url) + '</span>' +
+          (unread > 0 ? '<span class="feed-count">' + unread + '</span>' : '') +
+          '</div>';
+      }).join('');
+
+      el.querySelectorAll('.sb-feed-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          setNav(item.dataset.feed);
+        });
+      });
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       NAVIGATION
+    ────────────────────────────────────────────────────────── */
+    function setNav(nav) {
+      State.nav = nav;
+      State.tab = 'all';
+
+      // Update sidebar active state
+      document.querySelectorAll('.sb-item[data-nav]').forEach(function (el) {
+        el.classList.toggle('active', el.dataset.nav === nav);
+      });
+      document.querySelectorAll('.sb-feed-item').forEach(function (el) {
+        el.classList.toggle('active', el.dataset.feed === nav);
+      });
+
+      // Update list title
+      const titles = { all: 'All Articles', unread: 'Unread', bookmarked: 'Saved', today: "Today's Articles" };
+      let title = titles[nav];
+      if (!title) {
+        const src = State.sources.find(function (s) { return s.feed_url === nav; });
+        title = src ? src.name : 'Feed';
+      }
+      document.getElementById('list-title').textContent = title;
+
+      // Reset tabs to "all"
+      document.querySelectorAll('.list-tab').forEach(function (t) {
+        t.classList.toggle('active', t.dataset.tab === 'all');
+      });
+
+      loadArticles(true);
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       ARTICLES
+    ────────────────────────────────────────────────────────── */
+    async function loadArticles(reset) {
+      if (State.loading) return;
+      if (reset) {
+        State.page = 1;
+        State.allLoaded = false;
+        State.articles = [];
+        document.getElementById('articles-scroll').innerHTML = '';
+        renderSkeletons(7);
+      }
+      if (State.allLoaded) return;
+      State.loading = true;
+      setProgress(true);
+
+      try {
+        /* Build filter param */
+        let filter = State.tab;
+        if (State.nav === 'unread') filter = 'unread';
+        if (State.nav === 'bookmarked') filter = 'bookmarked';
+        if (State.nav === 'today') filter = 'all'; // handled via extra today param
+
+        const params = new URLSearchParams({
+          page: State.page,
+          per_page: State.perPage,
+          sort: State.sort,
+          filter: filter,
+        });
+        if (State.nav === 'today') params.set('today', '1');
+        const feedUrl = (State.nav !== 'all' && State.nav !== 'unread' && State.nav !== 'bookmarked' && State.nav !== 'today') ? State.nav : null;
+        if (feedUrl) params.set('feed_url', feedUrl);
+        if (State.search) params.set('q', State.search);
+
+        const data = await api('/api/articles?' + params.toString());
+        const articles = data.articles || [];
+        State.total = data.total || 0;
+
+        if (reset) document.getElementById('articles-scroll').innerHTML = '';
+
+        articles.forEach(function (a) {
+          if (a.is_bookmarked) State.bookmarks.add(a.id);
+          if (a.is_read) State.readSet.add(a.id);
+        });
+        State.articles.push.apply(State.articles, articles);
+        if (articles.length < State.perPage) State.allLoaded = true;
+        State.page++;
+
+        appendCards(articles);
+        updateCountLabel();
+      } catch (e) {
+        console.error('loadArticles:', e);
+        if (reset) {
+          document.getElementById('articles-scroll').innerHTML =
+            '<div class="empty-state"><i class="ti ti-wifi-off"></i><h3>Could not load articles</h3>' +
+            '<p>' + esc(e.message) + '</p>' +
+            '<button class="empty-cta" onclick="loadArticles(true)"><i class="ti ti-refresh"></i> Retry</button></div>';
+        }
+      } finally {
+        State.loading = false;
+        setProgress(false);
+      }
+    }
+
+    function appendCards(articles) {
+      const scroll = document.getElementById('articles-scroll');
+      scroll.querySelectorAll('.skel').forEach(function (el) { el.remove(); });
+
+      if (!articles.length && State.page === 2) {
+        const emptyMsgs = {
+          unread: ['No unread articles', 'You\'re all caught up! Check back later for new content.'],
+          bookmarked: ['No saved articles', 'Bookmark articles you want to read later by clicking the bookmark icon.'],
+          today: ['Nothing new today', 'No articles were published or fetched today yet.'],
+        };
+        const nav = State.nav;
+        const msgs = emptyMsgs[nav] || ['No articles found', 'Try adjusting your search or filters.'];
+        scroll.innerHTML = '<div class="empty-state"><i class="ti ti-inbox"></i><h3>' + msgs[0] + '</h3><p>' + msgs[1] + '</p></div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      articles.forEach(function (a) {
+        const card = buildCard(a);
+        frag.appendChild(card);
+      });
+      scroll.appendChild(frag);
+    }
+
+    function buildCard(a) {
+      const isRead = State.readSet.has(a.id);
+      const isBm = State.bookmarks.has(a.id);
+      const isSelected = a.id === State.activeId;
+      const h = hue(a.feed_url || a.source || '');
+
+      const el = document.createElement('div');
+      el.className = 'a-card' + (isRead ? ' read' : ' unread') + (isSelected ? ' selected' : '');
+      el.dataset.id = a.id;
+
+      const faviconUrl = a.feed_url ? ('https://www.google.com/s2/favicons?domain=' + encodeURIComponent(a.feed_url) + '&sz=16') : '';
+      const faviconHtml = faviconUrl
+        ? '<img class="a-favicon" src="' + faviconUrl + '" onerror="this.style.display=\'none\'" loading="lazy">'
+        : '<span class="a-favicon" style="background:hsl(' + h + ',60%,55%);display:inline-block"></span>';
+
+      const aiTag = a.summary ? '<span class="a-ai-badge">AI</span>' : '';
+
+      el.innerHTML =
+        '<div class="a-card-meta">' +
+        faviconHtml +
+        '<span class="a-source">' + esc(a.source || '') + '</span>' +
+        aiTag +
+        '<span class="a-time">' + relTime(a.published_date) + '</span>' +
+        '</div>' +
+        '<div class="a-title">' + esc(a.title || 'Untitled') + '</div>' +
+        '<div class="a-excerpt">' + esc(a.summary || '') + '</div>' +
+        '<div class="a-footer">' +
+        (a.category ? '<span class="a-tag">' + esc(a.category) + '</span>' : '') +
+        '<div class="a-actions">' +
+        '<button class="a-btn' + (isBm ? ' saved' : '') + '" data-action="bm" title="' + (isBm ? 'Remove bookmark' : 'Save') + '">' +
+        '<i class="ti ti-bookmark' + (isBm ? '-filled' : '') + '"></i>' +
+        '</button>' +
+        '<button class="a-btn" data-action="ext" title="Open original"><i class="ti ti-external-link"></i></button>' +
+        '</div>' +
+        '</div>';
+
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('[data-action]')) return;
+        openArticle(a.id);
+      });
+      el.querySelector('[data-action="bm"]').addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleBookmark(a.id, e.currentTarget);
+      });
+      el.querySelector('[data-action="ext"]').addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (a.url) window.open(a.url, '_blank', 'noopener');
+      });
+      return el;
+    }
+
+    function updateCountLabel() {
+      const el = document.getElementById('list-count');
+      if (State.total > 0) {
+        el.textContent = State.total.toLocaleString() + ' article' + (State.total !== 1 ? 's' : '');
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       OPEN ARTICLE (READER)
+    ────────────────────────────────────────────────────────── */
+    async function openArticle(id) {
+      // Deselect previous
+      document.querySelectorAll('.a-card.selected').forEach(function (c) { c.classList.remove('selected'); });
+      const card = document.querySelector('.a-card[data-id="' + id + '"]');
+      if (card) {
+        card.classList.add('selected');
+        card.classList.remove('unread');
+        card.classList.add('read');
+      }
+
+      State.activeId = id;
+      State.readSet.add(id);
+      api('/api/articles/' + id + '/read', { method: 'POST' }).catch(function () { });
+
+      // Show reader with skeleton
+      showReaderLoading();
+
+      try {
+        const data = await api('/api/articles/' + id);
+        renderReader(data);
+      } catch (e) {
+        document.getElementById('reader-body').innerHTML =
+          '<div style="color:var(--red);padding:20px 0;font-size:14px"><i class="ti ti-circle-x"></i> ' + esc(e.message) + '</div>';
+      }
+    }
+
+    function showReaderLoading() {
+      document.getElementById('reader-empty').style.display = 'none';
+      const content = document.getElementById('reader-content');
+      content.style.display = 'flex';
+      content.style.flexDirection = 'column';
+      content.style.flex = '1';
+      content.style.overflow = 'hidden';
+      document.getElementById('reader-toolbar').innerHTML =
+        '<div class="skel-line w20" style="height:22px;border-radius:11px;margin:0"></div>' +
+        '<div class="skel-line w20" style="height:22px;border-radius:11px;margin:0 8px"></div>';
+      document.getElementById('reader-body').innerHTML =
+        '<div class="skel-line w90" style="height:28px;margin-bottom:14px"></div>' +
+        '<div class="skel-line w55" style="height:28px;margin-bottom:28px"></div>' +
+        '<div class="skel-line w35 h5"></div><div class="skel-line w75 h5"></div><div class="skel-line w65 h5" style="margin-bottom:20px"></div>' +
+        '<div class="skel-line w90 h5"></div><div class="skel-line w80 h5"></div><div class="skel-line w85 h5"></div><div class="skel-line w60 h5"></div>';
+    }
+
+    function renderReader(a) {
+      const isBm = State.bookmarks.has(a.id);
+      const h = hue(a.feed_url || a.source || '');
+      const rt = readingTime(a.full_text);
+      const fontClass = State.fontSize === 'sm' ? 'size-sm' : State.fontSize === 'lg' ? 'size-lg' : '';
+
+      /* Toolbar */
+      document.getElementById('reader-toolbar').innerHTML =
+        '<div class="reader-source-pill">' +
+        '<span class="reader-source-dot" style="background:hsl(' + h + ',60%,55%)"></span>' +
+        esc(a.source || 'Unknown') +
+        '</div>' +
+        '<span class="reader-date">' + esc(fmtDate(a.published_date)) + '</span>' +
+        (rt ? '<span class="reader-time-to-read"><i class="ti ti-clock" style="font-size:11px"></i> ' + rt + '</span>' : '') +
+        '<div class="reader-actions">' +
+        '<button class="reader-btn' + (isBm ? ' saved' : '') + '" id="rdr-bm" title="' + (isBm ? 'Remove bookmark' : 'Save article') + '">' +
+        '<i class="ti ti-bookmark' + (isBm ? '-filled' : '') + '"></i>' +
+        '</button>' +
+        (a.url ? '<button class="reader-btn" id="rdr-ext" title="Open original article"><i class="ti ti-external-link"></i></button>' : '') +
+        '<div class="font-size-wrap">' +
+        '<button class="reader-btn" id="rdr-font-sm" title="Smaller font"><i class="ti ti-letter-case-lower"></i></button>' +
+        '<button class="reader-btn" id="rdr-font-lg" title="Larger font"><i class="ti ti-letter-case-upper"></i></button>' +
+        '</div>' +
+        '</div>';
+
+      /* Bind toolbar actions */
+      document.getElementById('rdr-bm').addEventListener('click', function () {
+        toggleBookmark(a.id, this);
+      });
+      if (a.url) {
+        document.getElementById('rdr-ext').addEventListener('click', function () {
+          window.open(a.url, '_blank', 'noopener');
+        });
+      }
+      document.getElementById('rdr-font-sm').addEventListener('click', function () { setFontSize('sm'); });
+      document.getElementById('rdr-font-lg').addEventListener('click', function () { setFontSize('lg'); });
+
+      /* Entity chips */
+      const entities = a.entities || {};
+      function chips(type) {
+        return (entities[type] || []).map(function (name) {
+          return '<span class="chip ' + type + '">' + esc(name) + '</span>';
+        }).join('');
+      }
+      const orgChips = chips('org');
+      const personChips = chips('person');
+      const gpeChips = chips('gpe');
+      const techChips = (a.technologies || []).map(function (t) {
+        return '<span class="chip tech">' + esc(t) + '</span>';
+      }).join('');
+
+      // AI Summary card — always show, loading state if summary is short/absent
+      const summaryIsDetailed = a.summary && a.summary.trim().length > 300;
+      const aiBlock =
+        '<div class="ai-summary-card" id="ai-summary-card">' +
+        '<div class="ai-summary-header">' +
+        '<div class="ai-icon-wrap"><i class="ti ti-sparkles"></i></div>' +
+        '<span class="ai-summary-label">AI Summary</span>' +
+        (summaryIsDetailed ? '' :
+          '<span id="ai-summary-status" style="margin-left:auto;font-size:11px;color:var(--text4);display:flex;align-items:center;gap:4px">' +
+          '<i class="ti ti-loader-2" style="animation:spin .8s linear infinite;font-size:12px"></i> Generating…' +
+          '</span>') +
+        '</div>' +
+        '<div class="ai-summary-text" id="ai-summary-text">' +
+        (summaryIsDetailed
+          ? esc(a.summary)
+          : (a.summary
+            ? '<span style="opacity:.6">' + esc(a.summary) + '</span>'
+            : '<div class="skel-line w90 h5" style="margin-bottom:6px"></div><div class="skel-line w75 h5" style="margin-bottom:6px"></div><div class="skel-line w55 h5"></div>'
+          )
+        ) +
+        '</div>' +
+        '</div>';
+
+      const bodyHtml = a.full_text
+        ? '<div class="article-body ' + fontClass + '" id="article-body">' + textToHtml(a.full_text) + '</div>'
+        : '<p style="color:var(--text4);font-size:13px;font-style:italic">No article body available. <a href="' + esc(a.url || '#') + '" target="_blank" style="color:var(--accent)">Open original to read the full article.</a></p>';
+
+      const entBlock = (orgChips || personChips || gpeChips || techChips)
+        ? '<div class="section-label">Mentioned Entities</div>' +
+        (orgChips || personChips || gpeChips ? '<div class="chip-row">' + orgChips + personChips + gpeChips + '</div>' : '') +
+        (techChips ? '<div class="section-label">Technologies</div><div class="chip-row">' + techChips + '</div>' : '')
+        : '';
+
+      const readLink = a.url
+        ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener" class="read-full-btn"><i class="ti ti-external-link"></i>Read full article</a>'
+        : '';
+
+      document.getElementById('reader-body').innerHTML =
+        '<div class="fade-in">' +
+        '<h1 class="reader-title">' + esc(a.title || 'Untitled') + '</h1>' +
+        aiBlock +
+        bodyHtml +
+        entBlock +
+        '<div id="related-section"></div>' +
+        readLink +
+        '</div>';
+
+      /* Reading progress */
+      setupReadingProgress();
+
+      /* Fetch real AI summary if stored one is short/absent */
+      if (!summaryIsDetailed) {
+        loadAiSummary(a.id);
+      }
+
+      /* Lazy-load related */
+      loadRelated(a.id);
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       AI SUMMARY (on-demand generation)
+    ────────────────────────────────────────────────────────── */
+    async function loadAiSummary(id) {
+      const textEl = document.getElementById('ai-summary-text');
+      const statusEl = document.getElementById('ai-summary-status');
+      if (!textEl) return;
+
+      try {
+        const data = await api('/api/articles/' + id + '/ai-summary');
+        if (data.summary && data.summary.trim().length > 0) {
+          // Animate replacement
+          textEl.style.transition = 'opacity .25s';
+          textEl.style.opacity = '0';
+          setTimeout(function () {
+            textEl.textContent = data.summary.trim();
+            textEl.style.opacity = '1';
+          }, 250);
+        } else {
+          textEl.textContent = 'Summary not available for this article.';
+        }
+      } catch (e) {
+        textEl.innerHTML = '<span style="color:var(--text4);font-size:12px">Could not generate summary.</span>';
+      } finally {
+        if (statusEl) statusEl.remove();
+      }
+    }
+
+    async function loadRelated(id) {
+      const sec = document.getElementById('related-section');
+      if (!sec) return;
+      try {
+        const data = await api('/api/articles/' + id + '/related');
+        const related = (data.related || []).slice(0, 5);
+        if (!related.length) return;
+        sec.innerHTML =
+          '<div class="related-section">' +
+          '<div class="section-label">Related Articles</div>' +
+          '<div class="related-grid">' +
+          related.map(function (r, i) {
+            return '<div class="related-card" data-id="' + r.id + '">' +
+              '<span class="related-num">' + (i + 1) + '</span>' +
+              '<div class="related-info">' +
+              '<div class="related-title">' + esc(r.title || '') + '</div>' +
+              '<span class="related-meta">' + esc(r.source || '') + ' &middot; ' + relTime(r.published_date) + '</span>' +
+              '</div>' +
+              '</div>';
+          }).join('') +
+          '</div>' +
+          '</div>';
+        sec.querySelectorAll('.related-card').forEach(function (el) {
+          el.addEventListener('click', function () { openArticle(+el.dataset.id); });
+        });
+      } catch (e) { /* silent */ }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       BOOKMARK
+    ────────────────────────────────────────────────────────── */
+    async function toggleBookmark(id, btn) {
+      const nowBm = !State.bookmarks.has(id);
+      if (nowBm) State.bookmarks.add(id); else State.bookmarks.delete(id);
+
+      function syncBtn(b) {
+        b.classList.toggle('saved', nowBm);
+        const i = b.querySelector('i');
+        if (i) i.className = 'ti ti-bookmark' + (nowBm ? '-filled' : '');
+        b.title = nowBm ? 'Remove bookmark' : 'Save article';
+      }
+
+      syncBtn(btn);
+
+      /* Sync list card button */
+      const card = document.querySelector('.a-card[data-id="' + id + '"]');
+      if (card) {
+        const cb = card.querySelector('[data-action="bm"]');
+        if (cb) syncBtn(cb);
+      }
+      /* Sync reader button */
+      const rdrBm = document.getElementById('rdr-bm');
+      if (rdrBm && State.activeId === id) syncBtn(rdrBm);
+
+      try {
+        await api('/api/articles/' + id + '/bookmark', { method: 'POST' });
+        toast(nowBm ? 'Article saved' : 'Bookmark removed', 'success');
+      } catch (e) {
+        /* Revert */
+        if (nowBm) State.bookmarks.delete(id); else State.bookmarks.add(id);
+        syncBtn(btn);
+        toast('Failed to update bookmark', 'error');
+      }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       MARK ALL READ
+    ────────────────────────────────────────────────────────── */
+    function markAllRead() {
+      const cards = document.querySelectorAll('.a-card.unread');
+      if (!cards.length) { toast('No unread articles', 'info'); return; }
+      cards.forEach(function (c) {
+        const id = +c.dataset.id;
+        State.readSet.add(id);
+        c.classList.remove('unread');
+        c.classList.add('read');
+        api('/api/articles/' + id + '/read', { method: 'POST' }).catch(function () { });
+      });
+      toast('Marked ' + cards.length + ' article' + (cards.length > 1 ? 's' : '') + ' as read', 'success');
+      const badge = document.getElementById('badge-unread');
+      badge.style.display = 'none';
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       READING PROGRESS
+    ────────────────────────────────────────────────────────── */
+    function setupReadingProgress() {
+      const body = document.getElementById('reader-body');
+      const fill = document.getElementById('reading-progress-fill');
+      if (!body || !fill) return;
+      if (State.readingProgressHandler) {
+        body.removeEventListener('scroll', State.readingProgressHandler);
+      }
+      State.readingProgressHandler = function () {
+        const { scrollTop, scrollHeight, clientHeight } = body;
+        const pct = scrollHeight <= clientHeight ? 100 : Math.min(100, (scrollTop / (scrollHeight - clientHeight)) * 100);
+        fill.style.width = pct + '%';
+      };
+      body.addEventListener('scroll', State.readingProgressHandler, { passive: true });
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       FONT SIZE
+    ────────────────────────────────────────────────────────── */
+    function setFontSize(size) {
+      State.fontSize = size;
+      const body = document.getElementById('article-body');
+      if (!body) return;
+      body.className = 'article-body ' + (size === 'sm' ? 'size-sm' : size === 'lg' ? 'size-lg' : '');
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       INFINITE SCROLL
+    ────────────────────────────────────────────────────────── */
+    function setupInfiniteScroll() {
+      const sentinel = document.getElementById('scroll-sentinel');
+      if (!sentinel || !window.IntersectionObserver) return;
+      if (State.scrollObserver) State.scrollObserver.disconnect();
+      State.scrollObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !State.loading && !State.allLoaded) {
+          loadArticles(false);
+        }
+      }, { rootMargin: '300px' });
+      State.scrollObserver.observe(sentinel);
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       KEYBOARD NAVIGATION
+    ────────────────────────────────────────────────────────── */
+    function stepArticle(dir) {
+      const cards = Array.from(document.querySelectorAll('.a-card'));
+      if (!cards.length) return;
+      let idx = cards.findIndex(function (c) { return +c.dataset.id === State.activeId; });
+      idx = Math.max(0, Math.min(cards.length - 1, idx + dir));
+      const next = cards[idx];
+      if (next) {
+        next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        openArticle(+next.dataset.id);
+      }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       ADD FEED MODAL
+    ────────────────────────────────────────────────────────── */
+    function showAddFeedModal() {
+      document.getElementById('modal-url').value = '';
+      document.getElementById('modal-name').value = '';
+      const res = document.getElementById('modal-detect-result');
+      res.className = 'detect-result';
+      res.textContent = '';
+      document.getElementById('add-feed-modal').classList.add('open');
+      setTimeout(function () { document.getElementById('modal-url').focus(); }, 60);
+    }
+
+    function hideAddFeedModal() {
+      document.getElementById('add-feed-modal').classList.remove('open');
+    }
+
+    async function detectFeed() {
+      const url = document.getElementById('modal-url').value.trim();
+      if (!url) { toast('Enter a URL first', 'error'); return; }
+      const btn = document.getElementById('modal-detect-btn');
+      const res = document.getElementById('modal-detect-result');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin .8s linear infinite"></i> Detecting…';
+      res.className = 'detect-result';
+      res.textContent = '';
+      try {
+        const data = await api('/api/feeds/detect?url=' + encodeURIComponent(url));
+        if (data.feed_url) {
+          document.getElementById('modal-url').value = data.feed_url;
+          if (!document.getElementById('modal-name').value && data.title) {
+            document.getElementById('modal-name').value = data.title;
+          }
+          res.className = 'detect-result success visible';
+          res.innerHTML = '<strong>✓ Feed found:</strong> ' + esc(data.title || data.feed_url);
+        } else {
+          res.className = 'detect-result error visible';
+          res.textContent = 'No RSS/Atom feed found at that URL. Try entering the feed URL directly.';
+        }
+      } catch (e) {
+        res.className = 'detect-result error visible';
+        res.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="ti ti-radar"></i> Detect';
+      }
+    }
+
+    async function addFeed() {
+      const url = document.getElementById('modal-url').value.trim();
+      if (!url) { toast('Feed URL is required', 'error'); return; }
+      const btn = document.getElementById('modal-save-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin .8s linear infinite"></i> Adding…';
+      try {
+        await api('/api/feeds', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            feed_url: url,
+            name: document.getElementById('modal-name').value.trim() || null,
+            category: document.getElementById('modal-category').value || null,
+            refresh_interval_hours: 4,
+          }),
+        });
+        toast('Feed added! It will appear in your list shortly.', 'success');
+        hideAddFeedModal();
+        loadSources();
+      } catch (e) {
+        toast('Failed to add feed: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="ti ti-plus"></i> Add Feed';
+      }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       DARK MODE
+    ────────────────────────────────────────────────────────── */
+    function toggleDark() {
+      State.dark = !State.dark;
+      document.documentElement.dataset.theme = State.dark ? 'dark' : '';
+      const icon = document.getElementById('sb-theme-icon');
+      icon.className = 'ti ti-' + (State.dark ? 'sun' : 'moon');
+      try { localStorage.setItem('rss-reader-dark', State.dark ? '1' : '0'); } catch (e) { }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       SIDEBAR COLLAPSE
+    ────────────────────────────────────────────────────────── */
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const app = document.getElementById('app');
+      const collapsed = sb.classList.toggle('collapsed');
+      const btn = document.getElementById('sb-collapse-btn');
+      btn.querySelector('i').className = 'ti ti-' + (collapsed ? 'layout-sidebar-left-expand' : 'layout-sidebar-left-collapse');
+      /* Adjust grid */
+      app.style.gridTemplateColumns = collapsed ? '56px 360px 1fr' : '240px 360px 1fr';
+      try { localStorage.setItem('rss-reader-sidebar', collapsed ? '0' : '1'); } catch (e) { }
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       PROGRESS BAR
+    ────────────────────────────────────────────────────────── */
+    function setProgress(active) {
+      document.getElementById('list-progress').classList.toggle('active', active);
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       SKELETONS
+    ────────────────────────────────────────────────────────── */
+    function renderSkeletons(n) {
+      const scroll = document.getElementById('articles-scroll');
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        html +=
+          '<div class="skel">' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+          '<div class="skel-line w20" style="height:8px;margin:0"></div>' +
+          '<div class="skel-line w20 h5" style="margin:0 0 0 auto"></div>' +
+          '</div>' +
+          '<div class="skel-line w90" style="height:13px;margin-bottom:6px"></div>' +
+          '<div class="skel-line w75" style="height:13px;margin-bottom:10px"></div>' +
+          '<div class="skel-line w55 h5"></div>' +
+          '<div class="skel-line w35 h5"></div>' +
+          '</div>';
+      }
+      scroll.insertAdjacentHTML('beforeend', html);
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       EVENT WIRING
+    ────────────────────────────────────────────────────────── */
+    function wireEvents() {
+      /* Sidebar nav items */
+      document.querySelectorAll('.sb-item[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () { setNav(el.dataset.nav); });
+      });
+
+      /* Sidebar collapse */
+      document.getElementById('sb-collapse-btn').addEventListener('click', toggleSidebar);
+
+      /* Add feed buttons */
+      document.getElementById('sb-add-btn').addEventListener('click', showAddFeedModal);
+
+      /* Refresh */
+      document.getElementById('sb-refresh-btn').addEventListener('click', function () {
+        const icon = document.getElementById('sb-refresh-icon');
+        icon.classList.add('spinning');
+        Promise.all([loadSources(), loadArticles(true)]).finally(function () {
+          icon.classList.remove('spinning');
+        });
+      });
+
+      /* Theme */
+      document.getElementById('sb-theme-btn').addEventListener('click', toggleDark);
+
+      /* Shortcuts overlay */
+      document.getElementById('sb-shortcuts-btn').addEventListener('click', function () {
+        document.getElementById('shortcuts-overlay').classList.add('open');
+      });
+      document.getElementById('shortcuts-close-btn').addEventListener('click', function () {
+        document.getElementById('shortcuts-overlay').classList.remove('open');
+      });
+      document.getElementById('shortcuts-overlay').addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) document.getElementById('shortcuts-overlay').classList.remove('open');
+      });
+
+      /* Tabs */
+      document.querySelectorAll('.list-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.list-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          State.tab = tab.dataset.tab;
+          loadArticles(true);
+        });
+      });
+
+      /* Sort */
+      document.getElementById('sort-select').addEventListener('change', function (e) {
+        State.sort = e.target.value;
+        loadArticles(true);
+      });
+
+      /* Search */
+      document.getElementById('list-search').addEventListener('input', function (e) {
+        clearTimeout(State.searchTimer);
+        State.searchTimer = setTimeout(function () {
+          State.search = e.target.value.trim();
+          loadArticles(true);
+        }, 320);
+      });
+
+      /* View toggle */
+      document.getElementById('view-comfortable').addEventListener('click', function () {
+        State.compact = false;
+        document.getElementById('articles-scroll').classList.remove('compact');
+        document.getElementById('view-comfortable').classList.add('active');
+        document.getElementById('view-compact').classList.remove('active');
+      });
+      document.getElementById('view-compact').addEventListener('click', function () {
+        State.compact = true;
+        document.getElementById('articles-scroll').classList.add('compact');
+        document.getElementById('view-compact').classList.add('active');
+        document.getElementById('view-comfortable').classList.remove('active');
+      });
+
+      /* Mark all read */
+      document.getElementById('mark-all-read-btn').addEventListener('click', markAllRead);
+
+      /* Modal */
+      document.getElementById('modal-cancel-btn').addEventListener('click', hideAddFeedModal);
+      document.getElementById('modal-close-btn').addEventListener('click', hideAddFeedModal);
+      document.getElementById('add-feed-modal').addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) hideAddFeedModal();
+      });
+      document.getElementById('modal-detect-btn').addEventListener('click', detectFeed);
+      document.getElementById('modal-save-btn').addEventListener('click', addFeed);
+      document.getElementById('modal-url').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') detectFeed();
+      });
+
+      /* Keyboard shortcuts */
+      document.addEventListener('keydown', function (e) {
+        const tag = document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          if (e.key === 'Escape') document.activeElement.blur();
+          return;
+        }
+        if (document.getElementById('add-feed-modal').classList.contains('open') ||
+          document.getElementById('shortcuts-overlay').classList.contains('open')) {
+          if (e.key === 'Escape') {
+            hideAddFeedModal();
+            document.getElementById('shortcuts-overlay').classList.remove('open');
+          }
+          return;
+        }
+        switch (e.key) {
+          case 'j': case 'ArrowDown': e.preventDefault(); stepArticle(1); break;
+          case 'k': case 'ArrowUp': e.preventDefault(); stepArticle(-1); break;
+          case 'Enter': if (State.activeId) openArticle(State.activeId); break;
+          case 'b': if (State.activeId) {
+            const rdrBm = document.getElementById('rdr-bm');
+            if (rdrBm) rdrBm.click();
+            break;
+          }
+          case 'o': case 'O': {
+            if (State.activeId) {
+              const ext = document.getElementById('rdr-ext');
+              if (ext) ext.click();
+            }
+            break;
+          }
+          case 'r': case 'R': loadArticles(true); break;
+          case 'a': case 'A': showAddFeedModal(); break;
+          case '+': case '=': setFontSize('lg'); break;
+          case '-': setFontSize('sm'); break;
+          case 'd': case 'D': toggleDark(); break;
+          case '/': e.preventDefault(); document.getElementById('list-search').focus(); break;
+          case '?': document.getElementById('shortcuts-overlay').classList.add('open'); break;
+          case 'Escape': {
+            /* Deselect article */
+            if (State.activeId) {
+              State.activeId = null;
+              document.querySelectorAll('.a-card.selected').forEach(function (c) { c.classList.remove('selected'); });
+              document.getElementById('reader-content').style.display = 'none';
+              document.getElementById('reader-empty').style.display = '';
+            }
+            break;
+          }
+        }
+      });
+    }
+
+    /* ──────────────────────────────────────────────────────────
+       INIT
+    ────────────────────────────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', function () {
+      /* Restore preferences */
+      try {
+        if (localStorage.getItem('rss-reader-dark') === '1') {
+          State.dark = true;
+          document.documentElement.dataset.theme = 'dark';
+          document.getElementById('sb-theme-icon').className = 'ti ti-sun';
+        }
+        if (localStorage.getItem('rss-reader-sidebar') === '0') {
+          document.getElementById('sidebar').classList.add('collapsed');
+          document.getElementById('app').style.gridTemplateColumns = '56px 360px 1fr';
+          document.getElementById('sb-collapse-btn').querySelector('i').className = 'ti ti-layout-sidebar-left-expand';
+        }
+      } catch (e) { }
+
+      wireEvents();
+      setupInfiniteScroll();
+      loadSources();
+      loadArticles(true);
+    });
+  </script>
+</body>
+
+</html>

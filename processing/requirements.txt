@@ -1,0 +1,37 @@
+feedparser==6.0.11
+trafilatura>=1.6.0
+aiohttp>=3.9.0
+spacy==3.7.2
+# sentence-transformers >=3.0.0 ships its own compatible transformers version.
+# Do NOT pin torch to 2.1.2 — it conflicts with newer transformers builds.
+sentence-transformers>=3.0.0
+torch>=2.2.0 --index-url https://download.pytorch.org/whl/cpu
+scikit-learn==1.3.2
+numpy==1.26.3
+pandas==2.1.4
+psycopg2-binary==2.9.9
+pyyaml==6.0.1
+openpyxl==3.1.2
+rapidfuzz==3.6.1
+beautifulsoup4==4.12.2
+lxml>=5.3.0
+html2text==2020.1.16
+python-dateutil>=2.9.0.post0
+tqdm==4.66.1
+neo4j==5.19.0
+# qdrant-client must be within 1 minor version of the Qdrant server.
+# Our docker-compose pins Qdrant server to 1.9.x — keep the client in
+# 1.9.x–1.10.x to match.  Older or newer clients silently misreport
+# CollectionInfo.points_count, which breaks the PG↔Qdrant reconciliation
+# check on startup.  If you upgrade the server image, widen this pin.
+qdrant-client>=1.9.0,<1.11.0
+# Redis — hot tier for chat conversation memory (last N turns per session).
+# Cold/durable storage is PostgreSQL.  See processing/conversation_store.py
+redis>=5.0.0
+requests==2.31.0
+scipy==1.11.4
+fastapi==0.109.0
+uvicorn==0.27.0
+plotly==5.18.0
+# Prophet for time-series forecasting in trend_analyzer.py
+prophet>=1.1.5

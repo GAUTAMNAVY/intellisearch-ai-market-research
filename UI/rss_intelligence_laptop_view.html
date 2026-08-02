@@ -1,0 +1,4990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelliscope — Market Intelligence</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --ink: #0d0e14;
+      --ink2: #3d3f4f;
+      --ink3: #8b8fa8;
+      --ink4: #b8bacf;
+      --bg: #f2f1ee;
+      --surface: #ffffff;
+      --surface2: #f7f6ff;
+      --surface3: #eeedf9;
+      --accent: #3d35c9;
+      --accent-lt: #eeecff;
+      --accent-md: #6c63f0;
+      --green: #15803d;
+      --green-lt: #f0fdf4;
+      --amber: #b45309;
+      --amber-lt: #fffbeb;
+      --red: #b91c1c;
+      --red-lt: #fef2f2;
+      --border: #e4e3df;
+      --border2: #d5d3f8;
+      --sidebar: 220px;
+      --r: 8px;
+      --r-sm: 5px;
+    }
+
+    
+    /* ── App Header ── */
+    .rw-app-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 62px;
+      padding: 0 24px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 9999;
+      border-bottom: 1px solid var(--border);
+    }
+    .rw-app-header .left { display: flex; align-items: center; width: var(--sidebar); border-right: 1px solid var(--border); height: 100%; margin-left: -24px; padding-left: 24px; }
+    .rw-app-header .left img { height: 18px; margin-left: -4px; }
+    .rw-app-header .center { flex: 1; display: flex; padding-left: 24px; }
+    .header-search { display: flex; align-items: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; width: 400px; color: var(--ink3); font-size: 13px; }
+    .header-search input { border: none; background: transparent; outline: none; flex: 1; margin-left: 8px; font-family: inherit; }
+    .header-search .cmd-k { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 600; color: var(--ink4); }
+    .rw-app-header .right { display: flex; align-items: center; gap: 16px; }
+    .header-btn { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--ink2); cursor: pointer; }
+    .header-btn i { font-size: 14px; }
+    .header-icon { color: var(--ink3); cursor: pointer; font-size: 18px; position: relative; }
+    .header-icon .badge { position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
+    .header-profile { display: flex; align-items: center; gap: 10px; border-left: 1px solid var(--border); padding-left: 16px; margin-left: 8px; cursor: pointer; }
+    .header-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+    .header-user-info { display: flex; flex-direction: column; }
+    .header-user-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .header-user-role { font-size: 11px; color: var(--ink3); }
+
+
+    /* ── Shell ── */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      grid-template-rows: 1fr;
+      height: calc(100vh - 62px);
+      width: 100vw;
+      overflow: hidden
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px 0 0;
+      z-index: 10
+    }
+
+    .logo-zone {
+      width: var(--sidebar);
+      flex-shrink: 0;
+      padding: 0 20px;
+      border-right: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .logo-mark svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .logo-text {
+      font-family: 'Lora', serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -.2px
+    }
+
+    .logo-text span {
+      color: var(--accent)
+    }
+
+    .topbar-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 24px
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0 16px;
+      height: 36px;
+      width: 400px;
+      transition: border .2s
+    }
+
+    .search:focus-within {
+      border-color: var(--accent-md)
+    }
+
+    .search i {
+      font-size: 14px;
+      color: var(--ink3)
+    }
+
+    .search input {
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 12.5px;
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      width: 100%
+    }
+
+    .search input::placeholder {
+      color: var(--ink3)
+    }
+
+    .search-kbd {
+      font-size: 10px;
+      color: var(--ink4);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px 6px;
+      margin-left: auto;
+      white-space: nowrap
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto
+    }
+
+    .tb-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      color: var(--ink2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s
+    }
+
+    .tb-btn:hover {
+      background: var(--bg)
+    }
+
+    .tb-btn i {
+      font-size: 14px
+    }
+
+    .tb-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background .2s
+    }
+
+    .tb-icon:hover {
+      background: var(--bg)
+    }
+
+    .tb-icon i {
+      font-size: 16px;
+      color: var(--ink2)
+    }
+
+    .notif-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      border: 1.5px solid var(--surface)
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 6px
+    }
+
+    .avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background .2s
+    }
+
+    .avatar-wrap:hover {
+      background: var(--bg)
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #fff;
+      font-weight: 500
+    }
+
+    .avatar-name {
+      font-size: 12px;
+      color: var(--ink2)
+    }
+
+    .avatar-role {
+      font-size: 10px;
+      color: var(--ink3)
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto
+    }
+
+    .nav-section {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink4);
+      padding: 14px 10px 6px
+    }
+
+    .nav-section:first-child {
+      padding-top: 2px
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--ink3);
+      transition: all .12s
+    }
+
+    .nav-item:hover {
+      background: var(--bg);
+      color: var(--ink2)
+    }
+
+    .nav-item.active {
+      background: var(--accent-lt);
+      color: var(--accent)
+    }
+
+    .nav-item.active i {
+      color: var(--accent)
+    }
+
+    .nav-item i {
+      font-size: 16px;
+      flex-shrink: 0
+    }
+
+    .nav-item span {
+      font-size: 13px;
+      flex: 1
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-weight: 600
+    }
+
+    .nav-badge.green {
+      background: var(--green-lt);
+      color: var(--green)
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .workspace-chip {
+      margin: 0 0 12px;
+      padding: 10px;
+      border-radius: var(--r-sm);
+      background: var(--surface2);
+      border: 1px solid var(--border2)
+    }
+
+    .ws-label {
+      font-size: 10px;
+      color: var(--ink3);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 4px
+    }
+
+    .ws-name {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500
+    }
+
+    /* ── Main + Pages ── */
+    .main {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg)
+    }
+
+    .pages-host {
+      flex: 1;
+      overflow: hidden;
+      position: relative
+    }
+
+    .page {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .page.active {
+      display: flex
+    }
+
+    /* ── Shared Status Bar ── */
+    .statusbar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+      height: 32px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink3)
+    }
+
+    .sb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%
+    }
+
+    .sb-dot.green {
+      background: var(--green)
+    }
+
+    .sb-dot.amber {
+      background: #f59e0b
+    }
+
+    .sb-dot.gray {
+      background: var(--ink4)
+    }
+
+    .sb-dot.red {
+      background: var(--red)
+    }
+
+    .sb-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border)
+    }
+
+    /* ── Shared Components ── */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: inline-block
+    }
+
+    .spinner.sm {
+      width: 12px;
+      height: 12px;
+      border-width: 1.5px
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg)
+      }
+
+      100% {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .4
+      }
+
+      100% {
+        opacity: 1
+      }
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #15803d;
+      flex-shrink: 0
+    }
+
+    .live-dot.loading {
+      background: #b45309;
+      animation: pulse 1.5s infinite
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      color: var(--ink2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .2s
+    }
+
+    .btn-sm:hover {
+      background: var(--bg)
+    }
+
+    .btn-sm.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff
+    }
+
+    .btn-sm.primary:hover {
+      background: var(--accent-md);
+      border-color: var(--accent-md)
+    }
+
+    .btn-sm.danger {
+      background: var(--red-lt);
+      border-color: var(--red);
+      color: var(--red)
+    }
+
+    .btn-sm i {
+      font-size: 14px
+    }
+
+    .btn-sm:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .card-link {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 400;
+      letter-spacing: 0;
+      cursor: pointer;
+      text-transform: none
+    }
+
+    .card-link:hover {
+      text-decoration: underline
+    }
+
+    .pill {
+      font-size: 11.5px;
+      padding: 4px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      color: var(--ink3);
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .pill:hover {
+      background: var(--surface2);
+      color: var(--ink2)
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff
+    }
+
+    /* Live article count shown inside each category tab. */
+    .pill-count {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 9px;
+      background: var(--surface2);
+      color: var(--ink3);
+      line-height: 1.5;
+    }
+
+    .pill.active .pill-count {
+      background: rgba(255, 255, 255, .25);
+      color: #fff;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 12px;
+      color: var(--ink4);
+      padding: 40px
+    }
+
+    .empty-state i {
+      font-size: 40px;
+      color: var(--border)
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      color: var(--ink3);
+      font-weight: 500
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      text-align: center;
+      max-width: 300px;
+      line-height: 1.6
+    }
+
+    .page-header {
+      padding: 20px 28px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .page-title {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -.3px
+    }
+
+    .page-title span {
+      font-style: italic;
+      color: var(--accent)
+    }
+
+    .page-subtitle {
+      font-size: 12px;
+      color: var(--ink3);
+      margin-top: 3px
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity .15s
+    }
+
+    .tag:hover {
+      opacity: .8
+    }
+
+    .tag.accent {
+      background: var(--accent-lt);
+      color: var(--accent)
+    }
+
+    .tag.green {
+      background: var(--green-lt);
+      color: var(--green)
+    }
+
+    .tag.amber {
+      background: var(--amber-lt);
+      color: var(--amber)
+    }
+
+    .tag.gray {
+      background: var(--bg);
+      color: var(--ink3);
+      border: 1px solid var(--border)
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink4)
+    }
+
+    /* ════════════════════════════════════════
+   DASHBOARD PAGE
+   ════════════════════════════════════════ */
+    #page-dashboard {
+      flex-direction: column
+    }
+
+    .main-header {
+      padding: 20px 28px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .greeting {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -.3px;
+      margin-bottom: 4px
+    }
+
+    .greeting span {
+      font-style: italic;
+      color: var(--accent)
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .stat {
+      padding: 16px 24px;
+      border-right: 1px solid var(--border);
+      cursor: default
+    }
+
+    .stat:last-child {
+      border-right: none
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink3);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 6px
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -.5px;
+      font-family: 'Lora', serif
+    }
+
+    .stat-delta {
+      font-size: 11px;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .up {
+      color: var(--green)
+    }
+
+    .dn {
+      color: var(--red)
+    }
+
+    .neu {
+      color: var(--ink3)
+    }
+
+    .content-area {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      overflow: hidden;
+      flex: 1
+    }
+
+    .feed-col {
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column
+    }
+
+    .feed-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .sort-select {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--ink3);
+      border: none;
+      background: none;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      outline: none
+    }
+
+    .articles {
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 20px
+    }
+
+    .article {
+      display: flex;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .15s;
+      background: var(--surface)
+    }
+
+    .article:hover {
+      background: #fafaf8
+    }
+
+    .article.unread {
+      border-left: 3px solid var(--accent)
+    }
+
+    .article-img-wrapper {
+      width: 82px;
+      height: 82px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .article-3d-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .article:hover .article-3d-image {
+      transform: scale(1.08);
+    }
+
+    /* Website favicon/logo shown on the left of each article. Centered and
+       contained (not cropped) on a clean surface so small logos look crisp. */
+    .article-favicon {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 6px;
+      transition: transform 0.25s ease;
+    }
+
+    .article:hover .article-favicon {
+      transform: scale(1.08);
+    }
+
+    .article-img-wrapper.is-favicon {
+      background: #fff;
+    }
+
+    .article-left {
+      flex: 1;
+      min-width: 0
+    }
+
+    .art-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px
+    }
+
+    .src-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .src-color {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .src-name {
+      font-size: 11px;
+      color: var(--ink3);
+      white-space: nowrap
+    }
+
+    .art-time {
+      font-size: 11px;
+      color: var(--ink4);
+      margin-left: auto;
+      flex-shrink: 0
+    }
+
+    .art-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-decoration: none;
+      transition: color .2s
+    }
+
+    .art-title:hover {
+      color: var(--accent)
+    }
+
+    .art-summary {
+      font-size: 12.5px;
+      color: var(--ink2);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px
+    }
+
+    .art-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .atag {
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: var(--accent-lt);
+      color: var(--accent);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    .atag:hover {
+      background: var(--surface3)
+    }
+
+    .atag.amber {
+      background: var(--amber-lt);
+      color: var(--amber)
+    }
+
+    .atag.green {
+      background: var(--green-lt);
+      color: var(--green)
+    }
+
+    .article-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+      width: 30px
+    }
+
+    .art-action {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink4);
+      transition: all .2s
+    }
+
+    .art-action:hover {
+      background: var(--bg);
+      color: var(--ink2)
+    }
+
+    .art-action i {
+      font-size: 16px
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: var(--surface)
+    }
+
+    .panel-section {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .panel-link {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 400;
+      letter-spacing: 0;
+      cursor: pointer;
+      text-transform: none
+    }
+
+    .panel-link:hover {
+      text-decoration: underline
+    }
+
+    .trend-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .trend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background .2s
+    }
+
+    .trend-row:hover {
+      background: var(--bg)
+    }
+
+    .t-num {
+      font-size: 11px;
+      color: var(--ink4);
+      width: 16px;
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .t-name {
+      font-size: 12.5px;
+      color: var(--ink);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .t-bar-bg {
+      height: 4px;
+      width: 80px;
+      background: var(--surface2);
+      border-radius: 2px;
+      flex-shrink: 0;
+      overflow: hidden
+    }
+
+    .t-bar {
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width .5s ease
+    }
+
+    .t-delta {
+      font-size: 11px;
+      font-weight: 500;
+      width: 34px;
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .t-up {
+      color: var(--green)
+    }
+
+    .t-dn {
+      color: var(--red)
+    }
+
+    .t-neu {
+      color: var(--ink4)
+    }
+
+    .signal-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .signal-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .signal-row:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .03)
+    }
+
+    .sig-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .sig-icon.blue {
+      background: var(--accent-lt)
+    }
+
+    .sig-icon.blue i {
+      font-size: 16px;
+      color: var(--accent)
+    }
+
+    .sig-icon.amber {
+      background: var(--amber-lt)
+    }
+
+    .sig-icon.amber i {
+      font-size: 16px;
+      color: var(--amber)
+    }
+
+    .sig-icon.green {
+      background: var(--green-lt)
+    }
+
+    .sig-icon.green i {
+      font-size: 16px;
+      color: var(--green)
+    }
+
+    .sig-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 2px
+    }
+
+    .sig-sub {
+      font-size: 11px;
+      color: var(--ink3);
+      line-height: 1.4
+    }
+
+    .chat-section {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 250px
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 4px
+    }
+
+    .chat-msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      max-width: 92%;
+      word-wrap: break-word
+    }
+
+    .chat-q {
+      background: var(--surface2);
+      color: var(--accent);
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+      border: 1px solid var(--border2)
+    }
+
+    .chat-a {
+      background: var(--bg);
+      color: var(--ink2);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+      border: 1px solid var(--border)
+    }
+
+    .chat-input-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      margin-top: 4px;
+      transition: border .2s
+    }
+
+    .chat-input-mini:focus-within {
+      border-color: var(--accent-md)
+    }
+
+    .chat-input-mini input {
+      flex: 1;
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 12.5px;
+      font-family: 'Syne', sans-serif;
+      color: var(--ink)
+    }
+
+    .chat-input-mini input::placeholder {
+      color: var(--ink4)
+    }
+
+    .chat-input-mini i {
+      font-size: 18px;
+      color: var(--accent);
+      cursor: pointer;
+      transition: transform .2s
+    }
+
+    .chat-input-mini i:hover {
+      transform: scale(1.1)
+    }
+
+    /* ════════════════════════════════════════
+   CHAT PAGE
+   ════════════════════════════════════════ */
+    #page-chat {
+      flex-direction: row
+    }
+
+    .chat-conversation {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .chat-page-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0
+    }
+
+    .chat-page-title {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink)
+    }
+
+    .chat-page-title span {
+      font-style: italic;
+      color: var(--accent)
+    }
+
+    .chat-page-meta {
+      font-size: 11px;
+      color: var(--ink3);
+      margin-top: 2px
+    }
+
+    .chat-page-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .model-badge {
+      font-size: 11px;
+      color: var(--ink3);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .model-badge i {
+      font-size: 12px
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .chat-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 20px;
+      padding: 40px
+    }
+
+    .chat-empty-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-lt);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .chat-empty-icon i {
+      font-size: 28px;
+      color: var(--accent)
+    }
+
+    .chat-empty h3 {
+      font-size: 17px;
+      color: var(--ink);
+      font-weight: 500;
+      font-family: 'Lora', serif
+    }
+
+    .chat-empty p {
+      font-size: 13px;
+      color: var(--ink3);
+      text-align: center;
+      max-width: 360px;
+      line-height: 1.7
+    }
+
+    .chat-suggested {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 4px
+    }
+
+    .chat-suggestion {
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border2);
+      background: var(--surface2);
+      color: var(--accent);
+      cursor: pointer;
+      transition: all .2s;
+      text-align: left;
+      font-family: 'Syne', sans-serif
+    }
+
+    .chat-suggestion:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent)
+    }
+
+    .msg-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .msg-wrap.user {
+      align-items: flex-end
+    }
+
+    .msg-wrap.assistant {
+      align-items: flex-start
+    }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      max-width: 75%;
+      word-wrap: break-word
+    }
+
+    .msg-wrap.user .msg-bubble {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 3px
+    }
+
+    .msg-wrap.assistant .msg-bubble {
+      background: var(--surface);
+      color: var(--ink2);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 3px
+    }
+
+    .msg-bubble strong {
+      font-weight: 600
+    }
+
+    .msg-bubble code {
+      background: rgba(0, 0, 0, .06);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: .9em;
+      font-family: monospace
+    }
+
+    .msg-meta {
+      font-size: 10.5px;
+      color: var(--ink4);
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .intent-pill {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--surface2);
+      color: var(--accent);
+      border: 1px solid var(--border2)
+    }
+
+    .msg-sources {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      max-width: 75%
+    }
+
+    .source-chip {
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink3);
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .source-chip i {
+      font-size: 12px;
+      flex-shrink: 0;
+      color: var(--ink4)
+    }
+
+    .source-chip a {
+      color: var(--ink2);
+      text-decoration: none;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .source-chip a:hover {
+      color: var(--accent)
+    }
+
+    .chat-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      transition: border .2s
+    }
+
+    .chat-input-row:focus-within {
+      border-color: var(--accent-md)
+    }
+
+    .chat-textarea {
+      flex: 1;
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 13px;
+      font-family: 'Syne', sans-serif;
+      color: var(--ink);
+      resize: none;
+      max-height: 120px;
+      line-height: 1.5;
+      min-height: 20px
+    }
+
+    .chat-textarea::placeholder {
+      color: var(--ink4)
+    }
+
+    .chat-send-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .2s
+    }
+
+    .chat-send-btn:hover {
+      background: var(--accent-md)
+    }
+
+    .chat-send-btn i {
+      font-size: 16px;
+      color: #fff
+    }
+
+    .chat-send-btn:disabled {
+      background: var(--border);
+      cursor: not-allowed
+    }
+
+    .chat-hints {
+      font-size: 11px;
+      color: var(--ink4);
+      margin-top: 8px;
+      display: flex;
+      gap: 12px
+    }
+
+    /* ── Conversation history sidebar (left of chat) ── */
+    .chat-convs-sidebar {
+      width: 260px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column
+    }
+    .chat-convs-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0
+    }
+    .chat-convs-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3)
+    }
+    .chat-new-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: var(--r-sm);
+      font-size: 11px;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer
+    }
+    .chat-new-btn:hover { background: var(--accent-md) }
+    .chat-convs-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px
+    }
+    .chat-conv-item {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: background .15s;
+      margin-bottom: 2px;
+      position: relative
+    }
+    .chat-conv-item:hover { background: var(--surface2) }
+    .chat-conv-item.active { background: var(--accent-lt); border-left: 3px solid var(--accent); padding-left: 9px }
+    .chat-conv-item-title {
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 22px
+    }
+    .chat-conv-item-meta {
+      font-size: 10.5px;
+      color: var(--ink4);
+      margin-top: 2px
+    }
+    .chat-conv-del {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--ink4);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity .15s
+    }
+    .chat-conv-item:hover .chat-conv-del { opacity: 1 }
+    .chat-conv-del:hover { color: var(--red); background: var(--red-lt) }
+    .chat-convs-empty {
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--ink4);
+      font-size: 12px;
+      font-style: italic
+    }
+
+    .chat-right-sidebar {
+      width: 300px;
+      border-left: 1px solid var(--border);
+      background: var(--surface);
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column
+    }
+
+    .chat-sidebar-section {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .chat-sidebar-section h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 12px
+    }
+
+    .suggest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .suggest-item {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink2);
+      cursor: pointer;
+      transition: all .15s;
+      line-height: 1.4
+    }
+
+    .suggest-item:hover {
+      background: var(--accent-lt);
+      border-color: var(--border2);
+      color: var(--accent)
+    }
+
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .source-card {
+      padding: 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border)
+    }
+
+    .source-card-title {
+      font-size: 12px;
+      color: var(--ink2);
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .source-card-title a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    .source-card-title a:hover {
+      color: var(--accent)
+    }
+
+    .source-card-meta {
+      font-size: 10.5px;
+      color: var(--ink4)
+    }
+
+    /* ════════════════════════════════════════
+   TRENDS PAGE
+   ════════════════════════════════════════ */
+    #page-trends {
+      flex-direction: column
+    }
+
+    .trends-top-bar {
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0
+    }
+
+    .trends-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0 14px;
+      height: 36px;
+      width: 300px;
+      transition: border .2s
+    }
+
+    .trends-search:focus-within {
+      border-color: var(--accent-md)
+    }
+
+    .trends-search i {
+      font-size: 14px;
+      color: var(--ink3)
+    }
+
+    .trends-search input {
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 12.5px;
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      width: 100%
+    }
+
+    .trends-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden
+    }
+
+    .trends-left {
+      width: 260px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--surface)
+    }
+
+    .trends-left-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .trends-left-header h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3)
+    }
+
+    .top-tech-list {
+      overflow-y: auto;
+      flex: 1
+    }
+
+    .top-tech-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+      border-left: 3px solid transparent
+    }
+
+    .top-tech-item:hover {
+      background: var(--bg)
+    }
+
+    .top-tech-item.selected {
+      background: var(--accent-lt);
+      border-left-color: var(--accent)
+    }
+
+    .top-tech-rank {
+      font-size: 11px;
+      color: var(--ink4);
+      width: 18px;
+      text-align: right;
+      flex-shrink: 0;
+      font-weight: 500
+    }
+
+    .top-tech-name {
+      font-size: 12.5px;
+      color: var(--ink);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .top-tech-item.selected .top-tech-name {
+      color: var(--accent);
+      font-weight: 500
+    }
+
+    .top-tech-bar-wrap {
+      width: 60px;
+      height: 4px;
+      background: var(--surface3);
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0
+    }
+
+    .top-tech-bar {
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px
+    }
+
+    .top-tech-count {
+      font-size: 11px;
+      color: var(--ink4);
+      width: 30px;
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .trends-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .trends-center-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .trends-selected-tech {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      color: var(--ink);
+      font-style: italic
+    }
+
+    .trends-selected-meta {
+      font-size: 12px;
+      color: var(--ink3);
+      margin-top: 3px;
+      display: flex;
+      gap: 12px
+    }
+
+    .trends-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border)
+    }
+
+    .trends-stat-chip.up {
+      background: var(--green-lt);
+      border-color: #bbf7d0;
+      color: var(--green)
+    }
+
+    .trends-stat-chip.dn {
+      background: var(--red-lt);
+      color: var(--red)
+    }
+
+    .trends-stat-chip.neu {
+      background: var(--bg);
+      color: var(--ink3)
+    }
+
+    .trends-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+      padding: 0 24px
+    }
+
+    .trends-tab {
+      padding: 10px 16px;
+      font-size: 12.5px;
+      color: var(--ink3);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: -1px
+    }
+
+    .trends-tab i {
+      font-size: 14px
+    }
+
+    .trends-tab:hover {
+      color: var(--ink2)
+    }
+
+    .trends-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent)
+    }
+
+    .trends-center-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px
+    }
+
+    .chart-wrap {
+      position: relative;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      margin-bottom: 16px
+    }
+
+    .chart-wrap h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 16px
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 220px
+    }
+
+    .trends-empty-pick {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 300px;
+      gap: 12px;
+      color: var(--ink4)
+    }
+
+    .trends-empty-pick i {
+      font-size: 36px
+    }
+
+    .trends-empty-pick p {
+      font-size: 13px;
+      color: var(--ink3)
+    }
+
+    .trend-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px
+    }
+
+    .trend-stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      text-align: center
+    }
+
+    .trend-stat-box .val {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: -.3px
+    }
+
+    .trend-stat-box .lbl {
+      font-size: 10px;
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-top: 4px
+    }
+
+    .signals-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .signal-card {
+      padding: 14px 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .signal-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-1px)
+    }
+
+    .signal-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .signal-card-icon i {
+      font-size: 18px
+    }
+
+    .signal-card-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px
+    }
+
+    .signal-card-sub {
+      font-size: 11.5px;
+      color: var(--ink3);
+      line-height: 1.4
+    }
+
+    .cooc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .cooc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .cooc-item:hover {
+      background: var(--bg)
+    }
+
+    .cooc-pair {
+      flex: 1;
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .cooc-pair .sep {
+      color: var(--ink4);
+      font-size: 10px
+    }
+
+    .cooc-count {
+      font-size: 11px;
+      color: var(--ink3)
+    }
+
+    /* ════════════════════════════════════════
+   COMPANIES PAGE
+   ════════════════════════════════════════ */
+    #page-companies {
+      flex-direction: column
+    }
+
+    .companies-search-zone {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .companies-search-zone h2 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 12px
+    }
+
+    .companies-search-zone h2 span {
+      font-style: italic;
+      color: var(--accent)
+    }
+
+    .companies-search-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .company-search-input {
+      flex: 1;
+      max-width: 480px;
+      height: 38px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 18px;
+      font-size: 13px;
+      font-family: 'Syne', sans-serif;
+      color: var(--ink);
+      outline: none;
+      transition: border .2s
+    }
+
+    .company-search-input:focus {
+      border-color: var(--accent-md)
+    }
+
+    .company-search-input::placeholder {
+      color: var(--ink3)
+    }
+
+    .companies-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px
+    }
+
+    .company-profile {
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .company-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 24px
+    }
+
+    .company-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px
+    }
+
+    .company-avatar {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      font-weight: 500;
+      font-family: 'Lora', serif;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Letter fallback rendered behind the logo image. If the real logo loads,
+       it covers this; if it 404s the image is removed and the letter shows. */
+    .company-avatar::before {
+      content: attr(data-letter);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .company-avatar-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    /* Small logo shown next to each co-mentioned (peer) company. */
+    .peer-logo {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Lora', serif;
+      overflow: hidden;
+    }
+
+    .peer-logo::before {
+      content: attr(data-letter);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .peer-logo-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 5px;
+    }
+
+    .company-name {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -.3px
+    }
+
+    .company-stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px
+    }
+
+    .company-brief-section {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 4px
+    }
+
+    .company-brief-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .company-brief-text {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.7;
+      white-space: pre-wrap
+    }
+
+    .company-brief-placeholder {
+      font-size: 13px;
+      color: var(--ink4);
+      font-style: italic
+    }
+
+    .company-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .company-techs-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .company-peers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .peer-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .peer-item:hover {
+      background: var(--bg)
+    }
+
+    .peer-name {
+      font-size: 12.5px;
+      color: var(--ink2);
+      flex: 1
+    }
+
+    .peer-count {
+      font-size: 11px;
+      color: var(--ink4)
+    }
+
+    .company-articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .ca-item {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start
+    }
+
+    .ca-item:hover {
+      background: var(--bg)
+    }
+
+    .ca-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .ca-title:hover {
+      color: var(--accent)
+    }
+
+    .ca-meta {
+      font-size: 11px;
+      color: var(--ink4);
+      display: flex;
+      gap: 8px
+    }
+
+    .ca-summary {
+      font-size: 12px;
+      color: var(--ink3);
+      margin-top: 5px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    /* ════════════════════════════════════════
+   TECHNOLOGIES PAGE
+   ════════════════════════════════════════ */
+    #page-technologies {
+      flex-direction: row
+    }
+
+    .taxonomy-sidebar {
+      width: 280px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--surface)
+    }
+
+    .taxonomy-sidebar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .taxonomy-sidebar-header h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 10px
+    }
+
+    .taxonomy-filter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 0 10px;
+      height: 30px
+    }
+
+    .taxonomy-filter i {
+      font-size: 13px;
+      color: var(--ink3)
+    }
+
+    .taxonomy-filter input {
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 12px;
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      width: 100%
+    }
+
+    .taxonomy-filter input::placeholder {
+      color: var(--ink4)
+    }
+
+    .taxonomy-tree {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px
+    }
+
+    .tree-l1 {
+      margin-bottom: 2px
+    }
+
+    .tree-l1-hdr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--ink2);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background .15s
+    }
+
+    .tree-l1-hdr:hover {
+      background: var(--bg)
+    }
+
+    .tree-l1-hdr i.folder-icon {
+      font-size: 14px;
+      color: var(--accent);
+      flex-shrink: 0
+    }
+
+    .tree-l1-hdr span {
+      flex: 1
+    }
+
+    .tree-l1-hdr .chevron {
+      font-size: 12px;
+      color: var(--ink4);
+      transition: transform .2s;
+      flex-shrink: 0
+    }
+
+    .tree-l1-hdr.open .chevron {
+      transform: rotate(90deg)
+    }
+
+    .tree-l1-body {
+      display: none;
+      padding-left: 12px
+    }
+
+    .tree-l1-body.open {
+      display: block
+    }
+
+    .tree-l2 {
+      margin-bottom: 1px
+    }
+
+    .tree-l2-hdr {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--ink3);
+      font-size: 12px;
+      transition: background .15s
+    }
+
+    .tree-l2-hdr:hover {
+      background: var(--bg);
+      color: var(--ink2)
+    }
+
+    .tree-l2-hdr i {
+      font-size: 13px;
+      flex-shrink: 0;
+      color: var(--ink4)
+    }
+
+    .tree-l2-hdr span {
+      flex: 1
+    }
+
+    .tree-l2-hdr .chevron {
+      font-size: 11px;
+      color: var(--ink4);
+      transition: transform .2s;
+      flex-shrink: 0
+    }
+
+    .tree-l2-hdr.open .chevron {
+      transform: rotate(90deg)
+    }
+
+    .tree-l2-body {
+      display: none;
+      padding-left: 10px
+    }
+
+    .tree-l2-body.open {
+      display: block
+    }
+
+    .tree-leaf {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--ink3);
+      font-size: 11.5px;
+      transition: background .15s;
+      border-left: 2px solid transparent
+    }
+
+    .tree-leaf:hover {
+      background: var(--bg);
+      color: var(--ink2)
+    }
+
+    .tree-leaf.selected {
+      background: var(--accent-lt);
+      color: var(--accent);
+      border-left-color: var(--accent)
+    }
+
+    .tree-leaf i {
+      font-size: 11px;
+      color: var(--ink4);
+      flex-shrink: 0
+    }
+
+    .tree-leaf.selected i {
+      color: var(--accent)
+    }
+
+    .tech-detail-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .tech-detail-header {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0
+    }
+
+    .tech-detail-name {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -.2px
+    }
+
+    .tech-detail-path {
+      font-size: 11px;
+      color: var(--ink4);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .tech-detail-path i {
+      font-size: 10px
+    }
+
+    .tech-detail-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center
+    }
+
+    .tech-article-count {
+      font-size: 12px;
+      color: var(--ink3);
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .tech-detail-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .tech-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px
+    }
+
+    .tech-summary-text {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.75;
+      white-space: pre-wrap
+    }
+
+    .tech-articles-section h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 12px
+    }
+
+    .tech-article-item {
+      padding: 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 8px
+    }
+
+    .tech-article-item:hover {
+      background: var(--bg)
+    }
+
+    .tech-art-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+      margin-bottom: 5px
+    }
+
+    .tech-art-title:hover {
+      color: var(--accent)
+    }
+
+    .tech-art-meta {
+      font-size: 11px;
+      color: var(--ink4);
+      display: flex;
+      gap: 10px;
+      margin-bottom: 5px
+    }
+
+    .tech-art-summary {
+      font-size: 12px;
+      color: var(--ink3);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .tech-confidence {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--green-lt);
+      color: var(--green)
+    }
+
+    /* Custom premium modal styles */
+    .rw-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .rw-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .rw-modal-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 580px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-family: 'Syne', sans-serif;
+      color: var(--ink);
+    }
+    .rw-modal-overlay.active .rw-modal-card {
+      transform: scale(1);
+    }
+    .rw-modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rw-modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rw-modal-header h3 i {
+      color: var(--accent, #1a73e8);
+    }
+    .rw-modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--ink3, #64748b);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .rw-modal-close:hover {
+      color: var(--accent, #dc2626);
+    }
+    .rw-modal-body {
+      padding: 24px;
+      max-height: 65vh;
+      overflow-y: auto;
+    }
+    .rw-modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border, #e2e8f0);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      background: var(--bg, #f8fafc);
+    }
+    .rw-modal-footer button {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .rw-modal-footer .btn-sec {
+      background: none;
+      border: 1px solid var(--border, #e2e8f0);
+      color: var(--ink2);
+    }
+    .rw-modal-footer .btn-pri {
+      background: var(--accent, #1a73e8);
+      border: none;
+      color: #fff;
+    }
+    .rw-modal-footer .btn-pri:hover {
+      background: var(--accent-hover, #0048a2);
+    }
+    .rw-toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rw-toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rw-toast.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .rw-toast i {
+      font-size: 16px;
+    }
+    .rw-toast.success i {
+      color: #10b981;
+    }
+    .rw-toast.info i {
+      color: #3b82f6;
+    }
+    .rw-control-group {
+      margin-bottom: 16px;
+    }
+    .rw-control-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink3, #475569);
+      margin-bottom: 6px;
+    }
+    .rw-text-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border, #e2e8f0);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--bg, #f8fafc);
+      color: var(--ink);
+    }
+    .rw-text-input:focus {
+      border-color: var(--accent, #1a73e8);
+    }
+    .rw-select-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border, #e2e8f0);
+      font-size: 13px;
+      outline: none;
+      background: var(--bg, #f8fafc);
+      color: var(--ink);
+    }
+    .rw-pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .rw-pill {
+      background: var(--bg, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink2, #475569);
+    }
+    .rw-pill i {
+      cursor: pointer;
+      font-size: 10px;
+    }
+    .rw-pill i:hover {
+      color: var(--accent, #dc2626);
+    }
+    .rw-toggle-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .rw-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+    .rw-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .rw-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cbd5e1;
+      transition: .3s;
+      border-radius: 20px;
+    }
+    .rw-slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .rw-slider {
+      background-color: #10b981;
+    }
+    input:checked + .rw-slider:before {
+      transform: translateX(18px);
+    }
+    .rw-team-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .rw-team-table th {
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--ink4, #64748b);
+      padding: 8px;
+      border-bottom: 1.5px solid var(--border, #e2e8f0);
+      letter-spacing: 0.05em;
+    }
+    .rw-team-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      font-size: 12.5px;
+    }
+    .rw-status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .rw-status-dot.online { background: #10b981; }
+    .rw-status-dot.offline { background: #94a3b8; }
+  </style>
+</head>
+
+<body>
+
+  
+  <!-- ══════════ APP HEADER ══════════ -->
+  <header class="rw-app-header">
+    <div class="left">
+      <img src="/assets/researchwire_logo.png" alt="Researchwire">
+    </div>
+    <div class="center">
+      <div class="header-search">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Search articles, entities, technologies...">
+        <span class="cmd-k">⌘K</span>
+      </div>
+    </div>
+    <div class="right">
+      <button class="header-btn"><i class="ti ti-plus"></i>New board</button>
+      <button class="header-btn"><i class="ti ti-download"></i>Export</button>
+      <i class="ti ti-bell header-icon"><span class="badge"></span></i>
+      <i class="ti ti-settings header-icon"></i>
+      <div class="header-profile">
+        <div class="header-avatar">AR</div>
+        <div class="header-user-info">
+          <span class="header-user-name">Arjun R.</span>
+          <span class="header-user-role">Lead Analyst</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <div class="shell">
+
+    <!-- hidden input to keep JS search handler working -->
+    <input type="text" id="global-search-input" style="display:none">
+
+    <div class="sidebar">
+      <div class="workspace-chip">
+        <div class="ws-label">Workspace</div>
+        <div class="ws-name">Tech Intelligence Q2</div>
+      </div>
+      <div class="nav-section">Overview</div>
+      <div class="nav-item active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span>
+      </div>
+      
+      <div class="nav-section">Intelligence</div>
+      <div class="nav-item" data-page="trends"><i class="ti ti-chart-line"></i><span>Trends</span></div>
+      <div class="nav-item" data-page="companies"><i class="ti ti-building-skyscraper"></i><span>Companies</span></div>
+      <div class="nav-item" data-page="technologies"><i class="ti ti-cpu"></i><span>Technologies</span></div>
+      <div class="nav-section">Tools</div>
+      <div class="nav-item" data-page="chat"><i class="ti ti-message-dots"></i><span>AI research chat</span><span
+          class="nav-badge green">New</span></div>
+      <div class="nav-item" onclick="openAlertsModal()"><i class="ti ti-bell"></i><span>Alerts</span></div>
+      <div class="sidebar-footer">
+        <div class="nav-item" onclick="openTeamModal()"><i class="ti ti-users"></i><span>Team</span></div>
+        <div class="nav-item" onclick="openSettingsModal()"><i class="ti ti-adjustments-horizontal"></i><span>Settings</span>
+        </div>
+        
+      </div>
+
+    </div>
+
+    <!-- ══════════ MAIN ══════════ -->
+    <div class="main">
+      <div class="pages-host">
+
+        <!-- ─── PAGE: DASHBOARD ─── -->
+        <div class="page active" id="page-dashboard">
+          <div class="main-header">
+            <div>
+              <div class="greeting" id="greeting-text">Good afternoon, <span>Sparsh</span></div>
+            </div>
+            <div class="header-meta">
+              <div class="live-dot green" id="header-live-dot"></div>
+              <div class="live-text" id="header-live-text">Pipeline active · 15.1k articles indexed</div>
+              <div class="header-actions">
+                <div class="btn-sm"><i class="ti ti-adjustments"></i>Filters</div>
+                <div class="btn-sm"><i class="ti ti-calendar"></i>Last 7 days</div>
+                <div class="btn-sm primary" onclick="navigate('chat')"><i class="ti ti-sparkles"></i>Generate digest
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stats-bar">
+            <div class="stat">
+              <div class="stat-label">Total Articles</div>
+              <div class="stat-val" id="stat-articles">...</div>
+              <div class="stat-delta up"><i class="ti ti-arrow-up" style="font-size:9px"></i>+14% vs yesterday</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Technologies Extracted</div>
+              <div class="stat-val" id="stat-tech">...</div>
+              <div class="stat-delta up"><i class="ti ti-arrow-up" style="font-size:9px"></i>Active tracking</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Entities Extracted</div>
+              <div class="stat-val" id="stat-entities">...</div>
+              <div class="stat-delta neu">Stable · 292 sources</div>
+            </div>
+
+          </div>
+          <div class="content-area">
+            <div class="feed-col">
+              <div class="feed-toolbar">
+                <div class="filter-pills" id="feed-filters">
+                  <div class="pill active" data-cat="All" onclick="filterFeed(this.dataset.cat, this)">All</div>
+                </div>
+                <select class="sort-select">
+                  <option>Newest first</option>
+                </select>
+              </div>
+              <div class="articles" id="articles-container">
+                <div style="padding:40px;text-align:center;color:var(--ink3)">
+                  <div class="spinner"></div>
+                  <div style="margin-top:10px;font-size:13px">Loading intelligence feed...</div>
+                </div>
+              </div>
+            </div>
+            <div class="right-panel">
+              <div class="panel-section">
+                <div class="panel-title">Trending Top Technologies<span class="panel-link"
+                    onclick="navigate('trends')">Full report</span></div>
+                <div class="trend-rows" id="trending-container">
+                  <div style="padding:20px;text-align:center;color:var(--ink3);font-size:12px">
+                    <div class="spinner sm"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-section">
+                <div class="panel-title">Emerging Signals<span class="panel-link">Set alert</span></div>
+                <div class="signal-rows" id="signals-container">
+                  <div style="padding:20px;text-align:center;color:var(--ink3);font-size:12px">
+                    <div class="spinner sm"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-section">
+                <div class="panel-title">AI Research Chat<span class="panel-link" onclick="navigate('chat')">Open full
+                    →</span></div>
+                <div class="chat-messages" id="dash-chat-messages">
+                  <div class="chat-msg chat-q">Which companies lead edge AI this quarter?</div>
+                  <div class="chat-msg chat-a">Based on recent articles, NVIDIA, Qualcomm, and Google dominate edge AI
+                    coverage. NVIDIA leads on inference silicon; Qualcomm on mobile NPUs.</div>
+                </div>
+                <div class="chat-input-mini">
+                  <input type="text" id="dash-chat-input" placeholder="Ask about trends, companies, technologies…"
+                    onkeypress="if(event.key==='Enter')dashChat()">
+                  <i class="ti ti-send" onclick="dashChat()"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: CHAT ─── -->
+        <div class="page" id="page-chat">
+          <!-- Left sidebar: conversation history -->
+          <div class="chat-convs-sidebar">
+            <div class="chat-convs-header">
+              <div class="chat-convs-title">Conversations</div>
+              <button class="chat-new-btn" onclick="Chat.newConversation()" title="Start a new conversation">
+                <i class="ti ti-plus" style="font-size:12px"></i>New
+              </button>
+            </div>
+            <div class="chat-convs-list" id="chat-convs-list">
+              <div class="chat-convs-empty">Loading…</div>
+            </div>
+          </div>
+          <div class="chat-conversation">
+            <div class="chat-page-header">
+              <div>
+                <div class="chat-page-title">AI Research <span>Chat</span></div>
+                <div class="chat-page-meta" id="chat-page-meta">RAG-powered intelligence · Sources from your article database</div>
+              </div>
+              <div class="chat-page-actions">
+                <div class="model-badge"><i class="ti ti-brain"></i><span id="chat-model-label">gpt-4o-mini</span></div>
+                <button class="btn-sm" onclick="Chat.clear()" title="Clear current view (does not delete on server)"><i class="ti ti-trash"></i>Clear</button>
+              </div>
+            </div>
+            <div class="chat-history" id="chat-history">
+              <!-- empty state shown by JS -->
+            </div>
+            <div class="chat-footer">
+              <div class="chat-input-row">
+                <textarea class="chat-textarea" id="chat-textarea"
+                  placeholder="Ask about trends, companies, technologies, relationships…" rows="1"></textarea>
+                <button class="chat-send-btn" id="chat-send-btn" onclick="Chat.send()"><i
+                    class="ti ti-send"></i></button>
+              </div>
+              <div class="chat-hints">
+                <span>↩ Send &nbsp;·&nbsp; Shift+↩ New line &nbsp;·&nbsp; Click suggestions →</span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-right-sidebar">
+            <div class="chat-sidebar-section">
+              <h4>Suggested Questions</h4>
+              <div class="suggest-list" id="chat-suggestions"></div>
+            </div>
+            <div class="chat-sidebar-section" id="chat-sources-section" style="display:none">
+              <h4>Sources Used</h4>
+              <div class="sources-list" id="chat-sources-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: TRENDS ─── -->
+        <div class="page" id="page-trends">
+          <div class="trends-top-bar">
+            <div class="trends-search">
+              <i class="ti ti-search"></i>
+              <input type="text" id="trends-search-input" placeholder="Search technology to analyze…"
+                onkeypress="if(event.key==='Enter')Trends.search()">
+            </div>
+            <button class="btn-sm primary" onclick="Trends.search()"><i class="ti ti-chart-bar"></i>Analyze</button>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <select id="trends-days-select"
+                style="font-size:12px;color:var(--ink3);border:1px solid var(--border);background:var(--surface);border-radius:var(--r-sm);padding:4px 8px;font-family:'Syne',sans-serif;cursor:pointer;outline:none"
+                onchange="Trends.reloadSelected()">
+                <option value="30">Last 30 days</option>
+                <option value="60">Last 60 days</option>
+                <option value="90" selected>Last 90 days</option>
+                <option value="180">Last 180 days</option>
+              </select>
+            </div>
+          </div>
+          <div class="trends-body">
+            <div class="trends-left">
+              <div class="trends-left-header">
+                <h4>Top Technologies</h4>
+              </div>
+              <div class="top-tech-list" id="top-tech-list">
+                <div style="padding:30px;text-align:center">
+                  <div class="spinner"></div>
+                </div>
+              </div>
+            </div>
+            <div class="trends-center">
+              <div class="trends-center-header">
+                <div class="trends-selected-tech" id="trends-selected-name">Select a technology</div>
+                <div class="trends-selected-meta" id="trends-selected-meta"><span
+                    style="color:var(--ink4);font-size:12px">Click any technology from the list to analyze it</span>
+                </div>
+              </div>
+              <div class="trends-tabs">
+                <div class="trends-tab active" data-tab="trend"><i class="ti ti-chart-line"></i>Trend</div>
+                <div class="trends-tab" data-tab="forecast"><i class="ti ti-trending-up"></i>Forecast</div>
+                <div class="trends-tab" data-tab="signals"><i class="ti ti-alert-triangle"></i>Signals</div>
+                <div class="trends-tab" data-tab="cooc"><i class="ti ti-topology-star-3"></i>Co-occurrence</div>
+              </div>
+              <div class="trends-center-body" id="trends-center-body">
+                <div class="trends-empty-pick">
+                  <i class="ti ti-chart-dots-3"></i>
+                  <p>Select a technology from the left panel to view its trend analysis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: COMPANIES ─── -->
+        <div class="page" id="page-companies">
+          <div class="companies-search-zone">
+            <h2>Company <span>Intelligence</span></h2>
+            <div class="companies-search-row">
+              <input class="company-search-input" type="text" id="company-search-input"
+                placeholder="e.g. NVIDIA, Microsoft, OpenAI, Qualcomm…"
+                onkeypress="if(event.key==='Enter')Companies.search()">
+              <button class="btn-sm primary" onclick="Companies.search()"><i class="ti ti-search"></i>Analyze</button>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap" id="company-recent-chips"></div>
+          </div>
+          <div class="companies-body" id="companies-body">
+            <div class="empty-state">
+              <i class="ti ti-building-skyscraper"></i>
+              <h3>Search a Company</h3>
+              <p>Enter any company name to generate an intelligence profile — technologies, co-mentioned peers, article
+                timeline, and AI-generated brief.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PAGE: TECHNOLOGIES ─── -->
+        <div class="page" id="page-technologies">
+          <div class="taxonomy-sidebar">
+            <div class="taxonomy-sidebar-header">
+              <h4>Technology Taxonomy</h4>
+              <div class="taxonomy-filter">
+                <i class="ti ti-search"></i>
+                <input type="text" id="taxonomy-filter-input" placeholder="Filter…"
+                  oninput="Technologies.filterTree(this.value)">
+              </div>
+            </div>
+            <div class="taxonomy-tree" id="taxonomy-tree">
+              <div style="padding:30px;text-align:center">
+                <div class="spinner"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tech-detail-area" id="tech-detail-area">
+            <div class="empty-state">
+              <i class="ti ti-cpu"></i>
+              <h3>Select a Technology</h3>
+              <p>Browse the taxonomy tree on the left and click any technology to view articles, trend data, and
+                AI-generated intelligence summary.</p>
+            </div>
+          </div>
+        </div>
+
+
+
+
+      </div><!-- end pages-host -->
+
+      <!-- ── SHARED STATUS BAR ── -->
+      <div class="statusbar">
+        <div class="sb-item">
+          <div class="sb-dot gray" id="status-api"></div>API
+        </div>
+        <div class="sb-sep"></div>
+        <div class="sb-item">
+          <div class="sb-dot gray" id="status-db"></div>PostgreSQL
+        </div>
+        <div class="sb-sep"></div>
+        <div class="sb-item">
+          <div class="sb-dot gray" id="status-neo4j"></div>Neo4j
+        </div>
+        <div class="sb-sep"></div>
+        <div class="sb-item" style="margin-left:auto" id="status-time">Connecting…</div>
+      </div>
+    </div><!-- end main -->
+  </div><!-- end shell -->
+
+  <script>
+    // ═══════════════════════════════════════════════════════
+    //  CONFIG & HELPERS
+    // ═══════════════════════════════════════════════════════
+    const API_BASE = 'http://localhost:8000';
+
+    const fmt = n => n == null ? '—' : (n > 999 ? (n / 1000).toFixed(1) + 'k' : String(n));
+
+    // Persistent anonymous user identity so server-side conversation memory
+    // can associate chats with the same browser across sessions/refreshes.
+    // When real auth is added later, swap this for a JWT-derived user id.
+    function getUserId() {
+      let uid = localStorage.getItem('intel-user-id');
+      if (!uid) {
+        uid = 'u_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        localStorage.setItem('intel-user-id', uid);
+      }
+      return uid;
+    }
+
+    async function apiFetch(path, opts = {}) {
+      // Inject X-User-Id on every request so the backend can identify the user
+      // for conversation memory, isolation, and analytics.
+      opts = opts || {};
+      opts.headers = Object.assign({}, opts.headers || {}, { 'X-User-Id': getUserId() });
+      const res = await fetch(API_BASE + path, opts);
+      if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.detail || res.statusText); }
+      return res.json();
+    }
+
+    function renderMd(text) {
+      return (text || '')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function timeLabel() {
+      const n = new Date();
+      return `Updated ${n.getHours()}:${String(n.getMinutes()).padStart(2, '0')}`;
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  ROUTER
+    // ═══════════════════════════════════════════════════════
+    const PAGE_INIT = {};
+    const PAGE_SHOW = {};
+    let currentPage = 'dashboard';
+
+    function navigate(pageId) {
+      if (!document.getElementById('page-' + pageId)) pageId = 'dashboard';
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.page === pageId);
+      });
+
+      currentPage = pageId;
+      if (!PAGE_INIT[pageId]) { PAGE_INIT[pageId] = true; if (PAGE_SHOW[pageId]) PAGE_SHOW[pageId](); }
+      else { if (PAGE_SHOW[pageId]) PAGE_SHOW[pageId](); }
+    }
+
+    // Sidebar nav
+    document.querySelectorAll('.nav-item[data-page]').forEach(el => {
+      el.addEventListener('click', () => navigate(el.dataset.page));
+    });
+
+    // ═══════════════════════════════════════════════════════
+    //  STATUS BAR
+    // ═══════════════════════════════════════════════════════
+    async function updateStatus() {
+      try {
+        const data = await apiFetch('/stats');
+        document.getElementById('status-api').className = 'sb-dot green';
+        document.getElementById('status-db').className = data.total_articles !== 'N/A' ? 'sb-dot green' : 'sb-dot red';
+        document.getElementById('status-neo4j').className = data.graph_nodes !== 'N/A' ? 'sb-dot green' : 'sb-dot amber';
+        document.getElementById('status-time').textContent = timeLabel();
+
+        // ── Vector store warning ─────────────────────────────────────
+        const vectors = data.article_vectors;
+        let warnBanner = document.getElementById('qdrant-warn-banner');
+        if (vectors === 0 || vectors === 'N/A') {
+          if (!warnBanner) {
+            warnBanner = document.createElement('div');
+            warnBanner.id = 'qdrant-warn-banner';
+            warnBanner.style.cssText = 'position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:#b45309;color:#fff;padding:8px 20px;border-radius:6px;font-size:12px;z-index:9999;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+            warnBanner.innerHTML = '⚠️ Vector index is empty — AI search disabled. Run <code style="background:rgba(255,255,255,.2);padding:1px 5px;border-radius:3px">python processing/semantic_vectorizer.py</code> to enable it.';
+            document.body.appendChild(warnBanner);
+          }
+        } else if (warnBanner) {
+          warnBanner.remove();
+        }
+
+        return data;
+      } catch {
+        document.getElementById('status-api').className = 'sb-dot red';
+        document.getElementById('status-time').textContent = 'API offline';
+        return null;
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  DASHBOARD
+    // ═══════════════════════════════════════════════════════
+    let allArticlesCache = [];
+
+    const colors = ['#4f46e5', '#15803d', '#b45309', '#0891b2', '#c026d3', '#dc2626', '#7c3aed'];
+
+    async function loadDashboardStats() {
+      const data = await updateStatus();
+      if (!data) return;
+
+      // Use real counts from the API instead of hardcoded values
+      // Field names match what /stats returns: total_articles, technology_extractions, entity_extractions
+      const totalArticles  = data.total_articles        ?? 'N/A';
+      const totalTech      = data.technology_extractions ?? 'N/A';
+      const totalEntities  = data.entity_extractions     ?? 'N/A';
+
+      const fmt = (n) => (typeof n === 'number') ? n.toLocaleString() : n;
+      const fmtShort = (n) => {
+        if (typeof n !== 'number') return n;
+        if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
+        return String(n);
+      };
+
+      document.getElementById('stat-articles').textContent = fmt(totalArticles);
+      document.getElementById('stat-tech').textContent     = fmt(totalTech);
+      document.getElementById('stat-entities').textContent = fmt(totalEntities);
+      document.getElementById('nav-feed-count').textContent = 'New';
+      document.getElementById('header-live-text').textContent = `Pipeline active · ${fmtShort(totalArticles)} articles indexed`;
+      document.getElementById('header-live-dot').className = 'live-dot green';
+    }
+
+    async function loadTrending() {
+            try {
+        const mockTechs = [
+          {technology: 'large language models', article_count: 314},
+          {technology: 'reinforcement learning', article_count: 145},
+          {technology: 'artificial intelligence', article_count: 91},
+          {technology: '3d printing', article_count: 88},
+          {technology: 'additive manufacturi...', article_count: 57}
+        ];
+        const c = document.getElementById('trending-container');
+        c.innerHTML = '';
+        const max = mockTechs[0].article_count || 1;
+        mockTechs.forEach((t, i) => {
+          const pct = Math.max(10, Math.round(t.article_count / max * 100));
+          const row = document.createElement('div');
+          row.className = 'trend-row';
+          row.title = 'Click to analyze this trend';
+          row.onclick = () => { navigate('trends'); Trends.selectTech(t.technology); };
+          row.innerHTML = `<span class="t-num">${i + 1}</span><span class="t-name">${t.technology}</span><div class="t-bar-bg"><div class="t-bar" style="width:${pct}%"></div></div><span class="t-delta t-neu">—</span>`;
+          c.appendChild(row);
+        });
+      } catch { document.getElementById('trending-container').innerHTML = '<div style="padding:10px;font-size:11px;color:var(--ink4)">Failed to load trends.</div>'; }
+
+    }
+
+    async function loadSignals() {
+      try {
+        const data = await apiFetch('/emerging-signals?lookback_days=7&baseline_days=30');
+        const c = document.getElementById('signals-container');
+        c.innerHTML = '';
+        if (!data.signals?.length) { c.innerHTML = '<div style="padding:10px;font-size:11px;color:var(--ink4)">No emerging signals detected.</div>'; return; }
+        const colors2 = ['blue', 'amber', 'green'];
+        const icons = ['ti-trending-up', 'ti-alert-triangle', 'ti-rocket'];
+        data.signals.slice(0, 3).forEach((s, i) => {
+          const row = document.createElement('div');
+          row.className = 'signal-row';
+          row.onclick = () => Chat.sendText(`Summarize the emerging signal for ${s.technology}`);
+          row.innerHTML = `<div class="sig-icon ${colors2[i % 3]}"><i class="ti ${icons[i % 3]}"></i></div><div><div class="sig-name">${s.technology}</div><div class="sig-sub">Spike detected · ${fmt(s.recent_count)} recent mentions</div></div>`;
+          c.appendChild(row);
+        });
+      } catch { document.getElementById('signals-container').innerHTML = '<div style="padding:10px;font-size:11px;color:var(--ink4)">Failed to load signals.</div>'; }
+    }
+
+    // Currently selected feed category ('All' = no filter).
+    let currentCategory = 'All';
+
+    // Shorten long taxonomy names so the filter tabs stay compact.
+    function shortCatLabel(name) {
+      const map = {
+        'Information and Communications Technology (ICT)': 'ICT',
+        'Semiconductor & Electronics': 'Semiconductors',
+        'Sustainability & Decarbonization': 'Sustainability',
+        'Consumer Goods & Packaging': 'Consumer Goods',
+        'Healthcare & Life Sciences': 'Healthcare',
+        'Automotive & Mobility': 'Automotive',
+        'Industrial Manufacturing': 'Manufacturing',
+        'Chemicals & Materials': 'Chemicals',
+        'Aerospace & Defense': 'Aerospace',
+        'Energy & Environment': 'Energy',
+      };
+      return map[name] || name;
+    }
+
+    function escAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    }
+
+    // ── Company logos ────────────────────────────────────────────
+    // Guess a company's primary domain from its name, then load its real logo
+    // via unavatar.io (aggregates favicon/Clearbit/etc.). If no logo exists,
+    // the <img> 404s, removes itself, and the letter-initial fallback shows.
+    function guessCompanyDomain(name) {
+      const slug = String(name || '')
+        .toLowerCase()
+        .replace(/&/g, 'and')
+        .replace(/\b(inc|corp|corporation|ltd|llc|group|co|company|technologies|technology|systems|holdings|sa|ag|plc)\b/g, '')
+        .replace(/[^a-z0-9]/g, '');
+      return slug ? slug + '.com' : '';
+    }
+
+    function companyLogoSrc(name) {
+      // Hit our OWN backend logo resolver. It fetches the real logo from
+      // external sources once, caches it on disk, and serves it instantly
+      // thereafter (no render-time rate limits / third-party flakiness).
+      // Returns 404 when no logo exists → the <img> onerror shows the letter.
+      if (!name) return '';
+      return `${API_BASE}/company/${encodeURIComponent(name)}/logo`;
+    }
+
+    // Large avatar for the company profile header.
+    function companyAvatarHTML(name) {
+      const letter = (name || '?').charAt(0).toUpperCase();
+      const src = companyLogoSrc(name);
+      const img = src
+        ? `<img class="company-avatar-img" src="${src}" alt="${escAttr(name)} logo" referrerpolicy="no-referrer" onerror="this.remove();">`
+        : '';
+      return `<div class="company-avatar" data-letter="${escAttr(letter)}">${img}</div>`;
+    }
+
+    // Small logo chip for co-mentioned peer rows.
+    function peerLogoHTML(name) {
+      const letter = (name || '?').charAt(0).toUpperCase();
+      const src = companyLogoSrc(name);
+      const img = src
+        ? `<img class="peer-logo-img" src="${src}" alt="" referrerpolicy="no-referrer" onerror="this.remove();">`
+        : '';
+      return `<div class="peer-logo" data-letter="${escAttr(letter)}">${img}</div>`;
+    }
+
+    // Build the feed filter tabs from the real taxonomy categories.
+    async function loadCategories() {
+      try {
+        const data = await apiFetch('/articles/categories');
+        const cats = (data.categories || []).slice(0, 10);
+        let html = `<div class="pill${currentCategory === 'All' ? ' active' : ''}" data-cat="All" onclick="filterFeed(this.dataset.cat, this)">All</div>`;
+        cats.forEach(c => {
+          const active = c.name === currentCategory ? ' active' : '';
+          html += `<div class="pill${active}" data-cat="${escAttr(c.name)}" onclick="filterFeed(this.dataset.cat, this)">${shortCatLabel(c.name)} <span class="pill-count">${c.count}</span></div>`;
+        });
+        document.getElementById('feed-filters').innerHTML = html;
+      } catch {
+        /* Keep the default 'All' tab if categories can't be loaded. */
+      }
+    }
+
+    async function loadArticles(category) {
+      if (category !== undefined) currentCategory = category;
+      try {
+        const catQS = (currentCategory && currentCategory !== 'All')
+          ? '&category=' + encodeURIComponent(currentCategory) : '';
+        // `_` is a cache-buster so the browser never serves a stale feed.
+        const data = await apiFetch(`/articles/recent?limit=30${catQS}&_=${Date.now()}`);
+        allArticlesCache = data.articles;
+        renderArticles(allArticlesCache);
+      } catch {
+        document.getElementById('articles-container').innerHTML = '<div style="padding:40px;text-align:center;color:var(--red);font-size:13px"><i class="ti ti-alert-triangle" style="font-size:20px;display:block;margin-bottom:10px"></i>Failed to load feed. Check if API is running.</div>';
+      }
+    }
+
+    function getArticle3DImage(title, summary) {
+      const text = ((title || '') + ' ' + (summary || '')).toLowerCase();
+      if (text.includes('ai') || text.includes('machine learning') || text.includes('gpt') || text.includes('llm') || text.includes('intelligence') || text.includes('gemini') || text.includes('claude') || text.includes('openai') || text.includes('deepmind') || text.includes('robot') || text.includes('chatgpt')) {
+        return '/assets/3d_article_ai.png';
+      }
+      if (text.includes('security') || text.includes('hack') || text.includes('cyber') || text.includes('defense') || text.includes('breach') || text.includes('threat') || text.includes('vulnerability') || text.includes('malware') || text.includes('ransomware') || text.includes('phishing') || text.includes('exploit') || text.includes('black hat')) {
+        return '/assets/3d_article_cybersecurity.png';
+      }
+      if (text.includes('chip') || text.includes('semiconductor') || text.includes('hardware') || text.includes('processor') || text.includes('silicon') || text.includes('intel') || text.includes('amd') || text.includes('nvidia') || text.includes('qualcomm') || text.includes('microchip') || text.includes('npu') || text.includes('cpu') || text.includes('gpu')) {
+        return '/assets/3d_article_semiconductor.png';
+      }
+      if (text.includes('cloud') || text.includes('server') || text.includes('database') || text.includes('aws') || text.includes('azure') || text.includes('hosting') || text.includes('saas') || text.includes('k8s') || text.includes('kubernetes')) {
+        return '/assets/3d_article_cloud.png';
+      }
+      if (text.includes('iot') || text.includes('smart') || text.includes('connected') || text.includes('sensor') || text.includes('device') || text.includes('edge') || text.includes('network') || text.includes('wifi') || text.includes('5g') || text.includes('telecom')) {
+        return '/assets/3d_article_iot.png';
+      }
+      return '/assets/3d_article_default.png';
+    }
+
+    function renderArticles(articles) {
+      const c = document.getElementById('articles-container');
+      c.innerHTML = '';
+      if (!articles.length) { c.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink3);font-size:13px">No articles found.</div>'; return; }
+      articles.forEach((art, idx) => {
+        const col = colors[idx % colors.length];
+        const imgPath = getArticle3DImage(art.title, art.preview || art.summary);
+        // Prefer the website's real favicon/logo; if it fails to load, fall
+        // back to the category 3D asset so the slot is never empty.
+        const useFavicon = !!art.favicon;
+        const imgTag = useFavicon
+          ? `<img src="${art.favicon}" class="article-favicon" alt="${(art.source || '').replace(/"/g, '')}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${imgPath}';this.className='article-3d-image';this.parentNode.classList.remove('is-favicon');">`
+          : `<img src="${imgPath}" class="article-3d-image" alt="Article visual">`;
+        const previewText = art.preview || art.summary || 'Preview not available yet — open the article to read more.';
+        const div = document.createElement('div');
+        div.className = idx === 0 ? 'article unread' : 'article';
+        div.innerHTML = `
+      <div class="article-img-wrapper${useFavicon ? ' is-favicon' : ''}">
+        ${imgTag}
+      </div>
+      <div class="article-left">
+        <div class="art-top">
+          <div class="src-badge"><div class="src-color" style="background:${col}"></div><span class="src-name">${art.source || 'Unknown'}</span></div>
+          <span class="art-time">${(art.published_date || '').slice(0, 10)}</span>
+        </div>
+        <a href="${art.url}" target="_blank" class="art-title">${art.title}</a>
+        <div class="art-summary">${previewText}</div>
+      </div>
+      <div class="article-right">
+        <div class="art-action" title="Bookmark"><i class="ti ti-bookmark"></i></div>
+        <div class="art-action" title="Ask AI" onclick="event.preventDefault();Chat.sendText('Summarize: ${art.title.replace(/'/g, '').replace(/"/g, '')}');navigate('chat')"><i class="ti ti-message-dots"></i></div>
+      </div>`;
+        c.appendChild(div);
+      });
+    }
+
+    function filterFeed(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('#feed-filters .pill').forEach(p => p.classList.remove('active'));
+      if (el) el.classList.add('active');
+      // Server-side filter: always pulls the latest articles tagged to this
+      // category (not just what's already loaded on screen).
+      const c = document.getElementById('articles-container');
+      c.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink3)"><div class="spinner"></div></div>';
+      loadArticles(cat);
+    }
+
+    async function dashChat() {
+      const inp = document.getElementById('dash-chat-input');
+      const text = inp.value.trim(); if (!text) return;
+      const c = document.getElementById('dash-chat-messages');
+      const q = document.createElement('div'); q.className = 'chat-msg chat-q'; q.textContent = text; c.appendChild(q);
+      inp.value = '';
+      const a = document.createElement('div'); a.className = 'chat-msg chat-a'; a.innerHTML = '<div class="spinner sm" style="margin-right:5px;vertical-align:middle"></div> Thinking…'; c.appendChild(a);
+      c.scrollTop = c.scrollHeight;
+      try {
+        const data = await apiFetch('/query', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, top_k: 8 }) });
+        a.innerHTML = renderMd(data.answer || 'No answer found.');
+      } catch (e) { a.textContent = 'Error: ' + e.message; a.style.color = 'var(--red)'; }
+      c.scrollTop = c.scrollHeight;
+    }
+
+    // Auto-refresh the feed so freshly-fetched articles (after each pipeline
+    // run) appear without a manual reload. Pipelines run every few hours, so a
+    // light 3-minute poll is more than enough and stays cheap.
+    let _feedRefreshTimer = null;
+    function startFeedAutoRefresh() {
+      if (_feedRefreshTimer) clearInterval(_feedRefreshTimer);
+      _feedRefreshTimer = setInterval(() => {
+        if (currentPage === 'dashboard' && document.visibilityState === 'visible') {
+          loadCategories();
+          loadArticles();
+        }
+      }, 180000); // 3 minutes
+    }
+
+    PAGE_SHOW.dashboard = async () => {
+      document.getElementById('header-live-dot').className = 'live-dot loading';
+      const h = new Date().getHours();
+      const gr = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      // Use stored first name if available
+      const firstName = localStorage.getItem('rw_user_first_name') || 'there';
+      document.getElementById('greeting-text').innerHTML = `${gr}, <span>${firstName}</span>`;
+      await Promise.all([loadDashboardStats(), loadTrending(), loadSignals(), loadCategories(), loadArticles()]);
+      startFeedAutoRefresh();
+    };
+
+    document.getElementById('global-search-input').addEventListener('keypress', e => {
+      if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; Chat.sendText('Search across platform for: ' + v); navigate('chat'); }
+    });
+
+    // ═══════════════════════════════════════════════════════
+    //  CHAT
+    // ═══════════════════════════════════════════════════════
+    const SUGGESTED_QUESTIONS = [
+      'Which companies lead edge AI this quarter?',
+      'What are emerging signals in semiconductor technology?',
+      'Compare quantum computing vs classical computing trends',
+      'What is NVIDIA investing in currently?',
+      'Latest developments in autonomous vehicles',
+      'Summarize recent news about OpenAI',
+    ];
+
+    const Chat = {
+      // In-memory mirror of the *current* conversation. Server is the source
+      // of truth — this array is refilled from /chat/conversations/{id}
+      // on selection and on page load.
+      messages: [],
+      isLoading: false,
+      conversationId: null,        // currently-open conversation, null = none
+      conversations: [],            // sidebar list
+
+      async init() {
+        this.renderSuggestions();
+        const ta = document.getElementById('chat-textarea');
+        ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); } });
+        ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; });
+
+        await this.loadConversations();
+
+        // Restore the last open conversation from localStorage, if any
+        const lastId = localStorage.getItem('intel-last-conv-id');
+        if (lastId && this.conversations.some(c => c.id === lastId)) {
+          await this.openConversation(lastId);
+        } else if (this.conversations.length) {
+          await this.openConversation(this.conversations[0].id);
+        } else {
+          this.renderHistory();
+        }
+      },
+
+      renderSuggestions() {
+        const c = document.getElementById('chat-suggestions');
+        c.innerHTML = SUGGESTED_QUESTIONS.map(q =>
+          `<div class="suggest-item" onclick="Chat.sendText('${q.replace(/'/g, "\\'")}')"><i class="ti ti-message-question" style="font-size:12px;margin-right:4px"></i>${q}</div>`
+        ).join('');
+      },
+
+      // ── Sidebar (conversation list) ─────────────────────────
+      async loadConversations() {
+        try {
+          const data = await apiFetch('/chat/conversations');
+          this.conversations = data.conversations || [];
+        } catch (e) {
+          this.conversations = [];
+        }
+        this.renderConvsList();
+      },
+
+      renderConvsList() {
+        const c = document.getElementById('chat-convs-list');
+        if (!c) return;
+        if (!this.conversations.length) {
+          c.innerHTML = `<div class="chat-convs-empty">No conversations yet. Click <strong>+ New</strong> to start.</div>`;
+          return;
+        }
+        c.innerHTML = this.conversations.map(cv => {
+          const isActive = cv.id === this.conversationId;
+          const updated = cv.updated_at ? new Date(cv.updated_at) : null;
+          const meta = updated ? `${cv.message_count || 0} msgs · ${relTimeShort(updated)}` : '';
+          const safeTitle = (cv.title || 'New conversation').replace(/</g, '&lt;');
+          return `<div class="chat-conv-item ${isActive ? 'active' : ''}" data-id="${cv.id}" onclick="Chat.openConversation('${cv.id}')">
+            <div class="chat-conv-item-title">${safeTitle}</div>
+            <div class="chat-conv-item-meta">${meta}</div>
+            <button class="chat-conv-del" onclick="event.stopPropagation();Chat.deleteConversation('${cv.id}')" title="Delete conversation"><i class="ti ti-trash" style="font-size:13px"></i></button>
+          </div>`;
+        }).join('');
+      },
+
+      async newConversation() {
+        try {
+          const data = await apiFetch('/chat/conversations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({})
+          });
+          this.conversationId = data.id;
+          this.messages = [];
+          localStorage.setItem('intel-last-conv-id', data.id);
+          await this.loadConversations();
+          this.renderHistory();
+          document.getElementById('chat-sources-section').style.display = 'none';
+          this.updateHeader();
+        } catch (e) {
+          alert('Failed to create conversation: ' + e.message);
+        }
+      },
+
+      async openConversation(id) {
+        try {
+          const data = await apiFetch(`/chat/conversations/${id}`);
+          this.conversationId = id;
+          // Map server messages into local format
+          this.messages = (data.messages || []).map(m => ({
+            role: m.role,
+            content: m.content,
+            intent: m.intent,
+            sources: m.sources,
+            time: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
+          }));
+          localStorage.setItem('intel-last-conv-id', id);
+          this.renderHistory();
+          this.renderConvsList();
+          // Show sources from the most recent assistant message
+          const lastAssist = [...this.messages].reverse().find(m => m.role === 'assistant');
+          this.showSources(lastAssist?.sources || []);
+          this.updateHeader();
+        } catch (e) {
+          // Maybe conversation deleted server-side; refresh list
+          this.conversationId = null;
+          await this.loadConversations();
+          this.renderHistory();
+        }
+      },
+
+      async deleteConversation(id) {
+        if (!confirm('Delete this conversation permanently?')) return;
+        try {
+          await apiFetch(`/chat/conversations/${id}`, { method: 'DELETE' });
+          if (this.conversationId === id) {
+            this.conversationId = null;
+            this.messages = [];
+            localStorage.removeItem('intel-last-conv-id');
+            this.renderHistory();
+            document.getElementById('chat-sources-section').style.display = 'none';
+          }
+          await this.loadConversations();
+          this.updateHeader();
+        } catch (e) {
+          alert('Failed to delete: ' + e.message);
+        }
+      },
+
+      updateHeader() {
+        const meta = document.getElementById('chat-page-meta');
+        if (!meta) return;
+        if (this.conversationId) {
+          const cv = this.conversations.find(c => c.id === this.conversationId);
+          const title = cv?.title || 'New conversation';
+          meta.innerHTML = `<i class="ti ti-message-2" style="font-size:11px;margin-right:4px"></i>${title.replace(/</g, '&lt;')} · memory persisted`;
+        } else {
+          meta.textContent = 'RAG-powered intelligence · Sources from your article database';
+        }
+      },
+
+      // ── Main message area ─────────────────────────────────────
+      renderHistory() {
+        const hist = document.getElementById('chat-history');
+        if (!this.messages.length) {
+          hist.innerHTML = `<div class="chat-empty">
+        <div class="chat-empty-icon"><i class="ti ti-message-dots"></i></div>
+        <h3>Ask anything about your data</h3>
+        <p>I have access to all your indexed articles, extracted technologies, company profiles, and relationship graphs. Your conversations are saved automatically.</p>
+        <div class="chat-suggested">${SUGGESTED_QUESTIONS.slice(0, 4).map(q => `<div class="chat-suggestion" onclick="Chat.sendText('${q.replace(/'/g, "\\'")}')">→ ${q}</div>`).join('')}</div>
+      </div>`;
+          return;
+        }
+        hist.innerHTML = '';
+        this.messages.forEach(m => hist.appendChild(this.buildBubble(m)));
+        hist.scrollTop = hist.scrollHeight;
+      },
+
+      buildBubble(m) {
+        const wrap = document.createElement('div');
+        wrap.className = `msg-wrap ${m.role}`;
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.innerHTML = renderMd(m.content);
+        wrap.appendChild(bubble);
+        if (m.role === 'assistant') {
+          const meta = document.createElement('div');
+          meta.className = 'msg-meta';
+          if (m.intent) meta.innerHTML += `<span class="intent-pill">${m.intent}</span>`;
+          meta.innerHTML += `<span>${m.time || ''}</span>`;
+          wrap.appendChild(meta);
+        }
+        return wrap;
+      },
+
+      showSources(sources) {
+        const sec = document.getElementById('chat-sources-section');
+        const list = document.getElementById('chat-sources-list');
+        if (!sources?.length) { sec.style.display = 'none'; return; }
+        sec.style.display = 'block';
+        list.innerHTML = sources.slice(0, 5).map(s => `
+      <div class="source-card">
+        <div class="source-card-title"><a href="${s.url || '#'}" target="_blank">${s.title || 'Article'}</a></div>
+        <div class="source-card-meta">${(s.published_date || s.date || '').slice(0, 10)} · ${s.source || ''}</div>
+      </div>`).join('');
+      },
+
+      async send() {
+        if (this.isLoading) return;
+        const ta = document.getElementById('chat-textarea');
+        const text = ta.value.trim(); if (!text) return;
+        this.sendText(text);
+        ta.value = ''; ta.style.height = 'auto';
+      },
+
+      async sendText(text) {
+        if (this.isLoading) return;
+        this.isLoading = true;
+        document.getElementById('chat-send-btn').disabled = true;
+
+        // Auto-create a conversation on the first message of a new chat
+        if (!this.conversationId) {
+          try {
+            const data = await apiFetch('/chat/conversations', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({})
+            });
+            this.conversationId = data.id;
+            localStorage.setItem('intel-last-conv-id', data.id);
+          } catch (e) {
+            // Fall back to stateless mode if conversation creation fails
+            this.conversationId = null;
+          }
+        }
+
+        this.messages.push({ role: 'user', content: text });
+        this.renderHistory();
+
+        const hist = document.getElementById('chat-history');
+        const loadWrap = document.createElement('div');
+        loadWrap.className = 'msg-wrap assistant';
+        loadWrap.innerHTML = `<div class="msg-bubble" style="color:var(--ink4)"><div class="spinner sm" style="vertical-align:middle;margin-right:6px"></div>Thinking…</div>`;
+        hist.appendChild(loadWrap);
+        hist.scrollTop = hist.scrollHeight;
+
+        try {
+          const body = { question: text, top_k: 12 };
+          if (this.conversationId) {
+            // Server-side memory path — backend pulls history from Redis/Postgres
+            body.conversation_id = this.conversationId;
+          } else {
+            // Legacy fallback: send last 6 turns inline
+            body.history = this.messages.slice(0, -1).slice(-6).map(m => ({
+              role: m.role,
+              content: typeof m.content === 'string' ? m.content : ''
+            }));
+          }
+          const data = await apiFetch('/query', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const answer = data.answer || 'No answer found.';
+          const n = new Date(); const time = `${n.getHours()}:${String(n.getMinutes()).padStart(2, '0')}`;
+          this.messages.push({ role: 'assistant', content: answer, intent: data.intent, time, sources: data.sources });
+          this.showSources(data.sources);
+        } catch (e) {
+          this.messages.push({ role: 'assistant', content: `⚠️ Error: ${e.message}`, time: '' });
+        }
+
+        this.isLoading = false;
+        document.getElementById('chat-send-btn').disabled = false;
+        this.renderHistory();
+        // Refresh the sidebar so the conversation moves to the top and gets a title
+        this.loadConversations().then(() => this.updateHeader());
+      },
+
+      clear() {
+        // "Clear" now only clears the visible view — does NOT delete the
+        // server-side conversation.  Use the trash icon in the sidebar to
+        // delete permanently.  Starts a fresh session.
+        this.conversationId = null;
+        this.messages = [];
+        localStorage.removeItem('intel-last-conv-id');
+        document.getElementById('chat-sources-section').style.display = 'none';
+        this.renderHistory();
+        this.renderConvsList();
+        this.updateHeader();
+      }
+    };
+
+    // Short relative-time helper (e.g. "3m", "2h", "1d")
+    function relTimeShort(d) {
+      if (!d) return '';
+      const diff = (Date.now() - d.getTime()) / 1000;
+      if (diff < 60) return 'just now';
+      if (diff < 3600) return Math.floor(diff / 60) + 'm';
+      if (diff < 86400) return Math.floor(diff / 3600) + 'h';
+      if (diff < 604800) return Math.floor(diff / 86400) + 'd';
+      return d.toLocaleDateString();
+    }
+
+    PAGE_SHOW.chat = () => { if (!Chat._inited) { Chat._inited = true; Chat.init(); } };
+
+    // ═══════════════════════════════════════════════════════
+    //  TRENDS
+    // ═══════════════════════════════════════════════════════
+    const Trends = {
+      selectedTech: null,
+      activeTab: 'trend',
+      charts: {},
+      topTechs: [],
+
+      async loadTopTechs() {
+        const days = document.getElementById('trends-days-select').value;
+        try {
+          const data = await apiFetch(`/top-technologies?days=${days}&limit=20`);
+          this.topTechs = data.technologies || [];
+          this.renderTopList();
+        } catch { document.getElementById('top-tech-list').innerHTML = '<div style="padding:20px;font-size:12px;color:var(--ink4)">Failed to load.</div>'; }
+      },
+
+      renderTopList() {
+        const c = document.getElementById('top-tech-list');
+        c.innerHTML = '';
+        const max = this.topTechs[0]?.article_count || 1;
+        this.topTechs.forEach((t, i) => {
+          const pct = Math.round(t.article_count / max * 100);
+          const el = document.createElement('div');
+          el.className = 'top-tech-item' + (this.selectedTech === t.technology ? ' selected' : '');
+          el.innerHTML = `<span class="top-tech-rank">${i + 1}</span><span class="top-tech-name">${t.technology}</span><div class="top-tech-bar-wrap"><div class="top-tech-bar" style="width:${pct}%"></div></div><span class="top-tech-count">${fmt(t.article_count)}</span>`;
+          el.onclick = () => this.selectTech(t.technology);
+          c.appendChild(el);
+        });
+      },
+
+      selectTech(tech) {
+        this.selectedTech = tech;
+        this.renderTopList();
+        document.getElementById('trends-selected-name').textContent = tech;
+        document.getElementById('trends-selected-meta').innerHTML = '<span style="color:var(--ink4);font-size:12px"><div class="spinner sm" style="vertical-align:middle;margin-right:5px"></div>Loading analysis…</span>';
+        this.renderActiveTab();
+      },
+
+      search() {
+        const v = document.getElementById('trends-search-input').value.trim();
+        if (v) this.selectTech(v);
+      },
+
+      reloadSelected() {
+        this.loadTopTechs();
+        if (this.selectedTech) this.renderActiveTab();
+      },
+
+      setTab(tab) {
+        this.activeTab = tab;
+        document.querySelectorAll('.trends-tab').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
+        this.renderActiveTab();
+      },
+
+      async renderActiveTab() {
+        if (!this.selectedTech) return;
+        const body = document.getElementById('trends-center-body');
+        body.innerHTML = '<div style="padding:40px;text-align:center"><div class="spinner"></div></div>';
+
+        Object.values(this.charts).forEach(ch => { try { ch.destroy(); } catch { } });
+        this.charts = {};
+
+        const days = parseInt(document.getElementById('trends-days-select').value);
+
+        if (this.activeTab === 'trend') await this.renderTrendTab(body, days);
+        else if (this.activeTab === 'forecast') await this.renderForecastTab(body);
+        else if (this.activeTab === 'signals') await this.renderSignalsTab(body);
+        else if (this.activeTab === 'cooc') await this.renderCoocTab(body, days);
+      },
+
+      async renderTrendTab(body, days) {
+        try {
+          const data = await apiFetch('/trends', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ technology: this.selectedTech, window_days: days }) });
+
+          const weekly = data.weekly_counts || data.time_series || data.counts || [];
+          const slope = data.slope ?? data.trend_slope ?? null;
+          const r2 = data.r_squared ?? null;
+          const total = data.total_mentions ?? data.total_count ?? weekly.reduce((s, w) => s + (w.count || w.article_count || 0), 0);
+          const direction = data.trend_direction || (slope > 0 ? 'rising' : slope < 0 ? 'falling' : 'stable');
+          const dirClass = direction === 'rising' ? 'up' : direction === 'falling' ? 'dn' : 'neu';
+          const dirIcon = direction === 'rising' ? 'ti-trending-up' : direction === 'falling' ? 'ti-trending-down' : 'ti-minus';
+
+          document.getElementById('trends-selected-meta').innerHTML = `
+        <span class="trends-stat-chip ${dirClass}"><i class="ti ${dirIcon}" style="font-size:11px"></i>${direction}</span>
+        <span style="color:var(--ink4);font-size:12px">${total} mentions · last ${days} days</span>`;
+
+          const labels = weekly.map(w => w.week || w.date || w.ds || '');
+          const counts = weekly.map(w => w.count || w.article_count || w.y || 0);
+
+          body.innerHTML = `
+        <div class="trend-stat-row">
+          <div class="trend-stat-box"><div class="val">${fmt(total)}</div><div class="lbl">Total Mentions</div></div>
+          <div class="trend-stat-box"><div class="val">${direction}</div><div class="lbl">Trend Direction</div></div>
+          <div class="trend-stat-box"><div class="val">${r2 != null ? (r2 * 100).toFixed(0) + '%' : '—'}</div><div class="lbl">Confidence (R²)</div></div>
+        </div>
+        <div class="chart-wrap">
+          <h4>Weekly Mentions — ${this.selectedTech}</h4>
+          <div class="chart-canvas-wrap"><canvas id="trend-main-chart"></canvas></div>
+        </div>`;
+
+          if (labels.length) {
+            const ctx = document.getElementById('trend-main-chart').getContext('2d');
+            this.charts.trend = new Chart(ctx, {
+              type: 'line',
+              data: { labels, datasets: [{ label: 'Mentions', data: counts, borderColor: '#3d35c9', backgroundColor: 'rgba(61,53,201,.08)', fill: true, tension: .35, pointRadius: 3, pointHoverRadius: 5, borderWidth: 2 }] },
+              options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { mode: 'index' } }, scales: { x: { ticks: { font: { family: 'Syne', size: 10 }, color: '#8b8fa8' }, grid: { color: '#f0eeea' } }, y: { ticks: { font: { family: 'Syne', size: 10 }, color: '#8b8fa8' }, grid: { color: '#f0eeea' }, beginAtZero: true } } }
+            });
+          } else {
+            body.innerHTML += '<div style="text-align:center;color:var(--ink4);font-size:13px;padding:20px">No weekly data available for this technology yet.</div>';
+          }
+        } catch (e) {
+          body.innerHTML = `<div style="padding:40px;text-align:center;color:var(--red);font-size:13px">${e.message}</div>`;
+        }
+      },
+
+      async renderForecastTab(body) {
+        try {
+          const data = await apiFetch('/forecast', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ technology: this.selectedTech, forecast_weeks: 4 }) });
+
+          const hist = data.historical || data.history || [];
+          const forecast = data.forecast || data.predictions || [];
+
+          body.innerHTML = `
+        <div class="chart-wrap">
+          <h4>Forecast — ${this.selectedTech} (Next 4 Weeks)</h4>
+          <div class="chart-canvas-wrap"><canvas id="forecast-chart"></canvas></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink3);padding:4px 0 16px">Dashed line = forecast · Shaded band = 80% confidence interval</div>`;
+
+          const histLabels = hist.map(h => h.ds || h.date || h.week || '');
+          const histVals = hist.map(h => h.yhat || h.count || h.y || 0);
+          const fcLabels = forecast.map(f => f.ds || f.date || '');
+          const fcVals = forecast.map(f => f.yhat || f.value || 0);
+          const fcLower = forecast.map(f => f.yhat_lower ?? f.lower ?? 0);
+          const fcUpper = forecast.map(f => f.yhat_upper ?? f.upper ?? fcVals[0]);
+
+          const allLabels = [...histLabels, ...fcLabels];
+          const allHist = [...histVals, ...new Array(fcLabels.length).fill(null)];
+          const allFc = [...new Array(histLabels.length).fill(null), ...fcVals];
+          const allUpper = [...new Array(histLabels.length).fill(null), ...fcUpper];
+          const allLower = [...new Array(histLabels.length).fill(null), ...fcLower];
+
+          if (allLabels.length) {
+            const ctx = document.getElementById('forecast-chart').getContext('2d');
+            this.charts.forecast = new Chart(ctx, {
+              type: 'line',
+              data: {
+                labels: allLabels, datasets: [
+                  { label: 'Historical', data: allHist, borderColor: '#3d35c9', backgroundColor: 'rgba(61,53,201,.08)', fill: true, tension: .35, pointRadius: 2, borderWidth: 2 },
+                  { label: 'Forecast', data: allFc, borderColor: '#6c63f0', borderDash: [6, 4], backgroundColor: 'transparent', tension: .35, pointRadius: 3, borderWidth: 2 },
+                  { label: 'Upper', data: allUpper, borderColor: 'transparent', backgroundColor: 'rgba(108,99,240,.12)', fill: '+1', pointRadius: 0 },
+                  { label: 'Lower', data: allLower, borderColor: 'transparent', backgroundColor: 'rgba(108,99,240,.12)', fill: false, pointRadius: 0 },
+                ]
+              },
+              options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { family: 'Syne', size: 10 }, boxWidth: 12 } }, tooltip: { mode: 'index' } }, scales: { x: { ticks: { font: { family: 'Syne', size: 10 }, color: '#8b8fa8' }, grid: { color: '#f0eeea' } }, y: { ticks: { font: { family: 'Syne', size: 10 }, color: '#8b8fa8' }, grid: { color: '#f0eeea' }, beginAtZero: true } } }
+            });
+          } else {
+            document.querySelector('.chart-canvas-wrap').innerHTML = '<div style="text-align:center;color:var(--ink4);font-size:13px;padding:40px">Insufficient data for forecast.</div>';
+          }
+        } catch (e) {
+          body.innerHTML = `<div style="padding:40px;text-align:center;color:var(--red);font-size:13px">${e.message}</div>`;
+        }
+      },
+
+      async renderSignalsTab(body) {
+        try {
+          const data = await apiFetch('/emerging-signals?lookback_days=14&baseline_days=60');
+          const cols = ['blue', 'amber', 'green'];
+          const icons = ['ti-trending-up', 'ti-alert-triangle', 'ti-rocket'];
+          body.innerHTML = `<div class="signals-grid">${(data.signals || []).slice(0, 10).map((s, i) => `
+        <div class="signal-card" onclick="Trends.selectTech('${s.technology}')">
+          <div class="signal-card-icon ${cols[i % 3]}" style="background:var(--${cols[i % 3] === 'blue' ? 'accent-lt' : cols[i % 3] + '-lt'})">
+            <i class="ti ${icons[i % 3]}" style="color:var(--${cols[i % 3] === 'blue' ? 'accent' : cols[i % 3]})"></i>
+          </div>
+          <div>
+            <div class="signal-card-name">${s.technology}</div>
+            <div class="signal-card-sub">Spike detected · ${fmt(s.recent_count)} mentions · ${s.growth_ratio ? (s.growth_ratio * 100).toFixed(0) + '% above baseline' : ''}</div>
+          </div>
+        </div>`).join('')}
+      </div>`;
+          if (!data.signals?.length) body.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink4);font-size:13px">No emerging signals detected in this period.</div>';
+        } catch (e) {
+          body.innerHTML = `<div style="padding:40px;text-align:center;color:var(--red);font-size:13px">${e.message}</div>`;
+        }
+      },
+
+      async renderCoocTab(body, days) {
+        try {
+          const data = await apiFetch('/cooccurrence', { method: 'POST' });
+          body.innerHTML = `<div style="margin-bottom:12px;font-size:12px;color:var(--ink3)">Technology pairs frequently co-mentioned in articles</div>
+        <div class="cooc-list">${(data.pairs || []).slice(0, 15).map(p => `
+          <div class="cooc-item" onclick="Chat.sendText('What is the relationship between ${p.tech1 || p[0]} and ${p.tech2 || p[1]}?');navigate('chat')">
+            <div class="cooc-pair">
+              <span class="tag accent">${p.tech1 || p[0]}</span>
+              <span class="sep">↔</span>
+              <span class="tag accent">${p.tech2 || p[1]}</span>
+            </div>
+            <span class="cooc-count">${p.co_count || p.count || ''} articles</span>
+          </div>`).join('')}
+        </div>`;
+          if (!data.pairs?.length) body.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink4);font-size:13px">No co-occurrence data available yet.</div>';
+        } catch (e) {
+          body.innerHTML = `<div style="padding:40px;text-align:center;color:var(--red);font-size:13px">${e.message}</div>`;
+        }
+      }
+    };
+
+    PAGE_SHOW.trends = () => { Trends.loadTopTechs(); };
+
+    document.querySelectorAll('.trends-tab').forEach(el => {
+      el.addEventListener('click', () => Trends.setTab(el.dataset.tab));
+    });
+
+    // ═══════════════════════════════════════════════════════
+    //  COMPANIES
+    // ═══════════════════════════════════════════════════════
+    const Companies = {
+      recentSearches: [],
+      timelineChart: null,
+
+      async search() {
+        const name = document.getElementById('company-search-input').value.trim();
+        if (!name) return;
+        this.addRecent(name);
+        await this.loadProfile(name);
+      },
+
+      addRecent(name) {
+        this.recentSearches = [name, ...this.recentSearches.filter(n => n !== name)].slice(0, 6);
+        const c = document.getElementById('company-recent-chips');
+        c.innerHTML = this.recentSearches.map(n => {
+          const src = companyLogoSrc(n);
+          const limg = src ? `<img src="${src}" style="width:14px;height:14px;border-radius:3px;object-fit:contain;vertical-align:middle;margin-right:5px;background:#fff" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+          return `<span class="tag accent" style="display:inline-flex;align-items:center" onclick="Companies.loadProfile('${n}');document.getElementById('company-search-input').value='${n}'">${limg}${n}</span>`;
+        }).join('');
+      },
+
+      async loadProfile(name) {
+        const body = document.getElementById('companies-body');
+        body.innerHTML = '<div style="padding:40px;text-align:center"><div class="spinner"></div><div style="margin-top:10px;font-size:13px;color:var(--ink3)">Loading company intelligence…</div></div>';
+
+        try {
+          const data = await apiFetch(`/company/${encodeURIComponent(name)}`);
+          if (!data.total_articles) {
+            body.innerHTML = `<div class="empty-state"><i class="ti ti-search-off"></i><h3>No Data Found</h3><p>No articles found mentioning "<strong>${name}</strong>". Try a different company name or check the spelling.</p></div>`;
+            return;
+          }
+          this.renderProfile(data);
+        } catch (e) {
+          body.innerHTML = `<div class="empty-state"><i class="ti ti-alert-triangle"></i><h3>Error</h3><p>${e.message}</p></div>`;
+        }
+      },
+
+      renderProfile(data) {
+        if (this.timelineChart) { try { this.timelineChart.destroy(); } catch { } this.timelineChart = null; }
+        const body = document.getElementById('companies-body');
+
+        const techs = (data.technologies || []).slice(0, 20);
+        const peers = (data.co_mentioned_companies || []).slice(0, 10);
+        const articles = (data.recent_articles || []).slice(0, 10);
+        const timeline = [...(data.article_timeline || [])].reverse();
+
+        body.innerHTML = `<div class="company-profile">
+      <div class="company-hero">
+        <div class="company-hero-top">
+          <div style="display:flex;gap:14px;align-items:center">
+            ${companyAvatarHTML(data.company)}
+            <div>
+              <div class="company-name">${data.company}</div>
+              <div class="company-stats-row">
+                <span class="tag gray"><i class="ti ti-file-text" style="font-size:11px"></i>${data.total_articles} articles</span>
+                <span class="tag gray"><i class="ti ti-cpu" style="font-size:11px"></i>${techs.length} technologies</span>
+                <span class="tag gray"><i class="ti ti-building" style="font-size:11px"></i>${peers.length} peer companies</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-sm primary" onclick="Companies.generateBrief('${data.company}')"><i class="ti ti-sparkles"></i>Generate AI Brief</button>
+        </div>
+        <div class="company-brief-section">
+          <div class="company-brief-label">AI Intelligence Brief <span id="brief-status"></span></div>
+          <div id="company-brief-content"><div class="company-brief-placeholder">Click "Generate AI Brief" to create an LLM-powered intelligence summary for ${data.company}.</div></div>
+        </div>
+      </div>
+
+      <div class="company-grid-2">
+        <div class="card">
+          <div class="card-title">Technologies <span class="card-link" onclick="navigate('technologies')">Browse all →</span></div>
+          <div class="company-techs-cloud">${techs.map(t => `<span class="tag accent" onclick="Technologies.selectByName('${t.name}')">${t.name} <span style="opacity:.7;font-size:10px">${t.article_count}</span></span>`).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Co-mentioned Companies</div>
+          <div class="company-peers-list">${peers.slice(0, 8).map(p => `
+            <div class="peer-item" onclick="Companies.loadProfile('${p.name}');document.getElementById('company-search-input').value='${p.name}'">
+              ${peerLogoHTML(p.name)}
+              <div class="peer-name">${p.name}</div>
+              <span class="peer-count">${p.co_count} shared</span>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Article Timeline</div>
+        <div style="position:relative;height:160px"><canvas id="company-timeline-chart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recent Articles <span class="card-link">${data.total_articles} total</span></div>
+        <div class="company-articles-list">${articles.map(a => `
+          <div class="ca-item">
+            <div style="flex:1;min-width:0">
+              <a href="${a.url || '#'}" target="_blank" class="ca-title">${a.title}</a>
+              <div class="ca-meta"><span>${a.published_date || ''}</span></div>
+              ${a.summary ? `<div class="ca-summary">${a.summary}</div>` : ''}
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+
+        // Timeline chart
+        if (timeline.length) {
+          setTimeout(() => {
+            const ctx = document.getElementById('company-timeline-chart');
+            if (!ctx) return;
+            this.timelineChart = new Chart(ctx.getContext('2d'), {
+              type: 'bar',
+              data: { labels: timeline.map(t => t.month), datasets: [{ label: 'Articles', data: timeline.map(t => t.count), backgroundColor: 'rgba(61,53,201,.75)', borderRadius: 4, borderSkipped: false }] },
+              options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: { family: 'Syne', size: 10 }, color: '#8b8fa8' }, grid: { display: false } }, y: { ticks: { font: { family: 'Syne', size: 10 }, color: '#8b8fa8' }, grid: { color: '#f0eeea' }, beginAtZero: true } } }
+            });
+          }, 50);
+        }
+      },
+
+      async generateBrief(name) {
+        const status = document.getElementById('brief-status');
+        const content = document.getElementById('company-brief-content');
+        status.innerHTML = '<div class="spinner sm" style="vertical-align:middle;margin-left:6px"></div>';
+        content.innerHTML = '<div style="color:var(--ink4);font-size:13px;font-style:italic">Generating intelligence brief…</div>';
+        try {
+          const data = await apiFetch(`/company/${encodeURIComponent(name)}/summarize`, { method: 'POST' });
+          content.innerHTML = `<div class="company-brief-text">${renderMd(data.brief)}</div>`;
+          status.innerHTML = `<span style="font-size:10px;color:var(--green);font-weight:400;letter-spacing:0">✓ Generated · ${data.article_count} articles analyzed</span>`;
+        } catch (e) {
+          content.innerHTML = `<div style="color:var(--red);font-size:13px">${e.message}</div>`;
+          status.innerHTML = '';
+        }
+      }
+    };
+
+    PAGE_SHOW.companies = () => { };
+
+    // ═══════════════════════════════════════════════════════
+    //  TECHNOLOGIES
+    // ═══════════════════════════════════════════════════════
+    const Technologies = {
+      taxonomy: null,
+      selectedTech: null,
+      selectedTechName: null,
+
+      async loadTaxonomy() {
+        try {
+          const data = await apiFetch('/taxonomy');
+          this.taxonomy = data.taxonomy;
+          this.renderTree(this.taxonomy);
+        } catch {
+          document.getElementById('taxonomy-tree').innerHTML = '<div style="padding:20px;font-size:12px;color:var(--ink4)">Failed to load taxonomy.</div>';
+        }
+      },
+
+      renderTree(taxonomy) {
+        const c = document.getElementById('taxonomy-tree');
+        c.innerHTML = '';
+        Object.entries(taxonomy).forEach(([l1, l2map]) => {
+          const l1div = document.createElement('div');
+          l1div.className = 'tree-l1';
+          const hdr = document.createElement('div');
+          hdr.className = 'tree-l1-hdr';
+          hdr.innerHTML = `<i class="ti ti-folder folder-icon"></i><span>${l1}</span><i class="ti ti-chevron-right chevron"></i>`;
+          const body = document.createElement('div');
+          body.className = 'tree-l1-body';
+          hdr.onclick = () => { hdr.classList.toggle('open'); body.classList.toggle('open'); };
+
+          Object.entries(l2map).forEach(([l2, leaves]) => {
+            const l2div = document.createElement('div');
+            l2div.className = 'tree-l2';
+            const l2hdr = document.createElement('div');
+            l2hdr.className = 'tree-l2-hdr';
+            l2hdr.innerHTML = `<i class="ti ti-folder"></i><span>${l2}</span><i class="ti ti-chevron-right chevron"></i>`;
+            const l2body = document.createElement('div');
+            l2body.className = 'tree-l2-body';
+            l2hdr.onclick = () => { l2hdr.classList.toggle('open'); l2body.classList.toggle('open'); };
+
+            leaves.forEach(leaf => {
+              const leafEl = document.createElement('div');
+              leafEl.className = 'tree-leaf';
+              leafEl.dataset.name = leaf.name;
+              leafEl.dataset.l1 = l1; leafEl.dataset.l2 = l2;
+              leafEl.innerHTML = `<i class="ti ti-point"></i><span>${leaf.name}</span>`;
+              leafEl.onclick = () => this.selectTech(leaf.name, l1, l2);
+              l2body.appendChild(leafEl);
+            });
+
+            l2div.appendChild(l2hdr);
+            l2div.appendChild(l2body);
+            body.appendChild(l2div);
+          });
+
+          l1div.appendChild(hdr);
+          l1div.appendChild(body);
+          c.appendChild(l1div);
+        });
+      },
+
+      filterTree(query) {
+        const q = query.toLowerCase().trim();
+        document.querySelectorAll('.tree-leaf').forEach(el => {
+          const match = !q || el.dataset.name.toLowerCase().includes(q);
+          el.style.display = match ? '' : 'none';
+        });
+        if (q) {
+          document.querySelectorAll('.tree-l1-hdr').forEach(h => { h.classList.add('open'); h.nextElementSibling.classList.add('open'); });
+          document.querySelectorAll('.tree-l2-hdr').forEach(h => { h.classList.add('open'); h.nextElementSibling.classList.add('open'); });
+        }
+      },
+
+      async selectTech(name, l1, l2) {
+        this.selectedTechName = name;
+        document.querySelectorAll('.tree-leaf').forEach(el => el.classList.toggle('selected', el.dataset.name === name));
+
+        const area = document.getElementById('tech-detail-area');
+        area.innerHTML = `
+      <div class="tech-detail-header">
+        <div class="tech-detail-name">${name}</div>
+        <div class="tech-detail-path">
+          <i class="ti ti-chevron-right"></i><span style="color:var(--ink3)">${l1 || '—'}</span>
+          <i class="ti ti-chevron-right"></i><span style="color:var(--ink3)">${l2 || '—'}</span>
+          <i class="ti ti-chevron-right"></i><span>${name}</span>
+        </div>
+        <div class="tech-detail-actions">
+          <button class="btn-sm primary" onclick="Technologies.generateSummary('${name}')"><i class="ti ti-sparkles"></i>Generate AI Summary</button>
+          <button class="btn-sm" onclick="Trends.selectTech('${name}');navigate('trends')"><i class="ti ti-chart-line"></i>View Trend</button>
+          <span class="tech-article-count" id="tech-article-count"><div class="spinner sm"></div></span>
+        </div>
+      </div>
+      <div class="tech-detail-body" id="tech-detail-body">
+        <div style="text-align:center;padding:30px"><div class="spinner"></div></div>
+      </div>`;
+
+        try {
+          const data = await apiFetch(`/technology/${encodeURIComponent(name)}/articles?limit=20`);
+          document.getElementById('tech-article-count').innerHTML = `<i class="ti ti-file-text" style="font-size:12px"></i>${data.article_count} articles`;
+          this.renderTechArticles(data);
+        } catch (e) {
+          document.getElementById('tech-detail-body').innerHTML = `<div style="padding:40px;text-align:center;color:var(--red);font-size:13px">${e.message}</div>`;
+        }
+      },
+
+      selectByName(name) {
+        navigate('technologies');
+        setTimeout(() => this.selectTech(name, '', ''), 100);
+      },
+
+      renderTechArticles(data) {
+        const body = document.getElementById('tech-detail-body');
+        body.innerHTML = `
+      <div id="tech-summary-area"></div>
+      <div class="tech-articles-section">
+        <h4>Articles (${data.article_count})</h4>
+        ${(data.articles || []).map(a => `
+          <div class="tech-article-item">
+            <a href="${a.url || '#'}" target="_blank" class="tech-art-title">${a.title}</a>
+            <div class="tech-art-meta">
+              <span>${a.published_date || ''}</span>
+              ${a.taxonomy ? `<span style="color:var(--accent)">${a.taxonomy}</span>` : ''}
+              ${a.confidence ? `<span class="tech-confidence"><i class="ti ti-check" style="font-size:9px"></i>${(a.confidence * 100).toFixed(0)}%</span>` : ''}
+            </div>
+            ${a.summary ? `<div class="tech-art-summary">${a.summary}</div>` : ''}
+          </div>`).join('')}
+        ${!data.articles?.length ? '<div style="color:var(--ink4);font-size:13px;padding:20px 0">No articles indexed for this technology yet.</div>' : ''}
+      </div>`;
+      },
+
+      async generateSummary(name) {
+        const area = document.getElementById('tech-summary-area');
+        if (!area) return;
+        area.innerHTML = `<div class="tech-summary-card"><div style="color:var(--ink4);font-size:13px;font-style:italic"><div class="spinner sm" style="vertical-align:middle;margin-right:6px"></div>Generating AI summary for "${name}"…</div></div>`;
+        try {
+          const data = await apiFetch(`/technology/${encodeURIComponent(name)}/summarize`, { method: 'POST' });
+          area.innerHTML = `<div class="tech-summary-card">
+        <div class="card-title">AI Intelligence Summary <span class="card-link" style="color:var(--green)">✓ ${data.article_count} articles analyzed</span></div>
+        <div class="tech-summary-text">${renderMd(data.summary)}</div>
+      </div>`;
+        } catch (e) {
+          area.innerHTML = `<div class="tech-summary-card"><div style="color:var(--red);font-size:13px">${e.message}</div></div>`;
+        }
+      }
+    };
+
+    PAGE_SHOW.technologies = () => { if (!this._taxLoaded) { this._taxLoaded = true; Technologies.loadTaxonomy(); } };
+    // fix scoping
+    (function () { let loaded = false; const orig = PAGE_SHOW.technologies; PAGE_SHOW.technologies = () => { if (!loaded) { loaded = true; Technologies.loadTaxonomy(); } }; })();
+
+    // ═══════════════════════════════════════════════════════
+    //  (Feed Reader moved to /reader — standalone app)
+    // ═══════════════════════════════════════════════════════
+
+
+    // ═══════════════════════════════════════════════════════
+    //  INIT
+    // ═══════════════════════════════════════════════════════
+    // ═══════════════════════════════════════════════════════
+    //  DYNAMIC USER PROFILE (from registration localStorage)
+    // ═══════════════════════════════════════════════════════
+    function initDynamicUser() {
+      const firstName = localStorage.getItem('rw_user_first_name') || '';
+      const lastName  = localStorage.getItem('rw_user_last_name')  || '';
+      const jobTitle  = localStorage.getItem('rw_user_job_title')  || 'Analyst';
+      const projectName = localStorage.getItem('rw_user_project_name') || 'Tech Intelligence Q2';
+
+      // Build display name: "John D." format
+      const displayName = firstName
+        ? (lastName ? `${firstName} ${lastName.charAt(0)}.` : firstName)
+        : 'Guest User';
+
+      // Build initials
+      const initials = firstName && lastName
+        ? `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase()
+        : firstName
+          ? firstName.charAt(0).toUpperCase()
+          : 'GU';
+
+      // Pick a consistent accent color based on first initial
+      const colors = ['#3d35c9','#0048a2','#1a73e8','#7c3aed','#059669','#dc2626','#d97706','#0891b2'];
+      const colorIdx = (initials.charCodeAt(0) || 0) % colors.length;
+
+      // Update DOM
+      const avatarEl = document.getElementById('user-avatar');
+      const nameEl   = document.getElementById('user-display-name');
+      const roleEl   = document.getElementById('user-display-role');
+      const wsNameEl = document.querySelector('.ws-name');
+
+      if (avatarEl) {
+        avatarEl.textContent = initials;
+        avatarEl.style.background = colors[colorIdx];
+      }
+      if (nameEl) nameEl.textContent = displayName;
+      if (roleEl) roleEl.textContent = jobTitle || 'Analyst';
+      if (wsNameEl) wsNameEl.textContent = projectName;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDynamicUser();
+      navigate('dashboard');
+    });
+
+    // ═══════════════════════════════════════════════════════
+    //  INTERACTIVE ALERTS & TEAM DIALOGS
+    // ═══════════════════════════════════════════════════════
+    let activeKeywords = ['AI', 'Semiconductor', 'Cybersecurity'];
+    let teamMembers = [
+      { email: 'john.doe@researchwire.in', name: 'John Doe', role: 'Admin', status: 'online' },
+      { email: 'arjun.k@researchwire.in', name: 'Arjun K.', role: 'Analyst', status: 'offline' }
+    ];
+
+    function openAlertsModal() {
+      renderKeywords();
+      document.getElementById('rw-alerts-modal').classList.add('active');
+    }
+    function closeAlertsModal() {
+      document.getElementById('rw-alerts-modal').classList.remove('active');
+    }
+    function addKeyword(event) {
+      if (event.key === 'Enter') {
+        const input = document.getElementById('keyword-input');
+        const val = input.value.trim();
+        if (val && !activeKeywords.includes(val)) {
+          activeKeywords.push(val);
+          renderKeywords();
+          input.value = '';
+          showToast(`Keyword "${val}" added!`, 'info');
+        }
+      }
+    }
+    function removeKeyword(kw) {
+      activeKeywords = activeKeywords.filter(k => k !== kw);
+      renderKeywords();
+    }
+    function renderKeywords() {
+      const container = document.getElementById('keywords-container');
+      container.innerHTML = '';
+      activeKeywords.forEach(kw => {
+        const pill = document.createElement('div');
+        pill.className = 'rw-pill';
+        pill.innerHTML = `${kw} <i class="ti ti-x" onclick="removeKeyword('${kw}')"></i>`;
+        container.appendChild(pill);
+      });
+    }
+    function saveAlertConfig() {
+      showToast('Alert configurations saved successfully!', 'success');
+      closeAlertsModal();
+    }
+    function sendTestNotification() {
+      showToast('⚠️ Alert Triggered: High-risk patent filing detected in edge AI!', 'info');
+    }
+
+    function openTeamModal() {
+      const projectName = localStorage.getItem('rw_user_project_name') || 'Tech Intelligence Q2';
+      document.getElementById('team-ws-name').textContent = projectName;
+      renderTeamMembers();
+      document.getElementById('rw-team-modal').classList.add('active');
+    }
+    function closeTeamModal() {
+      document.getElementById('rw-team-modal').classList.remove('active');
+    }
+    function renderTeamMembers() {
+      const tbody = document.getElementById('team-table-body');
+      tbody.innerHTML = '';
+      teamMembers.forEach(m => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight:600">${m.name || m.email.split('@')[0]}</div>
+            <div style="font-size:11px;color:var(--ink3)">${m.email}</div>
+          </td>
+          <td><span class="nav-badge ${m.role === 'Admin' ? 'green' : 'blue'}" style="margin:0">${m.role}</span></td>
+          <td>
+            <span class="rw-status-dot ${m.status}"></span>
+            <span style="font-size:12px;color:var(--ink2)">${m.status === 'online' ? 'Active Now' : 'Offline'}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    function inviteTeamMember(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('invite-email');
+      const roleSelect = document.getElementById('invite-role');
+      const email = emailInput.value.trim();
+      const role = roleSelect.value;
+      const workspaceName = localStorage.getItem('rw_user_project_name') || 'Tech Intelligence Q2';
+
+      if (email) {
+        // Send live invite request to FastAPI backend using configured API_BASE
+        apiFetch('/api/workspace/invite', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: email,
+            role: role,
+            workspace_name: workspaceName
+          })
+        })
+        .then(data => {
+          if (data.status === 'success') {
+            teamMembers.push({ email, name: '', role, status: 'online' });
+            renderTeamMembers();
+            if (data.email_sent) {
+              showToast(`✓ Invitation email sent successfully to ${email}!`, 'success');
+            } else if (data.file_saved) {
+              showToast(`✓ Invitation generated locally! Preview: ${data.preview_url}`, 'success');
+              console.log(`Researchwire Workspace Invite HTML Preview saved: http://localhost:3011${data.preview_url}`);
+            }
+          } else {
+            showToast(`Error: ${data.message}`, 'error');
+          }
+        })
+        .catch(err => {
+          // Robust offline fallback if backend API is not currently active
+          teamMembers.push({ email, name: '', role, status: 'online' });
+          renderTeamMembers();
+          showToast(`✓ Invitation mock-sent to ${email} (Local state)`, 'success');
+        });
+
+        emailInput.value = '';
+      }
+    }
+    function openSettingsModal() {
+      showToast('Workspace settings successfully initialized!', 'success');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('rw-toast-container');
+      const toast = document.createElement('div');
+      toast.className = `rw-toast ${type}`;
+      toast.innerHTML = `<i class="ti ti-${type === 'success' ? 'circle-check' : 'alert-circle'}"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.add('active'), 50);
+      setTimeout(() => {
+        toast.classList.remove('active');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+  </script>
+
+  <!-- Alerts Modal Overlay -->
+  <div class="rw-modal-overlay" id="rw-alerts-modal">
+    <div class="rw-modal-card">
+      <div class="rw-modal-header">
+        <h3><i class="ti ti-bell"></i> Configure Intelligence Alerts</h3>
+        <button class="rw-modal-close" onclick="closeAlertsModal()">&times;</button>
+      </div>
+      <div class="rw-modal-body">
+        <p style="font-size:12.5px;color:var(--ink3);margin-bottom:20px;line-height:1.5">Receive real-time notifications when critical market threats, technology spikes, or competitor moves are detected.</p>
+        
+        <div class="rw-toggle-switch">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Real-time Dashboard Alerts</div>
+            <div style="font-size:11px;color:var(--ink3)">Enable instant visual alert signals on dashboard feed</div>
+          </div>
+          <label class="rw-switch">
+            <input type="checkbox" checked>
+            <span class="rw-slider"></span>
+          </label>
+        </div>
+
+        <div class="rw-toggle-switch" style="margin-bottom:20px">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Email Digest Broadcast</div>
+            <div style="font-size:11px;color:var(--ink3)">Send critical threat updates directly to your inbox</div>
+          </div>
+          <label class="rw-switch">
+            <input type="checkbox">
+            <span class="rw-slider"></span>
+          </label>
+        </div>
+
+        <div class="rw-control-group">
+          <label>Trigger Keywords (Press Enter to add)</label>
+          <input type="text" class="rw-text-input" id="keyword-input" placeholder="e.g. edge AI, merger, dynamic pricing..." onkeypress="addKeyword(event)">
+          <div class="rw-pill-container" id="keywords-container"></div>
+        </div>
+
+        <div class="rw-control-group">
+          <label>Alert Sensitivity (Confidence Threshold)</label>
+          <select class="rw-select-input">
+            <option>High (Confidence > 85%)</option>
+            <option selected>Medium (Confidence > 65%)</option>
+            <option>Low (All signals)</option>
+          </select>
+        </div>
+      </div>
+      <div class="rw-modal-footer">
+        <button class="btn-sec" onclick="closeAlertsModal()">Cancel</button>
+        <button class="btn-sec" onclick="sendTestNotification()" style="background:#fff;border:1px solid #1a73e8;color:#1a73e8">Send Test Alert</button>
+        <button class="btn-pri" onclick="saveAlertConfig()">Save Alerts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Collaboration Modal Overlay -->
+  <div class="rw-modal-overlay" id="rw-team-modal">
+    <div class="rw-modal-card">
+      <div class="rw-modal-header">
+        <h3><i class="ti ti-users"></i> Workspace Collaboration</h3>
+        <button class="rw-modal-close" onclick="closeTeamModal()">&times;</button>
+      </div>
+      <div class="rw-modal-body">
+        <p style="font-size:12.5px;color:var(--ink3);margin-bottom:20px;line-height:1.5">Invite teammates to collaborate, share dynamic intelligence streams, and build shared reports in <strong id="team-ws-name">Tech Intelligence Q2</strong>.</p>
+        
+        <form onsubmit="inviteTeamMember(event)" style="display:flex;gap:10px;margin-bottom:20px">
+          <input type="email" class="rw-text-input" id="invite-email" placeholder="Teammate's email address..." required style="flex:1">
+          <select class="rw-select-input" id="invite-role" style="width:120px">
+            <option value="Analyst">Analyst</option>
+            <option value="Admin">Admin</option>
+            <option value="Viewer">Viewer</option>
+          </select>
+          <button type="submit" style="background:var(--accent,#1a73e8);color:#fff;border:none;border-radius:8px;padding:0 16px;font-size:13px;font-weight:600;cursor:pointer">Invite</button>
+        </form>
+
+        <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:8px">Active Members</div>
+        <div style="max-height:200px;overflow-y:auto;border:1px solid var(--border,#e2e8f0);border-radius:10px">
+          <table class="rw-team-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Role</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="team-table-body">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="rw-modal-footer">
+        <button class="btn-pri" onclick="closeTeamModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Toast Container -->
+  <div class="rw-toast-container" id="rw-toast-container"></div>
+</body>
+
+</html>

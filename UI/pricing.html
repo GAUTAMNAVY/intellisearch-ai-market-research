@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | Researchwire</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --rw-blue: #0048a2;
+            --rw-blue-lightish: #1a73e8;
+            --rw-blue-light: #64a1f4;
+            --ink: #0f172a;
+            --ink2: #475569;
+            --ink3: #64748b;
+            --ink4: #94a3b8;
+            --navy: #001a33;
+            --border: #e2e8f0;
+            --r-lg: 24px;
+            --r-md: 12px;
+            --r-sm: 8px;
+            --shadow: 0 20px 50px rgba(0,0,0,0.05);
+            --font-sans: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 72, 162, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 72, 162, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(0, 72, 162, 0.05) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='300' height='300' viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(0, 72, 162, 0.12)' stroke-width='0.8'%3E%3Ccircle cx='30' cy='30' r='2' fill='rgba(0, 72, 162, 0.15)'/%3E%3Ccircle cx='270' cy='50' r='2' fill='rgba(0, 72, 162, 0.15)'/%3E%3Ccircle cx='100' cy='250' r='2' fill='rgba(0, 72, 162, 0.15)'/%3E%3Ccircle cx='220' cy='220' r='2' fill='rgba(0, 72, 162, 0.15)'/%3E%3Ccircle cx='150' cy='120' r='2' fill='rgba(0, 72, 162, 0.15)'/%3E%3Cpath d='M30 30 L270 50 L220 220 L100 250 Z'/%3E%3Cpath d='M30 30 L150 120 L270 50 M150 120 L220 220 M150 120 L100 250'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            color: var(--ink);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ── Header ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink2);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--rw-blue);
+        }
+
+        /* ── Unified Button Styles ── */
+        .btn-primary, .nav-links a.btn-primary {
+            background: var(--rw-blue) !important;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: var(--r-md);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.2s;
+            border: 1px solid var(--rw-blue);
+            display: inline-block;
+        }
+
+        .btn-primary:hover, .nav-links a.btn-primary:hover {
+            background: #003a82 !important; 
+            border-color: #003a82 !important;
+        }
+
+        .btn-outline-header, .nav-links a.btn-outline-header {
+            background: transparent;
+            color: var(--rw-blue) !important;
+            padding: 8px 20px;
+            border-radius: var(--r-md);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.2s;
+            border: 1px solid var(--rw-blue);
+            display: inline-block;
+        }
+
+        .btn-outline-header:hover, .nav-links a.btn-outline-header:hover {
+            background: var(--rw-blue) !important;
+            color: white !important;
+        }
+
+        /* ── Pricing ── */
+        .pricing {
+            padding: 30px 0;
+            min-height: auto;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .pricing-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 72, 162, 0.08);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.03) translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 26, 51, 0.35);
+        }
+
+        .pricing-card.popular {
+            background: #06162d; /* Dark navy for the center card */
+            color: white;
+            transform: scale(1.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 26, 51, 0.25);
+            z-index: 2;
+        }
+
+        .pricing-card.popular h3 { color: white; }
+        .pricing-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .pricing-card .price {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .pricing-card.popular .price { color: white; }
+
+        .features {
+            list-style: none;
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            color: var(--ink2);
+        }
+
+        .pricing-card.popular .features li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .features li i {
+            color: white;
+            font-size: 9px;
+            background: #1a73e8;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pricing-card.popular .features li i {
+            background: #1a73e8;
+            color: white;
+        }
+
+        .payment-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+            border-radius: var(--r-md);
+            font-weight: 600;
+            font-size: 13.5px;
+            text-decoration: none;
+            transition: all 0.2s;
+            background: var(--rw-blue);
+            color: white;
+        }
+
+        .pricing-card.popular .payment-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+        }
+
+        .pricing-card .payment-btn {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--border);
+        }
+
+        .pricing-card.popular .payment-btn:hover {
+            background: #1557b0;
+        }
+
+        .pricing-card .payment-btn:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .payment-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ── Pricing Steps & Payment Process ── */
+        .pricing-steps {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 72, 162, 0.1);
+        }
+
+        .steps-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--rw-blue-lightish);
+            transform: translateY(-2px);
+        }
+
+        .step-num {
+            background: var(--rw-blue);
+            color: white;
+            font-weight: 700;
+            font-size: 12px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            box-shadow: 0 4px 10px rgba(0, 72, 162, 0.2);
+        }
+
+        .step-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 12.5px;
+            color: var(--ink2);
+            line-height: 1.45;
+        }
+
+        /* ── Researchwire Corporate Footer (v6) ── */
+        .rw-footer{font-family:var(--font-sans);background:#0A1F5C}
+        .rw-main{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;padding:1.5rem 2rem 1.25rem;background:linear-gradient(135deg,#0A1F5C 0%,#1A56DB 60%,#1E6BF0 100%);position:relative;overflow:hidden}
+        .rw-main::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none}
+        .rw-main::after{content:'';position:absolute;bottom:-80px;left:160px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none}
+        .logo-r{font-size:24px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+        .logo-w{font-size:24px;font-weight:300;color:#93C5FD;letter-spacing:-0.5px;font-style:italic}
+        .rw-tagline{font-size:14px;color:#BFDBFE;line-height:1.75;margin-bottom:0.75rem}
+        .s-btn{width:30px;height:30px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:#93C5FD;font-size:14px;text-decoration:none;background:rgba(255,255,255,0.07);transition:all 0.15s}
+        .s-btn:hover{background:rgba(255,255,255,0.18);color:#fff}
+        .loc-label{font-size:11px;font-weight:700;letter-spacing:1.8px;color:#93C5FD;text-transform:uppercase;margin-bottom:4px}
+        .loc-city{font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
+        .loc-addr{font-size:13.5px;color:#BFDBFE;line-height:1.65;margin-bottom:8px}
+        .loc-info{font-size:13.5px;color:#E0EEFF;line-height:1.8}
+        .loc-info a{color:#93C5FD;text-decoration:none}
+        .loc-info a:hover{color:#fff}
+        .loc-bar{width:28px;height:2.5px;background:rgba(255,255,255,0.35);border-radius:2px;margin-bottom:10px}
+        .rw-services{display:grid;grid-template-columns:repeat(4,1fr);background:#EFF6FF;border-top:3px solid #1A56DB}
+        .svc-item{padding:0.75rem 1rem;border-right:1px solid #DBEAFE;transition:background 0.15s;cursor:default}
+        .svc-item:last-child{border-right:none}
+        .svc-item:hover{background:#DBEAFE}
+        .svc-tag{font-size:8.5px;font-weight:700;letter-spacing:1.8px;color:#1A56DB;text-transform:uppercase;margin-bottom:2px}
+        .svc-name{font-size:12px;font-weight:600;color:#1E3A5F}
+        .rw-mid{background:#F8FAFF;border-top:1px solid #DBEAFE;border-bottom:1px solid #DBEAFE;padding:0.6rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+        .rw-nav a{font-size:11.5px;color:#374151;text-decoration:none;margin-right:1.5rem}
+        .rw-nav a:hover{color:#1A56DB}
+        .rw-nav span{color:#D1D5DB;margin-right:1.5rem;font-size:10px}
+        .rw-bottom{background:#0A1F5C;padding:0.6rem 2rem;display:flex;align-items:center;justify-content:center}
+        .rw-copy{font-size:13px;color:#9AB9FB}
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">
+            <img src="/assets/researchwire_logo.png" alt="Researchwire Logo">
+        </a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="https://www.researchwire.in/about-us/">About Us</a>
+            <a href="registration.html">Login</a>
+            <a href="pricing.html" style="color: var(--rw-blue); font-weight: 700;">Pricing</a>
+            <a href="mailto:info@researchwire.in" class="btn-outline-header">Book a Demo</a>
+            <a href="https://www.researchwire.in/contact-us/" class="btn-primary">Contact Us</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="pricing" id="pricing">
+            <div class="pricing-header">
+                <h2>Choose Your RSS Intelligence <span>Plan</span></h2>
+                <p>Scalable intelligence for real-time insights.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Individual -->
+                <div class="pricing-card">
+                    <h3>Individual</h3>
+                    <div class="price">$29/month</div>
+                    <ul class="features">
+                        <li><i class="ti ti-circle-check"></i> 5 RSS Sources</li>
+                        <li><i class="ti ti-circle-check"></i> 1 Dashboard</li>
+                        <li><i class="ti ti-circle-check"></i> Basic Keyword Alerts</li>
+                        <li><i class="ti ti-circle-check"></i> Weekly Digest</li>
+                    </ul>
+                    <a href="registration.html?plan=individual" class="payment-btn">Get Started</a>
+                </div>
+
+                <!-- Professional (Popular) -->
+                <div class="pricing-card popular">
+                    <h3>Professional</h3>
+                    <div class="price">$99/month</div>
+                    <ul class="features">
+                        <li><i class="ti ti-circle-check"></i> 50 RSS Sources</li>
+                        <li><i class="ti ti-circle-check"></i> 5 Dashboards</li>
+                        <li><i class="ti ti-circle-check"></i> Full-Text Search</li>
+                        <li><i class="ti ti-circle-check"></i> Real-Time Alerts</li>
+                        <li><i class="ti ti-circle-check"></i> AI Summaries</li>
+                        <li><i class="ti ti-circle-check"></i> Data Export</li>
+                    </ul>
+                    <a href="registration.html?plan=professional" class="payment-btn">Get Started</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul class="features">
+                        <li><i class="ti ti-circle-check"></i> Unlimited RSS Sources</li>
+                        <li><i class="ti ti-circle-check"></i> Unlimited Dashboards</li>
+                        <li><i class="ti ti-circle-check"></i> Team Collaboration</li>
+                        <li><i class="ti ti-circle-check"></i> Advanced API Access</li>
+                        <li><i class="ti ti-circle-check"></i> Dedicated Support</li>
+                        <li><i class="ti ti-circle-check"></i> Custom RAG Chat</li>
+                    </ul>
+                    <a href="https://www.researchwire.in/contact-us/" class="payment-btn">Contact Sales</a>
+                </div>
+            </div>
+
+            <!-- How to Select Plan & Payment Steps -->
+            <div class="pricing-steps">
+                <h3 class="steps-title">Secure Plan Activation Process</h3>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <h4>Select Your Model</h4>
+                            <p>Choose the tier that matches your tracking scale (Individual, Professional, or Enterprise) and click the primary action button to select your gateway.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <h4>Configure Profile & Workspace</h4>
+                            <p>Complete the secure signup. Your new corporate intelligence project workspace name will automatically synchronize with your platform settings.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <h4>Secure Stripe Checkout</h4>
+                            <p>Enter your authorization credentials via our 256-bit encrypted Stripe checkout portal to immediately initiate your real-time intelligence feeds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="rw-footer" role="contentinfo">
+        <div class="rw-main">
+            <div style="position:relative;z-index:1">
+                <div style="display:flex;align-items:center;margin-bottom:1rem">
+                    <a href="landing_page.html" class="logo" style="gap: 0;">
+                        <img src="/assets/researchwire_logo.png" alt="Researchwire Logo" style="height: 32px; background: rgba(255, 255, 255, 0.95); padding: 2px 6px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    </a>
+                </div>
+                <p class="rw-tagline">Global intelligence hub for IP, innovation, and market leaders. Transforming complex data into strategic clarity.</p>
+                <div style="display:flex;gap:8px">
+                    <a href="https://www.linkedin.com/company/researchwire-patented-it/" class="s-btn" aria-label="LinkedIn" target="_blank" style="color: #0077b5; background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.95); transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.background='#ffffff';" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.95)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/researchwire" class="s-btn" aria-label="X" target="_blank" style="color: #000000; background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.95); transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.background='#ffffff';" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.95)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@ResearchWire" class="s-btn" aria-label="YouTube" target="_blank" style="color: #ff0000; background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.95); transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.background='#ffffff';" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.95)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                            <path d="M23.498 6.163c-.272-.98-1.04-1.748-2.02-2.02C19.716 3.745 12 3.745 12 3.745s-7.716 0-9.478.398c-.98.272-1.748 1.04-2.02 2.02C.1 7.925.1 12 .1 12s0 4.075.402 5.837c.272.98 1.04 1.748 2.02 2.02 1.762.398 9.478.398 9.478.398s7.716 0 9.478-.398c.98-.272 1.748-1.04 2.02-2.02.402-1.762.402-5.837.402-5.837s0-4.075-.402-5.837zm-13.99 9.337V8.5L16 12l-6.492 3.5z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div style="position:relative;z-index:1">
+                <p style="font-size:12px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:1.25rem">Our Locations</p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem">
+                    <div>
+                        <div class="loc-bar"></div>
+                        <p class="loc-label">India</p>
+                        <p class="loc-city">Mumbai</p>
+                        <p class="loc-addr">402, Rupa Solitaire, MBP, Mahape, Navi Mumbai, MH 400701</p>
+                        <div class="loc-info"><a href="mailto:query@researchwire.in">query@researchwire.in</a><br>(+91) 22 – 45133202</div>
+                    </div>
+                    <div>
+                        <div class="loc-bar"></div>
+                        <p class="loc-label">India</p>
+                        <p class="loc-city">Noida</p>
+                        <p class="loc-addr">901–908, Tower C, iThum Tower, Block A, Sector 62, UP 201309</p>
+                        <div class="loc-info"><a href="mailto:query@researchwire.in">query@researchwire.in</a><br>(+91) 12 – 04567130</div>
+                    </div>
+                    <div>
+                        <div class="loc-bar"></div>
+                        <p class="loc-label">Europe</p>
+                        <p class="loc-city">Luxembourg</p>
+                        <p class="loc-addr">ResearchWire Europe SARL, 61 Wisestrooss, Hellange 3336</p>
+                        <div class="loc-info"><a href="mailto:rohit.kumar@researchwire.in">rohit.kumar@researchwire.in</a><br>(+352) 66150 2900</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rw-services">
+            <div class="svc-item"><p class="svc-tag">Security</p><p class="svc-name">Threat Intelligence</p></div>
+            <div class="svc-item"><p class="svc-tag">Strategy</p><p class="svc-name">Market Intelligence</p></div>
+            <div class="svc-item"><p class="svc-tag">Innovation</p><p class="svc-name">Innovation Research</p></div>
+            <div class="svc-item"><p class="svc-tag">Execution</p><p class="svc-name">Company Intelligence</p></div>
+        </div>
+
+        <div class="rw-mid">
+            <div class="rw-nav">
+                <a href="#">Disclaimer</a><span>|</span>
+                <a href="#">Privacy</a><span>|</span>
+                <a href="#">Cookies</a><span>|</span>
+                <a href="#">About Us</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+                <span style="font-size:12px;color:#6B7280;font-weight:500;white-space:nowrap">Subscribe</span>
+                <div style="display:flex;align-items:center;border:1.5px solid #1A56DB;border-radius:6px;overflow:hidden;background:#fff">
+                    <input type="email" placeholder="Enter your email" style="border:none;outline:none;background:#fff;color:#111827;font-size:13px;padding:9px 14px;width:200px;font-family:var(--font-sans);line-height:1"/>
+                    <button style="background:#1A56DB;border:none;color:#fff;padding:9px 16px;cursor:pointer;font-size:12px;font-weight:600;font-family:var(--font-sans);display:flex;align-items:center;gap:5px;white-space:nowrap;line-height:1">
+                        Subscribe <i class="ti ti-arrow-right" style="font-size:13px" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="rw-bottom">
+            <p class="rw-copy">© 2026 ResearchWire. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

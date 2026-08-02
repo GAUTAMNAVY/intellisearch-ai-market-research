@@ -1,0 +1,284 @@
+concurrency:
+  rss_fetch_workers: 10       # how many feeds fetched in parallel
+  article_fetch_threads: 15   # how many full-article fetches run at once (trafilatura)
+  max_articles_per_feed: 100  # cap per feed — protects against archive-style feeds
+
+rss_feeds:
+  excel_path: "data/rss_feeds.xlsx"  # Works both locally and in Docker
+  user_agent: "RSS-Intelligence-Platform/1.0"
+  timeout_seconds: 15
+  max_retries: 3
+
+database:
+  host: "postgres"        # service name from docker-compose
+  port: 5432             # internal container port
+  name: "rss_intelligence"
+  user: "admin"
+  password: "admin123"
+
+data_retention:
+  raw_articles_days: 45
+  archive_path: "/opt/airflow/data/archive"
+
+processing:
+  batch_size: 100
+  max_retries: 3
+  retry_delay: 300
+
+taxonomy:
+  excel_path: "/opt/airflow/data/taxonomy.xlsx"
+  canonicalization_rules:
+    - ["ai", "artificial intelligence"]
+    - ["gan", "gallium nitride"]
+    - ["sic", "silicon carbide"]
+    - ["soc", "system on chip"]
+    - ["asic", "application specific integrated circuit"]
+    - ["fpga", "field programmable gate array"]
+    - ["5g", "5th generation"]
+    - ["iot", "internet of things"]
+    - ["sdn", "software defined networking"]
+    - ["nfv", "network function virtualization"]
+
+extraction:
+  min_noun_length: 3
+  max_articles_per_run: 1000
+  fuzzy_match_threshold: 75
+  use_llm_extraction: true   # Use LLM for tech extraction when available
+  # Max article chars sent to LLM for tech extraction.
+  # Increased from 1500 → 3500 to capture technologies throughout full articles.
+  # Covers 80-90% of articles completely. Long-tail articles (>3500 chars)
+  # may miss final paragraphs but those rarely introduce novel technologies.
+  llm_max_chars: 120000
+  # Max output tokens for LLM extraction response.
+  # 800 was too small — complex articles with many techs/entities were getting truncated.
+  llm_max_output_tokens: 2500
+  # Triple extraction (graph_builder.py) uses more context for relationship accuracy.
+  llm_triple_max_chars: 3000
+  # Minimum confidence for a technology extraction to be saved.
+  # 0.3 is optimal for gpt-4o-mini — captures all real technologies while rejecting noise.
+  # Higher values (0.55+) cause the model to silently discard valid extractions.
+  confidence_threshold: 0.3
+  # Skip LLM extraction for stub articles with almost no body text
+  # (for example journal citation-only RSS entries). This avoids wasted API calls.
+  min_text_chars_for_llm: 150
+  # Taxonomy "Others" bucket: technologies that don't match any taxonomy entry
+  # are saved under this bucket for later review and re-classification.
+  others_taxonomy_level1: "Others"
+  others_taxonomy_level2: "Others"
+  others_taxonomy_level3: "Others"
+  excluded_generic_terms:
+    - "technology"
+    - "technologies"
+    - "system"
+    - "systems"
+    - "device"
+    - "devices"
+    - "solution"
+    - "solutions"
+    - "platform"
+    - "platforms"
+    - "product"
+    - "products"
+    - "service"
+    - "services"
+    - "application"
+    - "applications"
+    - "market"
+    - "industry"
+    - "sector"
+    - "company"
+    - "companies"
+    - "year"
+    - "quarter"
+    - "report"
+    - "data"
+    - "information"
+    - "development"
+    - "research"
+    - "process"
+    - "feature"
+    - "version"
+    - "update"
+    - "news"
+    - "users"
+    - "world"
+    - "time"
+    - "way"
+    - "part"
+
+  # ────────────────────────────────────────────────────────────────────────
+  # Anti-hallucination + canonical-form configuration
+  # ────────────────────────────────────────────────────────────────────────
+  # Body-text validation: when TRUE, an LLM-extracted technology or entity
+  # is rejected unless its text actually appears in the cleaned article body.
+  # Eliminates ~70% of hallucinations and ads/footer noise.
+  require_body_match: true
+
+  # When require_body_match is TRUE, terms not in the body are still saved
+  # (with body_verified=FALSE) but excluded from public views. Set to FALSE
+  # to hard-drop them instead.
+  keep_unverified_for_audit: true
+
+  # Canonical normalization: cluster fuzzy duplicates ("solar pv" ≈ "solar PV"
+  # ≈ "Solar Photovoltaics") under a single canonical_term using rapidfuzz.
+  # Threshold is token_sort_ratio score (0-100). 90 = very similar only.
+  canonical_fuzzy_threshold: 90
+
+  # ────────────────────────────────────────────────────────────────────────
+  # Taxonomy auto-promotion (processing/taxonomy_promoter.py)
+  # ────────────────────────────────────────────────────────────────────────
+  # When the LLM extracts a technology that doesn't map to any existing
+  # taxonomy entry, it currently lands in the shared 'Others' bucket.
+  # The promoter runs every Airflow cycle, picks the most-cited terms,
+  # asks the LLM to assign a (level1, level2), creates a new taxonomy
+  # entry, and re-links the extracted_technologies rows. The taxonomy
+  # grows organically with the corpus.
+  taxonomy_promotion:
+    min_articles: 3          # term must appear in ≥ N distinct articles
+    max_promotions_run: 25   # per-Airflow-run cap (protects API costs)
+    only_body_verified: true # exclude hallucinated extractions
+
+  # Stoplist — known LLM false-positives. Matched against canonical_term
+  # (lowercased + plural-stripped) BEFORE insertion.
+  extraction_stoplist:
+    - "tbd"
+    - "n/a"
+    - "see above"
+    - "etc"
+    - "et al"
+    - "various"
+    - "the company"
+    - "the article"
+    - "the technology"
+    - "the platform"
+    - "above"
+    - "below"
+    - "above mentioned"
+    - "previously mentioned"
+    - "ibid"
+    - "supra"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Qdrant — persistent vector store (replaces FAISS in-memory index)
+# ─────────────────────────────────────────────────────────────────────────────
+# host is the Docker service name; overridden to "localhost" automatically when
+# running outside Docker (same detection logic as database.get_db_connection).
+# Override via QDRANT_HOST env var if needed.
+qdrant:
+  host: "qdrant"                  # Docker service name; local → resolved to localhost
+  port: 6333                      # Qdrant REST / gRPC port (mapped 1:1 in docker-compose)
+  timeout: 30                     # seconds
+  article_collection: "article_vectors"
+  entity_collection:  "entity_vectors"
+
+# Embedding configuration
+# bge-large-en-v1.5 achieves 63.6 on MTEB (vs bge-small 62.2), 1024 dimensions
+# for significantly better semantic capture in retrieval & entity resolution.
+# Switching model_name triggers automatic re-vectorization via platform_metadata.
+embeddings:
+  model_name: "BAAI/bge-small-en-v1.5"
+  dimension: 384
+  batch_size: 32
+  device: "cpu"  # or "cuda" if GPU available — GPU gives 10-50x speedup
+  cache_dir: "/opt/airflow/data/models"
+
+# Cross-encoder reranking — applied after FAISS retrieval, before LLM context
+# Dramatically improves precision of top-k results (especially for nuanced queries).
+# Only the top rerank_candidates from FAISS are re-scored; final top_k are returned.
+reranker:
+  enabled: true
+  model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  rerank_candidates: 20    # FAISS retrieves this many, cross-encoder re-scores them
+  device: "cpu"             # or "cuda"
+
+# Document chunking for RAG
+chunking:
+  strategy: "sentence"  # options: "fixed", "sentence", "semantic"
+  chunk_size: 512  # characters
+  chunk_overlap: 50  # characters (for fixed strategy)
+  min_chunk_size: 100  # minimum chunk size
+
+# RAG configuration
+# ── PRIMARY LLM: OpenAI ──────────────────────────────────────────────────────
+# OPENAI_API_KEY is read exclusively from the .env file.
+# technology_extractor.py, graph_builder.py, chat_engine.py, and the
+# Airflow daily_summary task ALL use this same config block.
+rag:
+  llm_provider: "openai"        # ACTIVE provider: openai | groq | anthropic
+  model_name: "gpt-4o-mini"     # Used by chat_engine.py for Q&A answers
+  openai_model: "gpt-4o-mini"   # Used by technology_extractor.py + graph_builder.py
+  # api_key is read ONLY from the OPENAI_API_KEY environment variable.
+  # Set it in your .env file. Do NOT put your key here (this file is in Git).
+  # 0.2 keeps the model on-rails for citation-heavy answers.
+  # Older value (0.3) caused frequent drift into general knowledge.
+  temperature: 0.2
+  max_tokens: 2048
+  top_k_chunks: 12              # number of articles to retrieve for RAG context
+                                # 12 gives good coverage for broad questions while
+                                # staying well within gpt-4o-mini's 128k context window
+
+# Semantic search configuration
+semantic_search:
+  similarity_threshold: 0.7  # cosine similarity threshold
+  top_k_results: 10
+
+# Semantic technology extraction
+semantic_extraction:
+  similarity_threshold: 0.75  # for technology matching
+  auto_cluster: true
+  min_cluster_size: 3
+
+# Entity resolution — embedding-based entity linking replaces fuzzy string match
+entity_resolution:
+  similarity_threshold: 0.82   # cosine similarity for entity merge
+  min_entity_count: 1          # minimum mentions to include
+  cross_type_merge: false      # don't merge across entity types (ORG vs PERSON)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Logging — production-grade structured logging
+# ─────────────────────────────────────────────────────────────────────────────
+# Central configuration consumed by processing/logging_config.py::setup_logging().
+# Every env var below (LOG_LEVEL, LOG_FORMAT, LOG_DIR, LOG_JSON) overrides the
+# corresponding value here so containers/CI can tune logging without rebuilds.
+logging:
+  level: "INFO"                       # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  format: "console"                   # "console" (colored, human) | "json" (machine)
+  log_dir: "logs"                     # directory for rotating log files (created if missing)
+  log_file: "platform.log"            # main rotating log file name
+  error_file: "errors.log"            # ERROR+ go here too (fast triage)
+  max_bytes: 10485760                 # 10 MB per file before rotation
+  backup_count: 10                    # keep last 10 rotated files (~100 MB total)
+  console_enabled: true               # stream logs to stdout/stderr
+  file_enabled: true                  # write logs to rotating files
+  capture_warnings: true              # route warnings.warn() through logging
+  # Third-party loggers to silence — they're noisy and rarely useful at INFO.
+  # Set to DEBUG in module-specific overrides below if you need the detail.
+  quiet_loggers:
+    urllib3: "ERROR"
+    urllib3.connectionpool: "ERROR"
+    trafilatura: "CRITICAL"
+    trafilatura.downloads: "CRITICAL"
+    trafilatura.utils: "CRITICAL"
+    httpx: "WARNING"
+    httpcore: "WARNING"
+    sentence_transformers: "WARNING"
+    transformers: "ERROR"
+    neo4j: "WARNING"
+    faiss: "WARNING"
+    qdrant_client: "WARNING"
+    cmdstanpy: "WARNING"
+    prophet: "WARNING"
+    matplotlib: "WARNING"
+    PIL: "WARNING"
+    asyncio: "WARNING"
+
+# Forecasting configuration
+forecasting:
+  engine: "prophet"            # "prophet" | "linear" (fallback)
+  seasonality_mode: "additive" # "additive" | "multiplicative"
+  changepoint_prior_scale: 0.1 # flexibility of trend changes (0.01=rigid, 0.5=flexible)
+  weekly_seasonality: true
+  yearly_seasonality: false    # not enough data typically
+  forecast_periods: 4          # weeks ahead to forecast
+  include_confidence_interval: true
+  interval_width: 0.80         # 80% confidence band

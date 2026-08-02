@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Researchwire | Global Intelligence Hub</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --bg: #e2e8f0;
+            /* More deep/dark light theme */
+            --surface: rgba(255, 255, 255, 0.95);
+            --rw-blue: #0048a2;
+            --rw-blue-lightish: #1a73e8;
+            --rw-blue-light: #64a1f4;
+            --ink: #0f172a;
+            --ink2: #334155;
+            --ink3: #475569;
+            --ink4: #64748b;
+            --navy: #001a33;
+            --border: rgba(0, 72, 162, 0.15);
+            --r-lg: 32px;
+            --r-md: 16px;
+            --r-sm: 8px;
+            --shadow: 0 20px 60px rgba(0, 72, 162, 0.1);
+            --font-sans: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(0, 72, 162, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 72, 162, 0.18) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(0, 72, 162, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--ink);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes panBackground {
+            from { background-position: 0 0; }
+            to { background-position: -3000px 0; }
+        }
+
+
+
+        .moving-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 800px;
+            background: url('/assets/bg_global_map_light.png') repeat-x;
+            background-size: auto 100%;
+            opacity: 0.85;
+            z-index: 0;
+            pointer-events: none;
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            mix-blend-mode: multiply;
+            animation: panBackground 90s linear infinite;
+        }
+
+
+
+        /* ── Header ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink2);
+            font-weight: 500;
+            font-size: 15px;
+            /* Increased for premium feel */
+            transition: color 0.2s;
+            font-family: 'Outfit', sans-serif !important;
+        }
+
+        .nav-links a:hover {
+            color: var(--rw-blue);
+        }
+
+        /* ── Unified Button Styles ── */
+        .btn-primary,
+        .nav-links a.btn-primary {
+            background: var(--rw-blue) !important;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: var(--r-md);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.2s;
+            border: 1px solid var(--rw-blue);
+            display: inline-block;
+            font-family: 'Outfit', sans-serif !important;
+        }
+
+        .btn-primary:hover,
+        .nav-links a.btn-primary:hover {
+            background: #003a82 !important;
+            border-color: #003a82 !important;
+        }
+
+        .btn-outline-header,
+        .nav-links a.btn-outline-header {
+            background: transparent;
+            color: var(--rw-blue) !important;
+            padding: 8px 20px;
+            border-radius: var(--r-md);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.2s;
+            border: 1px solid var(--rw-blue);
+            display: inline-block;
+            font-family: 'Outfit', sans-serif !important;
+        }
+
+        .btn-outline-header:hover,
+        .nav-links a.btn-outline-header:hover {
+            background: var(--rw-blue) !important;
+            color: white !important;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            text-align: center;
+            padding: 80px 0 40px; /* Compressed padding */
+        }
+
+        .hero h1 {
+            font-size: 64px; /* Slightly smaller to fit above fold */
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2.5px;
+            color: var(--navy);
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--rw-blue);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--ink2);
+            font-weight: 500;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-hero-primary {
+            background: var(--rw-blue);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(0, 78, 161, 0.2);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 78, 161, 0.3);
+            background: #003d7e;
+        }
+
+        .btn-hero-secondary {
+            background: rgba(0, 78, 161, 0.05);
+            color: var(--rw-blue);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid rgba(0, 78, 161, 0.1);
+            transition: all 0.3s;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(0, 78, 161, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ── Dashboard Preview Section ── */
+        .preview-section {
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .preview-container {
+            background: white;
+            border-radius: var(--r-lg);
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 40px 100px -20px rgba(0, 46, 99, 0.15);
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-wrapper {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background: #f1f5f9;
+            border-radius: var(--r-md);
+        }
+
+        .animated-feed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            animation: scrollFeed 20s linear infinite;
+        }
+
+        @keyframes scrollFeed {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        .animated-feed img {
+            width: 100%;
+            display: block;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 46, 99, 0.4));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            z-index: 10;
+        }
+
+        .video-wrapper:hover .play-overlay {
+            background: rgba(0, 46, 99, 0.4);
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--rw-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .video-wrapper:hover .play-btn {
+            transform: scale(1.1);
+        }
+
+        .play-overlay span {
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 78, 161, 0.08);
+            color: var(--rw-blue);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 78, 161, 0.12);
+            border: 1px solid rgba(0, 78, 161, 0.1);
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--ink3);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── Scroll Animations ── */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* ── Source Transparency ── */
+        .sources-section {
+            padding: 80px 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .sources-section h3 {
+            font-size: 24px;
+            color: var(--navy);
+            margin-bottom: 40px;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .source-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .source-item i {
+            font-size: 32px;
+            color: var(--rw-blue);
+        }
+
+        .source-item span {
+            font-weight: 600;
+            color: var(--ink2);
+        }
+
+        .source-item p {
+            font-size: 13px;
+            color: var(--ink4);
+        }
+
+        /* ── Module Grid ── */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding-bottom: 40px;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--r-lg);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 650px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .module-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(0, 78, 161, 0.15);
+            border-color: var(--rw-blue);
+        }
+
+        .module-tag {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .module-card h2 {
+            font-size: 32px;
+            line-height: 1.1;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .module-card p {
+            font-size: 16px;
+            color: var(--ink2);
+            opacity: 0.9;
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+            z-index: 2;
+        }
+
+        .btn {
+            width: 140px;
+            text-align: center;
+            padding: 10px 0;
+            border-radius: var(--r-sm);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .mockup-container {
+            margin-top: 40px;
+            border-radius: var(--r-md);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transform: scale(1.05) translateY(20px);
+            transition: transform 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .module-card:hover .mockup-container {
+            transform: scale(1.1) translateY(10px);
+        }
+
+        .mockup-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ── Theme Variants ── */
+        .module-threat {
+            background: #f1f5f9;
+        }
+
+        .module-threat .module-tag {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .module-threat .btn-main {
+            background: var(--rw-blue);
+            color: #ffffff;
+        }
+
+        .module-threat .btn-outline {
+            border: 1px solid rgba(0, 78, 161, 0.1);
+            color: var(--rw-blue);
+        }
+
+        .module-market {
+            background: #f0fdfa;
+        }
+
+        .module-market .module-tag {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .module-market .btn-main {
+            background: var(--rw-blue);
+            color: #ffffff;
+        }
+
+        .module-market .btn-outline {
+            border: 1px solid rgba(0, 78, 161, 0.1);
+            color: var(--rw-blue);
+        }
+
+        .module-news {
+            background: #f5f3ff;
+        }
+
+        .module-news .module-tag {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .module-news .btn-main {
+            background: var(--rw-blue);
+            color: #ffffff;
+        }
+
+        .module-news .btn-outline {
+            border: 1px solid rgba(0, 78, 161, 0.1);
+            color: var(--rw-blue);
+        }
+
+        .module-company {
+            background: #f0f9ff;
+        }
+
+        .module-company .module-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .module-company .btn-main {
+            background: var(--rw-blue);
+            color: #ffffff;
+        }
+
+        .module-company .btn-outline {
+            border: 1px solid rgba(0, 78, 161, 0.1);
+            color: var(--rw-blue);
+        }
+
+        /* ── Pricing ── */
+        /* ── News Ticker ── */
+        .news-ticker-wrap {
+            padding: 12px 0;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.9), rgba(240, 247, 255, 0.9));
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(0, 72, 162, 0.05);
+            border-bottom: 1px solid rgba(0, 72, 162, 0.05);
+            overflow: hidden;
+            margin: 20px 0 40px;
+            /* Tighter spacing */
+            position: relative;
+            z-index: 5;
+        }
+
+        .news-ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: newsTickerMove 15s linear infinite;
+            /* Very fast scroll */
+        }
+
+        .news-ticker-item {
+            padding: 0 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ticker-tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .tag-threat { background: #ef4444; }
+        .tag-market { background: #10b981; }
+        .tag-company { background: #3b82f6; }
+
+        .ticker-source {
+            color: var(--rw-blue);
+            text-decoration: none;
+            opacity: 0.7;
+            margin-left: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            vertical-align: middle;
+        }
+
+        .ticker-arrow-svg {
+            width: 17px;
+            height: 17px;
+            stroke-width: 2.3px;
+            transition: transform 0.2s ease;
+        }
+
+        .ticker-source:hover {
+            opacity: 1;
+            color: var(--rw-blue-lightish);
+        }
+
+        .ticker-source:hover .ticker-arrow-svg {
+            transform: translate(2px, -2px) scale(1.15);
+        }
+
+        @keyframes pulse-dot {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        @keyframes newsTickerMove {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Continuous scrolling trick: repeat content twice */
+        .news-ticker:hover {
+            animation-play-state: paused;
+        }
+
+        /* ── Roadmap Section ── */
+        .roadmap-section {
+            padding: 40px 0 60px 0;
+            margin-bottom: 20px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+        }
+
+        .roadmap-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .roadmap-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 0 15px;
+        }
+
+        .roadmap-img-wrapper {
+            width: 240px;
+            height: 240px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #f8fafc;
+            box-shadow: 0 10px 40px rgba(0, 46, 99, 0.12);
+            margin-bottom: 24px;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .roadmap-step:hover .roadmap-img-wrapper {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 78, 161, 0.12);
+            border-color: var(--rw-blue);
+        }
+
+        .roadmap-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .roadmap-step:hover .roadmap-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .roadmap-step .badge {
+            margin-bottom: 12px;
+            font-size: 10px;
+            padding: 4px 12px;
+        }
+
+        .roadmap-content h2 {
+            font-size: 24px !important;
+            color: var(--navy);
+            margin-bottom: 8px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .roadmap-content h3 {
+            font-size: 14px;
+            color: var(--rw-blue);
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .roadmap-content p {
+            font-size: 14px;
+            color: var(--ink2);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            max-width: 320px;
+            opacity: 0.8;
+        }
+
+        .roadmap-features {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .roadmap-features li {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 78, 161, 0.03);
+            padding: 6px 12px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .roadmap-features li i {
+            color: var(--rw-blue);
+            font-size: 14px;
+        }
+
+        /* ── Roadmap Arrows ── */
+        .roadmap-arrow {
+            position: absolute;
+            top: 120px;
+            width: 25%;
+            height: 40px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .roadmap-arrow-1 { left: 17%; }
+        .roadmap-arrow-2 { right: 17%; }
+
+        .roadmap-arrow svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .roadmap-arrow path {
+            fill: none;
+            stroke: var(--rw-blue);
+            stroke-width: 3;
+            stroke-dasharray: 8, 8;
+            opacity: 0.5;
+            animation: dashFlow 3s linear infinite;
+        }
+
+        @keyframes dashFlow {
+            from { stroke-dashoffset: 24; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        @media (max-width: 1024px) {
+            .roadmap-arrow { display: none; }
+            .roadmap-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 60px;
+            }
+            .roadmap-content p { max-width: 100%; }
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .pricing-card {
+            padding: 48px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--rw-blue);
+        }
+
+        .pricing-card.popular {
+            background: var(--rw-blue);
+            color: white;
+            border-color: var(--rw-blue);
+        }
+
+        .pricing-card.popular h3 {
+            color: white;
+        }
+
+        .price {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .pricing-card.popular .price {
+            color: white;
+        }
+
+        .price span {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.6;
+        }
+
+        .features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .features li i {
+            color: #10b981;
+        }
+
+        .pricing-card.popular .features li i {
+            color: #ffffff;
+        }
+
+        .payment-methods {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--rw-blue);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .pricing-card.popular .payment-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .payment-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .pricing-card.popular .payment-btn:hover {
+            background: #ffffff;
+            color: var(--rw-blue);
+        }
+
+        footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            color: var(--ink4);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 1024px) {
+
+            .module-grid,
+            .source-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .container {
+                padding: 0 24px;
+            }
+
+            .module-grid,
+            .source-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Researchwire Corporate Footer (v6) ── */
+        .rw-footer {
+            font-family: var(--font-sans);
+            background: #0A1F5C;
+            text-align: left;
+            padding: 0;
+            margin: 0
+        }
+
+        .rw-footer * {
+            text-align: left;
+            box-sizing: border-box
+        }
+
+        .rw-main {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 3rem;
+            padding: 3rem 3rem 2.5rem;
+            background: linear-gradient(135deg, #0A1F5C 0%, #1A56DB 60%, #1E6BF0 100%);
+            position: relative;
+            overflow: hidden
+        }
+
+        .rw-main::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            pointer-events: none
+        }
+
+        .rw-main::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: 160px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            pointer-events: none
+        }
+
+        .logo-r {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px
+        }
+
+        .logo-w {
+            font-size: 24px;
+            font-weight: 300;
+            color: #93C5FD;
+            letter-spacing: -0.5px;
+            font-style: italic
+        }
+
+        .rw-tagline {
+            font-size: 14px;
+            color: #BFDBFE;
+            line-height: 1.75;
+            margin-bottom: 1.5rem
+        }
+
+        .s-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #93C5FD;
+            font-size: 15px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.07);
+            transition: all 0.15s
+        }
+
+        .s-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff
+        }
+
+        .loc-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: #93C5FD;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .loc-city {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px
+        }
+
+        .loc-addr {
+            font-size: 13.5px;
+            color: #BFDBFE;
+            line-height: 1.65;
+            margin-bottom: 8px
+        }
+
+        .loc-info {
+            font-size: 13.5px;
+            color: #E0EEFF;
+            line-height: 1.8
+        }
+
+        .loc-info a {
+            color: #93C5FD;
+            text-decoration: none
+        }
+
+        .loc-info a:hover {
+            color: #fff
+        }
+
+        .loc-bar {
+            width: 28px;
+            height: 2.5px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 2px;
+            margin-bottom: 10px
+        }
+
+        .rw-services {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #EFF6FF;
+            border-top: 3px solid #1A56DB
+        }
+
+        .svc-item {
+            padding: 1.25rem 1.5rem;
+            border-right: 1px solid #DBEAFE;
+            transition: background 0.15s;
+            cursor: default
+        }
+
+        .svc-item:last-child {
+            border-right: none
+        }
+
+        .svc-item:hover {
+            background: #DBEAFE
+        }
+
+        .svc-tag {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: #1A56DB;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .svc-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1E3A5F
+        }
+
+        .rw-mid {
+            background: #F8FAFF;
+            border-top: 1px solid #DBEAFE;
+            border-bottom: 1px solid #DBEAFE;
+            padding: 1rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap
+        }
+
+        .rw-nav a {
+            font-size: 12px;
+            color: #374151;
+            text-decoration: none;
+            margin-right: 1.5rem
+        }
+
+        .rw-nav a:hover {
+            color: #1A56DB
+        }
+
+        .rw-nav span {
+            color: #D1D5DB;
+            margin-right: 1.5rem;
+            font-size: 11px
+        }
+
+        .rw-bottom {
+            background: #0A1F5C;
+            padding: 1rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .rw-copy {
+            font-size: 13px;
+            color: #9AB9FB
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="landing_page.html" class="logo">
+            <img src="/assets/researchwire_logo.png" alt="Researchwire Logo">
+        </a>
+        <nav class="nav-links">
+            <a href="landing_page.html" style="color: var(--rw-blue); font-weight: 700;">Home</a>
+            <a href="https://www.researchwire.in/about-us/">About Us</a>
+            <a href="registration.html">Free Trial</a>
+            <a href="login.html">Login</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="mailto:info@researchwire.in" class="btn-outline-header">Book a Demo</a>
+            <a href="https://www.researchwire.in/contact-us/" class="btn-primary">Contact Us</a>
+        </nav>
+    </header>
+
+    <div class="moving-hero-bg"></div>
+
+
+    <div class="container">
+
+        <section class="hero">
+            <h1>Global <span>Intelligence</span> Hub.</h1>
+            <p id="hero-typing-text">AI-powered threat monitoring, market insights, company research, and real-time news tracking in one platform - helping businesses detect risks, monitor emerging threats, identify opportunities, and stay ahead with faster, smarter intelligence.</p>
+            <div class="hero-actions">
+                <a href="registration.html" class="btn-hero-primary">Get Started for Free</a>
+                <a href="learn_more.html" class="btn-hero-secondary">Learn More</a>
+            </div>
+
+            <div class="news-ticker-wrap" style="margin-top: 75px;">
+                <div class="news-ticker">
+                    <!-- Item 1 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        NVIDIA hits record highs on Blackwell Ultra chip demand<a href="https://www.reuters.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/in.svg" width="18" height="13" alt="IN" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        BSE Sensex recovers from lows; Nifty50 climbs past 23,600 mark<a href="https://timesofindia.indiatimes.com/business/india-business/sensex-stock-market-today-18-may-2026-live-updates-nse-bse-gift-nifty-50-top-gainers-losers-mcx-stocks-in-focus-market-news/liveblog/131164758.cms" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Global Semiconductor Index surges 12% to all-time high<a href="https://www.bloomberg.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Apple unveils M5 Neural Engine for autonomous systems<a href="https://www.techcrunch.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Fed signals rate cuts amid stabilizing global inflation<a href="https://www.ft.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 6 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        TSMC begins mass production at Arizona Fab 2 facility<a href="https://www.reuters.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 7 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/jp.svg" width="18" height="13" alt="JP" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Nikkei index crosses 42,000 mark on tech sector rally<a href="https://www.nikkei.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 8 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Microsoft launches specialized decentralized AI model framework<a href="https://www.techcrunch.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <!-- Item 9 -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/gb.svg" width="18" height="13" alt="GB" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Crude oil prices stabilize amid rising clean energy output<a href="https://www.bloomberg.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    
+                    <!-- Repeat for seamless loop -->
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        NVIDIA hits record highs on Blackwell Ultra chip demand<a href="https://www.reuters.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/in.svg" width="18" height="13" alt="IN" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        BSE Sensex recovers from lows; Nifty50 climbs past 23,600 mark<a href="https://timesofindia.indiatimes.com/business/india-business/sensex-stock-market-today-18-may-2026-live-updates-nse-bse-gift-nifty-50-top-gainers-losers-mcx-stocks-in-focus-market-news/liveblog/131164758.cms" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Global Semiconductor Index surges 12% to all-time high<a href="https://www.bloomberg.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Apple unveils M5 Neural Engine for autonomous systems<a href="https://www.techcrunch.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Fed signals rate cuts amid stabilizing global inflation<a href="https://www.ft.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        TSMC begins mass production at Arizona Fab 2 facility<a href="https://www.reuters.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/jp.svg" width="18" height="13" alt="JP" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Nikkei index crosses 42,000 mark on tech sector rally<a href="https://www.nikkei.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-company">COMPANY</span> <img src="https://flagcdn.com/us.svg" width="18" height="13" alt="US" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Microsoft launches specialized decentralized AI model framework<a href="https://www.techcrunch.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag tag-market">MARKET</span> <img src="https://flagcdn.com/gb.svg" width="18" height="13" alt="GB" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;"> 
+                        Crude oil prices stabilize amid rising clean energy output<a href="https://www.bloomberg.com/" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>
+                </div>
+            </div> <!-- news-ticker-wrap -->
+        </section> <!-- hero -->
+
+        <div class="section-header reveal-on-scroll">
+            <div class="badge">Intelligence Ecosystem</div>
+            <h2>One Platform. <span>Unlimited</span> Insights.</h2>
+            <p>From strategic threat assessment to innovation mapping, we provide the tools you need to stay ahead of
+                global shifts.</p>
+        </div>
+
+        <main class="module-grid" id="features">
+            <!-- Module 1: Threat -->
+            <div class="module-card module-threat reveal-on-scroll delay-1">
+                <div class="module-tag">Security</div>
+                <h2>Threat Intelligence</h2>
+                <p>Strategic open source threat intelligence and real-time cybersecurity analytics.</p>
+                <div class="module-actions">
+                    <a href="registration.html?type=threat" class="btn btn-main">Start Explore</a>
+                    <a href="learn_more.html" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="mockup-container">
+                    <img src="/assets/threat.png" alt="Threat Dashboard">
+                </div>
+            </div>
+
+            <!-- Module 2: Market -->
+            <div class="module-card module-market reveal-on-scroll delay-2">
+                <div class="module-tag">Strategy</div>
+                <h2>Market Intelligence</h2>
+                <p>Synthesize industry trends and competitor moves into action-ready decision metrics.</p>
+                <div class="module-actions">
+                    <a href="registration.html?type=market" class="btn btn-main">Start Explore</a>
+                    <a href="learn_more.html" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="mockup-container">
+                    <img src="/assets/market.png" alt="Market Dashboard">
+                </div>
+            </div>
+
+            <!-- Module 3: Innovation -->
+            <div class="module-card module-news reveal-on-scroll delay-3">
+                <div class="module-tag">Real-Time</div>
+                <h2>News Reader</h2>
+                <p>Stay ahead of global events and industry shifts with real-time AI-powered news aggregation.</p>
+                <div class="module-actions">
+                    <a href="registration.html?type=innovation" class="btn btn-main">Start Explore</a>
+                    <a href="learn_more.html" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="mockup-container">
+                    <img src="/assets/news.png" alt="Innovation Research">
+                </div>
+            </div>
+
+            <!-- Module 4: Corporate -->
+            <div class="module-card module-company reveal-on-scroll delay-4">
+                <div class="module-tag">Execution</div>
+                <h2>Company Intelligence</h2>
+                <p>Deep-dive into company technology stacks, innovation trends, and entity relationships.</p>
+                <div class="module-actions">
+                    <a href="http://localhost:5175/search" class="btn btn-main">Start Explore</a>
+                    <a href="learn_more.html" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="mockup-container">
+                    <img src="/assets/company.png" alt="Company Dashboard">
+                </div>
+            </div>
+        </main>
+
+        <!-- ── Intelligence Roadmap Section ── -->
+        <section class="roadmap-section">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <div class="badge">Execution Flow</div>
+                    <h2>The <span>Intelligence</span> Roadmap</h2>
+                    <p>Our systematic approach to transforming global data into strategic clarity.</p>
+                </div>
+
+                <div class="roadmap-container">
+                    <!-- Step 1 -->
+                    <div class="roadmap-step reveal-on-scroll">
+                        <div class="roadmap-img-wrapper">
+                            <img src="/assets/collect_3d.png?v=3" alt="Collect">
+                        </div>
+                        <div class="roadmap-content">
+
+                            <h2>Collect</h2>
+                            <h3>All Your Sources in One Place</h3>
+                            <p>Unify your daily reading into a single clean environment. Automatically aggregate and update global industry news, competitor websites, policy changes, and custom RSS feeds in real time.</p>
+                            <ul class="roadmap-features">
+                                <li><i class="fas fa-check-circle"></i> Global Industry News & Feeds</li>
+                                <li><i class="fas fa-check-circle"></i> Competitor Website Updates</li>
+                                <li><i class="fas fa-check-circle"></i> Official Press & Policy Filings</li>
+                                <li><i class="fas fa-check-circle"></i> Custom RSS & Web Streams</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 1 -->
+                    <div class="roadmap-arrow roadmap-arrow-1">
+                        <svg viewBox="0 0 200 40">
+                            <path d="M0,20 Q100,40 200,20" />
+                        </svg>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="roadmap-step reveal-on-scroll delay-1">
+                        <div class="roadmap-img-wrapper">
+                            <img src="/assets/analyze_3d.png?v=2" alt="Analyze">
+                        </div>
+                        <div class="roadmap-content">
+
+                            <h2>Analyze</h2>
+                            <h3>Filter & Spot Key Insights</h3>
+                            <p>Instantly filter and spot key insights without scrolling. Use smart search, automated tagging, and keyword highlights to track trends and track competitors easily.</p>
+                            <ul class="roadmap-features">
+                                <li><i class="fas fa-check-circle"></i> Instant Smart Search & Filtering</li>
+                                <li><i class="fas fa-check-circle"></i> Automatic Topic & Keyword Tagging</li>
+                                <li><i class="fas fa-check-circle"></i> Early Risk & Trend Spotting</li>
+                                <li><i class="fas fa-check-circle"></i> Competitor Tracking Dashboard</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 2 -->
+                    <div class="roadmap-arrow roadmap-arrow-2">
+                        <svg viewBox="0 0 200 40">
+                            <path d="M0,20 Q100,0 200,20" />
+                        </svg>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="roadmap-step reveal-on-scroll delay-2">
+                        <div class="roadmap-img-wrapper">
+                            <img src="/assets/share_3d.png?v=2" alt="Share">
+                        </div>
+                        <div class="roadmap-content">
+
+                            <h2>Share</h2>
+                            <h3>Keep Your Team Synced</h3>
+                            <p>Distribute critical updates to your team with zero friction. Organize feeds into clean workspaces, collaborate on key findings, and export professional reports in one click.</p>
+                            <ul class="roadmap-features">
+                                <li><i class="fas fa-check-circle"></i> Real-Time Alerts & Notifications</li>
+                                <li><i class="fas fa-check-circle"></i> Clean Organized Workspaces</li>
+                                <li><i class="fas fa-check-circle"></i> Seamless Team Collaboration</li>
+                                <li><i class="fas fa-check-circle"></i> One-Click Professional Reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- roadmap internal container -->
+        </section> <!-- roadmap-section -->
+    </div> <!-- End Global Container (from line 1231) -->
+
+    <footer class="rw-footer" role="contentinfo">
+        <div class="rw-main">
+            <div style="position:relative;z-index:1">
+                <div style="display:flex;align-items:center;margin-bottom:1rem">
+                    <a href="landing_page.html" class="logo" style="gap: 0;">
+                        <img src="/assets/researchwire_logo.png" alt="Researchwire Logo" style="height: 32px; background: rgba(255, 255, 255, 0.95); padding: 2px 6px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    </a>
+                </div>
+                <p class="rw-tagline">Global intelligence hub for IP, innovation, and market leaders. Transforming
+                    complex data into strategic clarity.</p>
+                <div style="display:flex;gap:8px">
+                    <a href="https://www.linkedin.com/company/researchwire-patented-it/" class="s-btn" aria-label="LinkedIn" target="_blank" style="color: #0077b5; background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.95); transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.background='#ffffff';" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.95)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/researchwire" class="s-btn" aria-label="X" target="_blank" style="color: #000000; background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.95); transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.background='#ffffff';" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.95)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@ResearchWire" class="s-btn" aria-label="YouTube" target="_blank" style="color: #ff0000; background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.95); transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.background='#ffffff';" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.95)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                            <path d="M23.498 6.163c-.272-.98-1.04-1.748-2.02-2.02C19.716 3.745 12 3.745 12 3.745s-7.716 0-9.478.398c-.98.272-1.748 1.04-2.02 2.02C.1 7.925.1 12 .1 12s0 4.075.402 5.837c.272.98 1.04 1.748 2.02 2.02 1.762.398 9.478.398 9.478.398s7.716 0 9.478-.398c.98-.272 1.748-1.04 2.02-2.02.402-1.762.402-5.837.402-5.837s0-4.075-.402-5.837zm-13.99 9.337V8.5L16 12l-6.492 3.5z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div style="position:relative;z-index:1">
+                <p
+                    style="font-size:12px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:1.25rem">
+                    Our Locations</p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem">
+                    <div>
+                        <div class="loc-bar"></div>
+                        <p class="loc-label">India</p>
+                        <p class="loc-city">Mumbai</p>
+                        <p class="loc-addr">402, Rupa Solitaire, MBP, Mahape, Navi Mumbai, MH 400701</p>
+                        <div class="loc-info"><a href="mailto:query@researchwire.in">query@researchwire.in</a><br>(+91)
+                            22 – 45133202</div>
+                    </div>
+                    <div>
+                        <div class="loc-bar"></div>
+                        <p class="loc-label">India</p>
+                        <p class="loc-city">Noida</p>
+                        <p class="loc-addr">901–908, Tower C, iThum Tower, Block A, Sector 62, UP 201309</p>
+                        <div class="loc-info"><a href="mailto:query@researchwire.in">query@researchwire.in</a><br>(+91)
+                            12 – 04567130</div>
+                    </div>
+                    <div>
+                        <div class="loc-bar"></div>
+                        <p class="loc-label">Europe</p>
+                        <p class="loc-city">Luxembourg</p>
+                        <p class="loc-addr">ResearchWire Europe SARL, 61 Wisestrooss, Hellange 3336</p>
+                        <div class="loc-info"><a
+                                href="mailto:rohit.kumar@researchwire.in">rohit.kumar@researchwire.in</a><br>(+352)
+                            66150 2900</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rw-services">
+            <div class="svc-item">
+                <p class="svc-tag">Security</p>
+                <p class="svc-name">Threat Intelligence</p>
+            </div>
+            <div class="svc-item">
+                <p class="svc-tag">Strategy</p>
+                <p class="svc-name">Market Intelligence</p>
+            </div>
+            <div class="svc-item">
+                <p class="svc-tag">Innovation</p>
+                <p class="svc-name">Innovation Research</p>
+            </div>
+            <div class="svc-item">
+                <p class="svc-tag">Execution</p>
+                <p class="svc-name">Company Intelligence</p>
+            </div>
+        </div>
+
+        <div class="rw-mid">
+            <div class="rw-nav">
+                <a href="#">Disclaimer</a><span>|</span>
+                <a href="#">Privacy</a><span>|</span>
+                <a href="#">Cookies</a><span>|</span>
+                <a href="#">About Us</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+                <span style="font-size:12px;color:#6B7280;font-weight:500;white-space:nowrap">Subscribe</span>
+                <div
+                    style="display:flex;align-items:center;border:1.5px solid #1A56DB;border-radius:6px;overflow:hidden;background:#fff">
+                    <input type="email" placeholder="Enter your email"
+                        style="border:none;outline:none;background:#fff;color:#111827;font-size:13px;padding:9px 14px;width:200px;font-family:var(--font-sans);line-height:1" />
+                    <button
+                        style="background:#1A56DB;border:none;color:#fff;padding:9px 16px;cursor:pointer;font-size:12px;font-weight:600;font-family:var(--font-sans);display:flex;align-items:center;gap:5px;white-space:nowrap;line-height:1">
+                        Subscribe <i class="ti ti-arrow-right" style="font-size:13px" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="rw-bottom">
+            <p class="rw-copy">© 2026 ResearchWire. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 3D Scene Code (Existing or placeholder)
+        const scene = new THREE.Scene();
+        // ... rest of existing script if any ...
+
+        // Live News Fetcher
+        async function fetchLiveNews() {
+            try {
+                const response = await fetch('http://localhost:8000/articles/recent?limit=6');
+                if (!response.ok) return;
+                const data = await response.json();
+                if (!data.articles || data.articles.length < 4) {
+                    console.log("Not enough live articles, keeping premium fallback news.");
+                    return;
+                }
+
+                // Ensure India news is always 2nd if it exists, or insert fallback India news if not
+                (function repositionOrInjectIndiaNews(articles) {
+                    let indiaIndex = articles.findIndex(art => {
+                        const title = (art.title || '').toLowerCase();
+                        const source = (art.source || '').toLowerCase();
+                        return title.includes('india') || title.includes('nifty') || title.includes('sensex') || title.includes('bse') || title.includes('nse') || source.includes('.in') || source.includes('india');
+                    });
+                    
+                    if (indiaIndex !== -1) {
+                        if (indiaIndex !== 1 && articles.length > 1) {
+                            const indiaNews = articles.splice(indiaIndex, 1)[0];
+                            articles.splice(1, 0, indiaNews);
+                        }
+                    } else {
+                        const fallbackIndiaNews = {
+                            title: "BSE Sensex recovers from lows; Nifty50 climbs past 23,600 mark",
+                            url: "https://timesofindia.indiatimes.com/business/india-business/sensex-stock-market-today-18-may-2026-live-updates-nse-bse-gift-nifty-50-top-gainers-losers-mcx-stocks-in-focus-market-news/liveblog/131164758.cms",
+                            source: "timesofindia.indiatimes.com"
+                        };
+                        if (articles.length >= 1) {
+                            articles.splice(1, 0, fallbackIndiaNews);
+                        } else {
+                            articles.push(fallbackIndiaNews);
+                        }
+                    }
+                })(data.articles);
+
+                const ticker = document.querySelector('.news-ticker');
+                if (!ticker) return;
+
+                // Function to determine category based on keywords
+                function getCategory(title, source) {
+                    const t = title.toLowerCase();
+                    const s = (source || '').toLowerCase();
+                    if (t.includes('hack') || t.includes('threat') || t.includes('cyber') || t.includes('security') || t.includes('breach') || t.includes('attack') || t.includes('vulnerability') || s.includes('darkreading')) {
+                        return { label: 'THREAT', class: 'tag-threat' };
+                    }
+                    if (t.includes('market') || t.includes('index') || t.includes('stock') || t.includes('shares') || t.includes('rate') || t.includes('inflation') || t.includes('price') || t.includes('recovers') || t.includes('climbs') || t.includes('fed')) {
+                        return { label: 'MARKET', class: 'tag-market' };
+                    }
+                    return { label: 'COMPANY', class: 'tag-company' };
+                }
+
+                // Function to get a flag/emoji based on source or cyclically
+                function getFlagHtml(source, index) {
+                    const s = (source || '').toLowerCase();
+                    let countryCode = '';
+                    if (s.includes('.in') || s.includes('india')) countryCode = 'in';
+                    else if (s.includes('.jp') || s.includes('japan')) countryCode = 'jp';
+                    else if (s.includes('.uk') || s.includes('co.uk') || s.includes('reuters')) countryCode = 'gb';
+                    else if (s.includes('bloomberg') || s.includes('techcrunch') || s.includes('theverge') || s.includes('nytimes')) countryCode = 'us';
+                    else {
+                        const cyclicalCodes = ['us', 'gb', 'eu', 'world', 'in', 'jp'];
+                        const selected = cyclicalCodes[index % cyclicalCodes.length];
+                        if (selected === 'world') {
+                            return `<i class="ti ti-world" style="font-size: 15px; margin-right: 5px; color: var(--rw-blue); vertical-align: middle;"></i>`;
+                        }
+                        countryCode = selected;
+                    }
+                    
+                    return `<img src="https://flagcdn.com/${countryCode}.svg" width="18" height="13" alt="${countryCode.toUpperCase()}" style="border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-right: 5px; vertical-align: middle;">`;
+                }
+
+                // Render items
+                let itemsHtml = '';
+                data.articles.forEach((art, index) => {
+                    const cat = getCategory(art.title, art.source);
+                    const flagHtml = getFlagHtml(art.source, index);
+                    
+                    itemsHtml += `
+                    <div class="news-ticker-item">
+                        <span class="ticker-tag ${cat.class}">${cat.label}</span> ${flagHtml} 
+                        ${art.title}<a href="${art.url || '#'}" target="_blank" class="ticker-source"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="ticker-arrow-svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                    </div>`;
+                });
+
+                // Repeat items for seamless loop
+                ticker.innerHTML = `<!-- Live Data -->` + itemsHtml + `<!-- Repeat for seamless loop -->` + itemsHtml;
+            } catch (err) {
+                console.error("Failed to load live news:", err);
+            }
+        }
+
+        // Run on DOM load
+        document.addEventListener('DOMContentLoaded', fetchLiveNews);
+    </script>
+</body>
+
+</html>

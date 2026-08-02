@@ -1,0 +1,46 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+venv/
+env/
+.venv/
+
+# Node / Frontend
+node_modules/
+UI/frontend/dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+logs/
+
+# DB files
+*.db
+*.sqlite
+*.sqlite3
+
+# Project
+/backups/
+.crawler_checkpoint.json
+.extract_checkpoint.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

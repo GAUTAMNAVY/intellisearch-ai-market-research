@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────
+# Crawling + parsing
+# ──────────────────────────────────────────────
+httpx==0.25.2              # async HTTP requests
+tenacity==8.2.3                # retry logic with exponential backoff
+beautifulsoup4==4.12.2         # HTML parsing
+lxml==5.1.0                    # fast HTML parser backend
+playwright==1.40.0             # JavaScript-rendered site crawling
+
+# ──────────────────────────────────────────────
+# NLP + AI/ML
+# ──────────────────────────────────────────────
+spacy==3.7.2                   # named entity recognition
+scikit-learn==1.3.2            # TF-IDF keyword extraction
+torch==2.1.2                   # pinned for Windows stability (avoid WinError 1114)
+transformers==4.38.2           # pinned to maintain compatibility with torch 2.1.2
+sentence-transformers==2.3.1   # embedding model for search + classify
+openai==1.30.1                 # OpenAI API client for Tier 3 LLM extraction (gpt-4o-mini)
+
+# ──────────────────────────────────────────────
+# Database + search
+# ──────────────────────────────────────────────
+psycopg2-binary==2.9.9         # PostgreSQL connector
+elasticsearch==8.11.0          # Elasticsearch client
+redis==5.0.1                   # Redis cache client
+
+# ──────────────────────────────────────────────
+# Utilities
+# ──────────────────────────────────────────────
+python-dotenv==1.0.0           # load .env config
+click==8.1.7                   # CLI argument parsing for scripts
+structlog==24.1.0              # structured JSON logging
+rich==13.7.0                   # progress bars, tables, CLI output
+rapidfuzz==3.6.1               # fuzzy string matching for deduplication
+pycountry==23.12.11            # ISO country/subdivision lookups for Tier 2 NER
+numpy==1.26.4                  # fast cosine similarity matrix in embedding classifier
